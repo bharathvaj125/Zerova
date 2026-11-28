@@ -186,8 +186,10 @@ def public_view(region_id: str):
     except KeyError:
         raise HTTPException(404, "Unknown region")
     projects = [{"name": f["name"], "operator": f.get("operator"), "status": f["status"], "it_mw": f.get("it_mw"),
-                 "jobs": f.get("jobs"), "investment_cr": f.get("investment_cr"), "evidence": f.get("evidence", "unknown"),
-                 "source_url": f.get("source_url")}
+                 "buildout_it_mw": f.get("buildout_it_mw"), "jobs": f.get("jobs"),
+                 "investment_cr": f.get("investment_cr"), "investment_note": f.get("investment_note"),
+                 "location_precision": f.get("location_precision"), "evidence": f.get("evidence", "unknown"),
+                 "source_id": f.get("source_id"), "source_url": f.get("source_url")}
                 for f in load("facilities.json") if f.get("region_id") == region_id]
     for a in store.list_applications():
         if a.proposal.region_id == region_id and a.status in ("approved", "conditional", "under_review", "submitted"):
@@ -199,6 +201,7 @@ def public_view(region_id: str):
     return {"region_id": region_id, "name": region["name"], "district": region.get("district"),
             "pilot": region.get("pilot", False), "projects": projects, "resources": _resource_summary(region),
             "groundwater_stage_pct": region.get("groundwater_stage_pct"),
+            "population": region.get("population"), "water_stress": region.get("water_stress"),
             "jobs_disclosed": sum(jobs_known) if jobs_known else None,
             "litres_per_person_per_day": LITRES_PER_PERSON_PER_DAY,
             "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."}
@@ -213,9 +216,16 @@ def analyst_summary():
         mine = [f for f in facs if f.get("region_id") == r["id"]]
         jobs = [f["jobs"] for f in mine if f.get("jobs")]
         mw = [f["it_mw"] for f in mine if f.get("it_mw")]
+        build = [f["buildout_it_mw"] for f in mine if f.get("buildout_it_mw")]
+        by_status = {s: sum(1 for f in mine if f.get("status") == s)
+                     for s in ("operating", "under_construction", "announced")}
         row = {"region_id": r["id"], "name": r["name"], "district": r.get("district"), "pilot": r.get("pilot", False),
                "groundwater_stage_pct": (r.get("groundwater_stage_pct") or {}).get("value"),
-               "facilities": len(mine), "announced_it_mw": sum(mw) if mw else None,
+               "population": (r.get("population") or {}).get("value"),
+               "water_stress_score": (r.get("water_stress") or {}).get("score"),
+               "water_stress_label": (r.get("water_stress") or {}).get("label"),
+               "facilities": len(mine), "facilities_by_status": by_status,
+               "reported_it_mw": sum(mw) if mw else None, "reported_buildout_it_mw": sum(build) if build else None,
                "jobs_disclosed": sum(jobs) if jobs else None,
                "applications": sum(1 for a in apps if a.proposal.region_id == r["id"])}
         for key, res in r.get("resources", {}).items():

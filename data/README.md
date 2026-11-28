@@ -12,6 +12,9 @@ Run from the repo root with the backend virtual environment:
 ```bash
 backend/.venv/Scripts/python data/scripts/fetch_boundaries.py   # districts
 backend/.venv/Scripts/python data/scripts/fetch_osm.py          # infrastructure layers
+backend/.venv/Scripts/python data/scripts/parse_cgwb.py         # district groundwater (CGWB 2024 PDF)
+backend/.venv/Scripts/python data/scripts/fetch_population_facilities.py   # WorldPop + data centre inventories
+backend/.venv/Scripts/python data/scripts/parse_aqueduct.py     # WRI Aqueduct water stress (262 MB download)
 backend/.venv/Scripts/python data/scripts/build_frozen.py       # regions, sites, facilities
 cd backend && .venv/Scripts/python scripts/export_mocks.py      # keep frontend mocks in sync
 ```
@@ -27,7 +30,10 @@ Downloads are cached in `data/raw/` (not committed). Delete a cached file to dow
 | `frozen/substations.geojson`, `power_plants`, `power_lines`, `reservoirs`, `stp`, `industrial_areas`, `osm_datacentres` | OpenStreetMap via Overpass API | ODbL 1.0, "© OpenStreetMap contributors" | reported (coverage varies) |
 | `frozen/regions.json` | One region per district. The 4 pilot districts (Rangareddy, Medchal, Sangareddy, Yadadri Bhongiri) carry **simulated** grid / water / land limits from `demo/regions.json`; all others are unknown | — | simulated / unknown |
 | `frozen/sites.json` | Demo sites A–D placed in pilot districts (simulated) + real leads from `templates/candidate_sites_manual.csv` | — | simulated / reported |
-| `frozen/facilities.json` | OSM-mapped data centres + announced projects from `templates/benefits_manual.csv` | ODbL / per source URL | reported |
+| `frozen/facilities.json` | 43 Telangana data centres: [India data centre research inventory](https://github.com/pdez90/india-datacentre-ej) (38, CC BY-NC 4.0), [India AI Data Center Tracker](https://github.com/PantinaRajesh/india-ai-datacenter-tracker) (MIT, only projects not already listed), OSM data centres not near a listed one, plus `templates/benefits_manual.csv` | per source | reported |
+| `templates/groundwater_manual.csv` | Stage of groundwater extraction for all 33 districts, CGWB "Dynamic Ground Water Resources of Telangana State, 2024", Annexure-II ([report](https://cgwb.gov.in/cgwbpnm/publication-detail/1541)) | Government of India | reported |
+| `frozen/population.json` | WorldPop R2025A India 2025, 1 km constrained UN-adjusted counts, summed per district ([file](https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IND/v1/1km_ua/constrained/ind_pop_2025_CN_1km_R2025A_UA_v1.tif)) | CC BY 4.0 | estimated |
+| `frozen/water_stress.json` | WRI Aqueduct 4.0 baseline water stress, area-weighted per district ([data](https://www.wri.org/data/aqueduct-global-maps-40-data)) | CC BY 4.0 | reported (risk indicator, not allocable volume) |
 
 ## Sheets filled by hand (`templates/`)
 

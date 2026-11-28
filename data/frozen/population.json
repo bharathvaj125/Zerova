@@ -1,0 +1,341 @@
+{
+ "source": {
+  "name": "WorldPop R2025A, India 2025, 1 km constrained, UN-adjusted",
+  "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IND/v1/1km_ua/constrained/ind_pop_2025_CN_1km_R2025A_UA_v1.tif",
+  "licence": "CC BY 4.0",
+  "retrieved": "2026-11-28",
+  "note": "Modelled population estimate summed within district boundaries."
+ },
+ "districts": [
+  {
+   "region_id": "tg-adilabad",
+   "district": "Adilabad",
+   "population": 638180,
+   "area_km2": 4101.0,
+   "density_per_km2": 155.6,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-bhadradri",
+   "district": "Bhadradri",
+   "population": 1747391,
+   "area_km2": 10921.2,
+   "density_per_km2": 160.0,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-hyderabad",
+   "district": "Hyderabad",
+   "population": 3591427,
+   "area_km2": 279.5,
+   "density_per_km2": 12849.5,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-jagtial",
+   "district": "Jagtial",
+   "population": 1385847,
+   "area_km2": 2823.4,
+   "density_per_km2": 490.8,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-jangaon",
+   "district": "Jangaon",
+   "population": 784571,
+   "area_km2": 2392.6,
+   "density_per_km2": 327.9,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-jayashankar",
+   "district": "Jayashankar",
+   "population": 471619,
+   "area_km2": 2877.1,
+   "density_per_km2": 163.9,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-jogulamba",
+   "district": "Jogulamba",
+   "population": 550412,
+   "area_km2": 2489.9,
+   "density_per_km2": 221.1,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-kamareddy",
+   "district": "Kamareddy",
+   "population": 915332,
+   "area_km2": 3592.4,
+   "density_per_km2": 254.8,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-karimnagar",
+   "district": "Karimnagar",
+   "population": 1573354,
+   "area_km2": 2126.6,
+   "density_per_km2": 739.8,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-khammam",
+   "district": "Khammam",
+   "population": 1719737,
+   "area_km2": 4638.8,
+   "density_per_km2": 370.7,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-komaram-bheem",
+   "district": "Komaram Bheem",
+   "population": 664454,
+   "area_km2": 4516.4,
+   "density_per_km2": 147.1,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-mahabubabad",
+   "district": "Mahabubabad",
+   "population": 855639,
+   "area_km2": 3572.7,
+   "density_per_km2": 239.5,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-mahabubnagar",
+   "district": "Mahabubnagar",
+   "population": 1062126,
+   "area_km2": 2817.3,
+   "density_per_km2": 377.0,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-mancherial",
+   "district": "Mancherial",
+   "population": 1076528,
+   "area_km2": 3771.2,
+   "density_per_km2": 285.5,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-medak",
+   "district": "Medak",
+   "population": 859076,
+   "area_km2": 2803.5,
+   "density_per_km2": 306.4,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-medchal",
+   "district": "Medchal",
+   "population": 3346078,
+   "area_km2": 1058.9,
+   "density_per_km2": 3160.0,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-mulugu",
+   "district": "Mulugu",
+   "population": 278141,
+   "area_km2": 3018.2,
+   "density_per_km2": 92.2,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-nagarkurnool",
+   "district": "Nagarkurnool",
+   "population": 879383,
+   "area_km2": 6113.5,
+   "density_per_km2": 143.8,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-nalgonda",
+   "district": "Nalgonda",
+   "population": 2185342,
+   "area_km2": 7126.2,
+   "density_per_km2": 306.7,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-narayanpet",
+   "district": "Narayanpet",
+   "population": 517734,
+   "area_km2": 2274.1,
+   "density_per_km2": 227.7,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-nirmal",
+   "district": "Nirmal",
+   "population": 746018,
+   "area_km2": 3742.5,
+   "density_per_km2": 199.3,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-nizamabad",
+   "district": "Nizamabad",
+   "population": 1626802,
+   "area_km2": 4320.9,
+   "density_per_km2": 376.5,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-peddapalli",
+   "district": "Peddapalli",
+   "population": 1216430,
+   "area_km2": 2328.3,
+   "density_per_km2": 522.5,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-rajanna-sircilla",
+   "district": "Rajanna Sircilla",
+   "population": 698175,
+   "area_km2": 1813.8,
+   "density_per_km2": 384.9,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-rangareddy",
+   "district": "Rangareddy",
+   "population": 4624842,
+   "area_km2": 5042.9,
+   "density_per_km2": 917.1,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-sangareddy",
+   "district": "Sangareddy",
+   "population": 1933158,
+   "area_km2": 4377.9,
+   "density_per_km2": 441.6,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-siddipet",
+   "district": "Siddipet",
+   "population": 1366109,
+   "area_km2": 3715.2,
+   "density_per_km2": 367.7,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-suryapet",
+   "district": "Suryapet",
+   "population": 1323187,
+   "area_km2": 3451.4,
+   "density_per_km2": 383.4,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-vikarabad",
+   "district": "Vikarabad",
+   "population": 1058469,
+   "area_km2": 3589.6,
+   "density_per_km2": 294.9,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-wanaparthy",
+   "district": "Wanaparthy",
+   "population": 590924,
+   "area_km2": 2240.9,
+   "density_per_km2": 263.7,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-warangal-r",
+   "district": "Warangal (R)",
+   "population": 791154,
+   "area_km2": 2033.4,
+   "density_per_km2": 389.1,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-warangal-u",
+   "district": "Warangal (U)",
+   "population": 1401623,
+   "area_km2": 1009.8,
+   "density_per_km2": 1388.0,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  },
+  {
+   "region_id": "tg-yadadri-bhongiri",
+   "district": "Yadadri Bhongiri",
+   "population": 1249672,
+   "area_km2": 3414.3,
+   "density_per_km2": 366.0,
+   "year": 2025,
+   "evidence": "estimated",
+   "source_id": "WorldPop R2025A India 2025 1km constrained UN-adjusted"
+  }
+ ]
+}

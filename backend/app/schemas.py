@@ -103,6 +103,7 @@ class WaterCheck(BaseModel):
     stp_name: Optional[str] = None
     treated_surplus_mld: Num
     bulk_supply: Literal["available", "to_confirm", "unknown"]
+    water_stress: Optional[str] = None  # WRI Aqueduct baseline water stress label for the district
 
 
 class PowerCheck(BaseModel):

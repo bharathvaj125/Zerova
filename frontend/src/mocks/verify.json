@@ -54,7 +54,8 @@
       "source_id": null,
       "scope": null
     },
-    "bulk_supply": "to_confirm"
+    "bulk_supply": "to_confirm",
+    "water_stress": "Extremely High (>80%)"
   },
   "power": {
     "substation_km": {

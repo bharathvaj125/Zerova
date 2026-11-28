@@ -135,7 +135,8 @@ def _verify(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
         stp_km=_n(W["stp_km"], "km") if "stp_km" in W else _est(stp),
         stp_name=(stp[1].get("name") if stp else None),
         treated_surplus_mld=_n(W.get("treated_surplus_mld"), "MLD"),
-        bulk_supply=W.get("bulk_supply", "to_confirm"))
+        bulk_supply=W.get("bulk_supply", "to_confirm"),
+        water_stress=(region.get("water_stress") or {}).get("label"))
 
     if "substation_km" in P:
         km, kv, ss_name = _n(P.get("substation_km"), "km"), _n(P.get("substation_kv"), "kV"), None

@@ -100,6 +100,7 @@ export interface WaterCheck {
   stp_name?: string | null;
   treated_surplus_mld: Num;
   bulk_supply: "available" | "to_confirm" | "unknown";
+  water_stress?: string | null; // WRI Aqueduct baseline water stress label for the district
 }
 
 export interface PowerCheck {
@@ -169,6 +170,8 @@ export interface PublicView {
   pilot: boolean;
   jobs_disclosed: number | null;
   groundwater_stage_pct: Num | null;
+  population: { value: number | null; year?: number; evidence: Evidence; source_id?: string } | null;
+  water_stress: { score?: number; category?: number; label?: string; raw?: number; evidence: Evidence; source_id?: string } | null;
   projects: {
     name: string; operator?: string | null; status: string; it_mw: number | null; jobs: number | null;
     investment_cr?: number | null; evidence: Evidence; source_url?: string | null; people_equivalent?: number;

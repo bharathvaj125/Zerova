@@ -74,6 +74,16 @@ def main():
             gw[d["id"]] = {"value": stage, "evidence": "reported", "scope": "district",
                            "source_id": r.get("source_url") or "cgwb"}
 
+    # ---- population (WorldPop) and water stress (WRI Aqueduct) per district, if built ----
+    def per_district(name, key):
+        p = FROZEN / name
+        if not p.exists():
+            return {}
+        return {r["region_id"]: r for r in json.loads(p.read_text(encoding="utf-8"))[key]}
+
+    pop = per_district("population.json", "districts")
+    stress = per_district("water_stress.json", "districts")
+
     # ---- regions: one per district; pilot districts carry simulated limits ----
     demo_regions = {r["id"]: r for r in json.loads((DEMO / "regions.json").read_text(encoding="utf-8"))}
     pilot_by_district = {v: k for k, v in PILOT.items()}
@@ -90,6 +100,11 @@ def main():
         regions.append({"id": p["id"], "name": name, "district": p["name"], "centroid": p["centroid"],
                         "pilot": bool(demo), "evidence": "simulated" if demo else "unknown",
                         "groundwater_stage_pct": gw.get(p["id"], STATE_GW),
+                        "population": ({"value": pop[p["id"]]["population"], "year": 2025, "evidence": "estimated",
+                                        "source_id": "WorldPop R2025A"} if p["id"] in pop else UNKNOWN),
+                        "water_stress": ({k: stress[p["id"]][k] for k in ("score", "category", "label", "raw")}
+                                         | {"evidence": "reported", "source_id": "WRI Aqueduct 4.0 baseline"}
+                                         if p["id"] in stress else UNKNOWN),
                         "resources": resources, "jobs_per_project": UNKNOWN})
     regions.sort(key=lambda r: (not r["pilot"], r["name"]))
     (FROZEN / "regions.json").write_text(json.dumps(regions, indent=1), encoding="utf-8")
@@ -143,8 +158,69 @@ def main():
 
     # ---- facilities: OSM-mapped data centres + announced projects from the benefits sheet ----
     facilities = []
+    # 1) India data centre research inventory (pdez90/india-datacentre-ej, CC BY-NC 4.0)
+    inv_path = ROOT / "raw" / "dc_inventory.csv"
+    status_map = {"operating": "operating", "under construction": "under_construction",
+                  "announced (planned)": "announced", "announced": "announced", "cancelled": "cancelled"}
+    if inv_path.exists():
+        with inv_path.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if (r.get("state_current") or "").strip().lower() != "telangana":
+                    continue
+                lat, lon = num(r.get("latitude")), num(r.get("longitude"))
+                if lat is None or lon is None:
+                    continue
+                d = district_of(lon, lat)
+                facilities.append({
+                    "id": r["facility_id"], "campus_id": f"{(r.get('operator') or '').lower()}@{lat:.3f},{lon:.3f}",
+                    "name": r["facility_name"], "operator": r.get("operator"), "facility_type": r.get("facility_type"),
+                    "status": status_map.get((r.get("status") or "").strip().lower(), (r.get("status") or "unknown").lower()),
+                    "it_mw": num(r.get("mw_it_reported_current")), "buildout_it_mw": num(r.get("mw_it_reported_buildout")),
+                    "mw_note": r.get("mw_basis") or None, "opened_year": num(r.get("opened_year")),
+                    "confidence": r.get("confidence"), "location_precision": r.get("location_precision"),
+                    "region_id": d["id"] if d else None, "district": d["name"] if d else r.get("district_2015"),
+                    "lat": lat, "lon": lon, "jobs": None, "evidence": "reported",
+                    "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)", "source_url": r.get("source_url")})
+    inv_ops = {(f["operator"] or "").lower() for f in facilities}
+
+    # 2) India AI Data Center Tracker (MIT): Telangana AI projects not already in the inventory
+    tracker_path = ROOT / "raw" / "ai_dc_tracker.json"
+    if tracker_path.exists():
+        tmap = {"operational": "operating", "under construction": "under_construction", "announced": "announced",
+                "planned": "announced", "proposed": "announced"}
+        for t in json.loads(tracker_path.read_text(encoding="utf-8")).get("facilities", []):
+            if (t.get("state") or "").strip().lower() != "telangana" and \
+                    "hyderabad" not in (t.get("city") or "").lower():
+                continue
+            op = (t.get("operator") or "").lower()
+            first = op.split()[0] if op.split() else ""
+            if op and any(op in o or o in op or (len(first) > 3 and o.startswith(first)) for o in inv_ops if o):
+                continue  # same operator already listed with a precise site
+            lat, lon = t.get("lat"), t.get("lng")
+            d = district_of(lon, lat) if lat and lon else match_district(t.get("city"))
+            precise = bool(lat and lon) and not (abs(lat - 17.385) < 1e-3 and abs(lon - 78.4867) < 1e-3)
+            if not (lat and lon) and d:
+                lon, lat = centroid[d["id"]]
+            sources = t.get("sources") or []
+            facilities.append({
+                "id": f"tracker-{t['id']}", "campus_id": f"tracker-{t['id']}", "name": t.get("name"),
+                "operator": t.get("operator"), "facility_type": t.get("type"),
+                "status": tmap.get((t.get("status") or "").lower(), (t.get("status") or "unknown").lower()),
+                "it_mw": None, "buildout_it_mw": t.get("capacityMW"),
+                "mw_note": "Capacity as announced; IT vs facility load not stated", "investment_note": t.get("investmentDisplay"),
+                "announced": t.get("announcedDate"), "location_precision": "site" if precise else "city",
+                "region_id": d["id"] if d else None, "district": d["name"] if d else None,
+                "lat": lat, "lon": lon, "jobs": None, "evidence": "reported", "source_id": "india-ai-datacenter-tracker (MIT)",
+                "source_url": (sources[0].get("url") if sources and isinstance(sources[0], dict) else (sources[0] if sources else None))})
+
+    # 3) OpenStreetMap data centres not already covered (more than 1 km from a listed facility)
+    def near_existing(lon, lat):
+        return any(abs(f["lon"] - lon) < 0.01 and abs(f["lat"] - lat) < 0.01 for f in facilities if f.get("lat"))
+
     for f in load_geo("osm_datacentres.geojson")["features"]:
         lon, lat = f["geometry"]["coordinates"]
+        if near_existing(lon, lat):
+            continue
         d = district_of(lon, lat)
         facilities.append({"id": f["properties"]["id"], "campus_id": f["properties"]["id"],
                            "name": f["properties"].get("name") or "Data centre (name not mapped)",
@@ -162,7 +238,7 @@ def main():
                            "lat": c[1] if c else None, "lon": c[0] if c else None, "location_precision": "district",
                            "announced": r.get("announcement_date"), "source_url": r.get("source_url"),
                            "evidence": "reported"})
-    facilities = [f for f in facilities if f["lat"] is not None]
+    facilities = [f for f in facilities if f["lat"] is not None and f.get("region_id")]
     (FROZEN / "facilities.json").write_text(json.dumps(facilities, indent=1), encoding="utf-8")
     print(f"regions {len(regions)} ({sum(r['pilot'] for r in regions)} pilot), sites {len(sites)}, "
           f"facilities {len(facilities)}, groundwater rows {len(gw)}")

@@ -10,11 +10,24 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 71.7,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 3346078,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 6.541,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -74,11 +87,24 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 66.48,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 4624842,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 5.469,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -142,11 +168,24 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 51.73,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1933158,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.96,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 2.77,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -206,11 +245,24 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 64.81,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1249672,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 6.391,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -270,11 +322,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 35.72,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 638180,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.15,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 0.503,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -334,11 +399,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 31.69,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1747391,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 1.82,
+      "category": 1,
+      "label": "Low - Medium (10-20%)",
+      "raw": 0.231,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -398,11 +476,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 102.79,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 3591427,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 6.818,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -462,11 +553,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 40.22,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1385847,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.78,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 0.88,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -526,11 +630,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 57.8,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 784571,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.61,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 4.223,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -590,11 +707,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 43.0,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 471619,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 2.33,
+      "category": 2,
+      "label": "Medium - High (20-40%)",
+      "raw": 2.328,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -654,11 +784,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 34.65,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 550412,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 1.8,
+      "category": 1,
+      "label": "Low - Medium (10-20%)",
+      "raw": 0.32,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -718,11 +861,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 52.28,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 915332,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.98,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 3.519,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -782,11 +938,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 27.73,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1573354,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.97,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 5.09,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -846,11 +1015,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 45.45,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1719737,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.95,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 0.8,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -910,11 +1092,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 15.92,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 664454,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 2.32,
+      "category": 2,
+      "label": "Medium - High (20-40%)",
+      "raw": 0.295,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -974,11 +1169,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 54.19,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 855639,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.72,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 0.728,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1038,11 +1246,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 70.57,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1062126,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 1.74,
+      "category": 1,
+      "label": "Low - Medium (10-20%)",
+      "raw": 1.211,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1102,11 +1323,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 28.19,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1076528,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 2.23,
+      "category": 2,
+      "label": "Medium - High (20-40%)",
+      "raw": 0.375,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1166,11 +1400,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 63.47,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 859076,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 3.079,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1230,11 +1477,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 23.4,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 278141,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 1.9,
+      "category": 1,
+      "label": "Low - Medium (10-20%)",
+      "raw": 0.901,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1294,11 +1554,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 43.65,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 879383,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.95,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 3.38,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1358,11 +1631,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 52.35,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 2185342,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 4.17,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1422,11 +1708,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 43.39,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 517734,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 0.06,
+      "category": 0,
+      "label": "Low (<10%)",
+      "raw": 0.044,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1486,11 +1785,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 36.42,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 746018,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.1,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 0.516,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1550,11 +1862,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 55.83,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1626802,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.49,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 2.09,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1614,11 +1939,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 45.38,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1216430,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.3,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 2.716,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1678,11 +2016,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 62.02,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 698175,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.97,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 5.062,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1742,11 +2093,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 67.33,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1366109,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 5.0,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 5.078,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1806,11 +2170,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 36.83,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1323187,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.18,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 1.908,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1870,11 +2247,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 41.83,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1058469,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 3.6,
+      "category": 3,
+      "label": "High (40-80%)",
+      "raw": 1.616,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1934,11 +2324,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 40.56,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 590924,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 0.85,
+      "category": 0,
+      "label": "Low (<10%)",
+      "raw": 0.61,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -1998,11 +2401,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 54.96,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 791154,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.3,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 2.203,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {
@@ -2062,11 +2478,24 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": 45.91,
+      "value": 60.39,
       "evidence": "reported",
-      "scope": "state average",
-      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
-      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+      "scope": "district",
+      "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
+    },
+    "population": {
+      "value": 1401623,
+      "year": 2025,
+      "evidence": "estimated",
+      "source_id": "WorldPop R2025A"
+    },
+    "water_stress": {
+      "score": 4.78,
+      "category": 4,
+      "label": "Extremely High (>80%)",
+      "raw": 4.206,
+      "evidence": "reported",
+      "source_id": "WRI Aqueduct 4.0 baseline"
     },
     "resources": {
       "grid_mw": {

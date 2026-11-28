@@ -1,0 +1,341 @@
+{
+ "source": {
+  "name": "WRI Aqueduct 4.0, baseline annual water stress (bws)",
+  "url": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
+  "licence": "CC BY 4.0",
+  "retrieved": "2026-11-28",
+  "note": "Area-weighted mean of Aqueduct units. Risk indicator, not an allocable water volume."
+ },
+ "districts": [
+  {
+   "region_id": "tg-adilabad",
+   "district": "Adilabad",
+   "score": 3.15,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 0.503,
+   "dominant_label": "Medium - High (20-40%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-bhadradri",
+   "district": "Bhadradri",
+   "score": 1.82,
+   "category": 1,
+   "label": "Low - Medium (10-20%)",
+   "raw": 0.231,
+   "dominant_label": "Low - Medium (10-20%)",
+   "coverage_share": 0.988
+  },
+  {
+   "region_id": "tg-hyderabad",
+   "district": "Hyderabad",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 6.818,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-jagtial",
+   "district": "Jagtial",
+   "score": 3.78,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 0.88,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-jangaon",
+   "district": "Jangaon",
+   "score": 4.61,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 4.223,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-jayashankar",
+   "district": "Jayashankar",
+   "score": 2.33,
+   "category": 2,
+   "label": "Medium - High (20-40%)",
+   "raw": 2.328,
+   "dominant_label": "Low (<10%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-jogulamba",
+   "district": "Jogulamba",
+   "score": 1.8,
+   "category": 1,
+   "label": "Low - Medium (10-20%)",
+   "raw": 0.32,
+   "dominant_label": "Low (<10%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-kamareddy",
+   "district": "Kamareddy",
+   "score": 4.98,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 3.519,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-karimnagar",
+   "district": "Karimnagar",
+   "score": 4.97,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 5.09,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-khammam",
+   "district": "Khammam",
+   "score": 3.95,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 0.8,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-komaram-bheem",
+   "district": "Komaram Bheem",
+   "score": 2.32,
+   "category": 2,
+   "label": "Medium - High (20-40%)",
+   "raw": 0.295,
+   "dominant_label": "Medium - High (20-40%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-mahabubabad",
+   "district": "Mahabubabad",
+   "score": 3.72,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 0.728,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-mahabubnagar",
+   "district": "Mahabubnagar",
+   "score": 1.74,
+   "category": 1,
+   "label": "Low - Medium (10-20%)",
+   "raw": 1.211,
+   "dominant_label": "Low (<10%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-mancherial",
+   "district": "Mancherial",
+   "score": 2.23,
+   "category": 2,
+   "label": "Medium - High (20-40%)",
+   "raw": 0.375,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-medak",
+   "district": "Medak",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 3.079,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-medchal",
+   "district": "Medchal",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 6.541,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-mulugu",
+   "district": "Mulugu",
+   "score": 1.9,
+   "category": 1,
+   "label": "Low - Medium (10-20%)",
+   "raw": 0.901,
+   "dominant_label": "Low - Medium (10-20%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-nagarkurnool",
+   "district": "Nagarkurnool",
+   "score": 4.95,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 3.38,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-nalgonda",
+   "district": "Nalgonda",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 4.17,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-narayanpet",
+   "district": "Narayanpet",
+   "score": 0.06,
+   "category": 0,
+   "label": "Low (<10%)",
+   "raw": 0.044,
+   "dominant_label": "Low (<10%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-nirmal",
+   "district": "Nirmal",
+   "score": 3.1,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 0.516,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-nizamabad",
+   "district": "Nizamabad",
+   "score": 3.49,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 2.09,
+   "dominant_label": "Medium - High (20-40%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-peddapalli",
+   "district": "Peddapalli",
+   "score": 4.3,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 2.716,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-rajanna-sircilla",
+   "district": "Rajanna Sircilla",
+   "score": 4.97,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 5.062,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-rangareddy",
+   "district": "Rangareddy",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 5.469,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-sangareddy",
+   "district": "Sangareddy",
+   "score": 4.96,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 2.77,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-siddipet",
+   "district": "Siddipet",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 5.078,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-suryapet",
+   "district": "Suryapet",
+   "score": 4.18,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 1.908,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-vikarabad",
+   "district": "Vikarabad",
+   "score": 3.6,
+   "category": 3,
+   "label": "High (40-80%)",
+   "raw": 1.616,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-wanaparthy",
+   "district": "Wanaparthy",
+   "score": 0.85,
+   "category": 0,
+   "label": "Low (<10%)",
+   "raw": 0.61,
+   "dominant_label": "Low (<10%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-warangal-r",
+   "district": "Warangal (R)",
+   "score": 4.3,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 2.203,
+   "dominant_label": "High (40-80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-warangal-u",
+   "district": "Warangal (U)",
+   "score": 4.78,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 4.206,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  },
+  {
+   "region_id": "tg-yadadri-bhongiri",
+   "district": "Yadadri Bhongiri",
+   "score": 5.0,
+   "category": 4,
+   "label": "Extremely High (>80%)",
+   "raw": 6.391,
+   "dominant_label": "Extremely High (>80%)",
+   "coverage_share": 1.0
+  }
+ ]
+}

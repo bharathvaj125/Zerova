@@ -1,34 +1,34 @@
-district,stage_of_extraction_pct,category,assessment_year,source_url,date_checked
-Adilabad,,,2025,,
-Bhadradri,,,2025,,
-Hyderabad,,,2025,,
-Jagtial,,,2025,,
-Jangaon,,,2025,,
-Jayashankar,,,2025,,
-Jogulamba,,,2025,,
-Kamareddy,,,2025,,
-Karimnagar,,,2025,,
-Khammam,,,2025,,
-Komaram Bheem,,,2025,,
-Mahabubabad,,,2025,,
-Mahabubnagar,,,2025,,
-Mancherial,,,2025,,
-Medak,,,2025,,
-Medchal,,,2025,,
-Mulugu,,,2025,,
-Nagarkurnool,,,2025,,
-Nalgonda,,,2025,,
-Narayanpet,,,2025,,
-Nirmal,,,2025,,
-Nizamabad,,,2025,,
-Peddapalli,,,2025,,
-Rajanna Sircilla,,,2025,,
-Rangareddy,,,2025,,
-Sangareddy,,,2025,,
-Siddipet,,,2025,,
-Suryapet,,,2025,,
-Vikarabad,,,2025,,
-Wanaparthy,,,2025,,
-Warangal (R),,,2025,,
-Warangal (U),,,2025,,
-Yadadri Bhongiri,,,2025,,
+district,cgwb_name,stage_of_extraction_pct,category,net_availability_ham,assessment_year,source_url,date_checked
+Adilabad,Adilabad,35.72,safe,35525.33,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Bhadradri,Bhadradri Kothagudem,31.69,safe,70127.04,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Warangal (U),Hanumakonda,60.39,safe,20194.46,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Hyderabad,Hyderabad,102.79,over_exploited,862.49,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Jagtial,Jagtial,40.22,safe,29450.48,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Jangaon,Jangaon,57.8,safe,14625.65,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Jayashankar,Jayashankar Bhupalapally,43.0,safe,23497.06,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Jogulamba,Jogulamba Gadwal,34.65,safe,23068.73,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Kamareddy,Kamareddy,52.28,safe,28826.2,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Karimnagar,Karimnagar,27.73,safe,64493.26,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Khammam,Khammam,45.45,safe,51934.36,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Komaram Bheem,Komarambheem Asifabad,15.92,safe,49699.58,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Mahabubabad,Mahabubabad,54.19,safe,25830.58,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Mahabubnagar,Mahabubnagar,70.57,semi_critical,9334.74,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Mancherial,Mancherial,28.19,safe,58358.12,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Medak,Medak,63.47,safe,17194.71,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Medchal,Medchal Malkajgiri,71.7,semi_critical,3732.2,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Mulugu,Mulug,23.4,safe,38988.64,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Nagarkurnool,Nagarkurnool,43.65,safe,41623.91,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Nalgonda,Nalgonda,52.35,safe,54607.45,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Narayanpet,Narayanpet,43.39,safe,14311.06,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Nirmal,Nirmal,36.42,safe,40673.5,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Nizamabad,Nizamabad,55.83,safe,36110.44,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Peddapalli,Peddapalle,45.38,safe,24901.06,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Rajanna Sircilla,Rajanna Siricilla,62.02,safe,17284.32,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Rangareddy,Rangareddy,66.48,safe,18777.42,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Sangareddy,Sangareddy,51.73,safe,18672.49,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Siddipet,Siddipet,67.33,safe,20197.15,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Suryapet,Suryapet,36.83,safe,35574.08,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Vikarabad,Vikarabad,41.83,safe,27683.84,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Wanaparthy,Wanaparthy,40.56,safe,26978.6,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Warangal (R),Warangal,54.96,safe,20980.03,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
+Yadadri Bhongiri,Yadadri Bhuvanagiri,64.81,safe,30396.39,2024,https://cgwb.gov.in/cgwbpnm/publication-detail/1541,2026-11-28
