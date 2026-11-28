@@ -1,0 +1,53 @@
+{
+  "region_id": "hyd-south",
+  "name": "Hyderabad South service area",
+  "district": "Demo District South",
+  "projects": [
+    {
+      "name": "Demo Facility 1",
+      "status": "operating",
+      "it_mw": 60,
+      "jobs": null,
+      "evidence": "simulated"
+    },
+    {
+      "name": "Demo Facility 2",
+      "status": "under_construction",
+      "it_mw": 100,
+      "jobs": null,
+      "evidence": "simulated"
+    }
+  ],
+  "resources": {
+    "grid_mw": {
+      "used": 310,
+      "limit": 400,
+      "pressure": 0.775,
+      "status": "ok",
+      "evidence": "simulated"
+    },
+    "freshwater_mld": {
+      "used": 1.5,
+      "limit": 2.0,
+      "pressure": 0.75,
+      "status": "ok",
+      "evidence": "simulated"
+    },
+    "reclaimed_mld": {
+      "used": 0.1,
+      "limit": 1.0,
+      "pressure": 0.1,
+      "status": "ok",
+      "evidence": "simulated"
+    },
+    "land_ha": {
+      "used": 300,
+      "limit": 500,
+      "pressure": 0.6,
+      "status": "ok",
+      "evidence": "simulated"
+    }
+  },
+  "litres_per_person_per_day": 135,
+  "note": "Demo limits are simulated. Jobs shown only where disclosed."
+}

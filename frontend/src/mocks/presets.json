@@ -1,0 +1,71 @@
+{
+  "cooling": {
+    "air": {
+      "label": "Air (dry)",
+      "pue_annual": 1.5,
+      "pue_peak": 1.6,
+      "wue": 0.2
+    },
+    "evaporative": {
+      "label": "Evaporative",
+      "pue_annual": 1.3,
+      "pue_peak": 1.4,
+      "wue": 1.8
+    },
+    "hybrid": {
+      "label": "Hybrid",
+      "pue_annual": 1.35,
+      "pue_peak": 1.45,
+      "wue": 0.8
+    },
+    "liquid": {
+      "label": "Liquid (closed loop)",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1
+    }
+  },
+  "dc_types": {
+    "ai": {
+      "label": "AI / GPU",
+      "utilization": 0.8,
+      "default_cooling": "liquid"
+    },
+    "cloud": {
+      "label": "Cloud / hyperscale",
+      "utilization": 0.65,
+      "default_cooling": "hybrid"
+    },
+    "enterprise": {
+      "label": "Enterprise",
+      "utilization": 0.5,
+      "default_cooling": "air"
+    },
+    "edge": {
+      "label": "Edge",
+      "utilization": 0.4,
+      "default_cooling": "air"
+    }
+  },
+  "factors": {
+    "grid_co2_t_per_mwh": {
+      "value": 0.675,
+      "unit": "t CO2/MWh",
+      "evidence": "reported",
+      "source": "CEA CO2 Baseline Database v22, FY2025-26 weighted average"
+    },
+    "generation_water_m3_per_mwh": {
+      "value": 2.4,
+      "unit": "m3/MWh",
+      "evidence": "assumed",
+      "source": "NREL operational water intensity range (US context)"
+    },
+    "generation_land_ha_year_per_mwh": {
+      "value": 0.00153,
+      "unit": "ha-year/MWh",
+      "evidence": "assumed",
+      "source": "UNU-INWEH global proxy"
+    }
+  },
+  "evidence": "assumed"
+}

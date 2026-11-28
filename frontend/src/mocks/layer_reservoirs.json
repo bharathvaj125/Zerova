@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "note": "Demo geometry only (simulated). Replace with geoBoundaries / official layers.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4,
+          17.33
+        ]
+      },
+      "properties": {
+        "id": "res-1",
+        "name": "Demo Reservoir 1",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.15,
+          17.55
+        ]
+      },
+      "properties": {
+        "id": "res-2",
+        "name": "Demo Reservoir 2",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.8,
+          17.25
+        ]
+      },
+      "properties": {
+        "id": "res-3",
+        "name": "Demo Reservoir 3",
+        "evidence": "simulated"
+      }
+    }
+  ]
+}

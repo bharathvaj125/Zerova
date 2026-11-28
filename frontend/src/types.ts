@@ -1,0 +1,172 @@
+// API contract. Mirrors backend/app/schemas.py — ask Bharathvaj before changing.
+
+export type Evidence = "reported" | "estimated" | "assumed" | "simulated" | "unknown";
+export type Status = "ok" | "warning" | "breach" | "unknown";
+export type Verdict = "approve" | "conditional" | "reject" | "unconfirmed";
+export type Cooling = "air" | "evaporative" | "hybrid" | "liquid" | "custom";
+export type DcType = "ai" | "cloud" | "enterprise" | "edge";
+export type Resource = "grid_mw" | "freshwater_mld" | "reclaimed_mld" | "land_ha";
+export type Role = "company" | "authority" | "public" | "analyst";
+
+export interface Num {
+  value: number | null;
+  unit: string;
+  evidence: Evidence;
+  source_id?: string | null;
+}
+
+export interface Proposal {
+  region_id: string;
+  site_id?: string | null;
+  dc_type: DcType;
+  it_mw: number;
+  utilization: number;
+  cooling: Cooling;
+  pue_annual: number;
+  pue_peak: number;
+  wue: number;
+  reclaimed_share: number; // 0..1
+  campus_acres: number;
+  start_year: number;
+  phases: 1 | 2;
+}
+
+export interface Footprint {
+  it_mwh: number;
+  facility_mwh: number;
+  peak_mw: number;
+  carbon_t: number;
+  site_water_m3: number;
+  site_water_mld: number;
+  freshwater_mld: number;
+  reclaimed_mld: number;
+  generation_water_m3: number;
+  generation_water_mld: number;
+  campus_ha: number;
+  generation_land_ha_year: number;
+}
+
+export interface ResourceCheck {
+  resource: Resource;
+  limit: Num;
+  baseline: Num;
+  after: Num;
+  pressure_before: number | null;
+  pressure_after: number | null;
+  status: Status;
+  score: number | null;
+}
+
+export interface SimulateResult {
+  proposal: Proposal;
+  footprint: Footprint;
+  checks: ResourceCheck[];
+  binding: Resource | null;
+  score: number | null;
+  verdict: Verdict;
+  headroom_mw: Num;
+  jobs: Num;
+  people_equivalent: number;
+  notes: string[];
+}
+
+export interface FixOption {
+  label: string;
+  changes: string[];
+  proposal: Proposal;
+  checks: ResourceCheck[];
+  score: number | null;
+  verdict: Verdict;
+  change_cost: number;
+  ai_explanation: string;
+}
+
+export interface LandCheck {
+  zoning: "industrial" | "it_ites" | "agricultural" | "residential" | "conservation" | "unknown";
+  ownership: "government" | "private" | "unknown";
+  listing: "available" | "allotted" | "lead" | "unknown";
+  route: "apply_allotment" | "negotiate_owner" | "not_permitted" | "to_confirm";
+  area_acres: Num;
+  price_cr: Num;
+}
+
+export interface WaterCheck {
+  groundwater: "safe" | "semi_critical" | "critical" | "over_exploited" | "unknown";
+  groundwater_stage_pct: Num;
+  reservoir_km: Num;
+  stp_km: Num;
+  treated_surplus_mld: Num;
+  bulk_supply: "available" | "to_confirm" | "unknown";
+}
+
+export interface PowerCheck {
+  substation_km: Num;
+  substation_kv: Num;
+  district_generation_mw: Num;
+  connection: "likely" | "to_confirm" | "unknown";
+  grid_factor: Num;
+}
+
+export interface SiteVerification {
+  site_id: string;
+  name: string;
+  region_id: string;
+  district: string;
+  lat: number;
+  lon: number;
+  land: LandCheck;
+  water: WaterCheck;
+  power: PowerCheck;
+  group: "viable" | "to_confirm" | "excluded";
+  rank_score: number | null;
+  reasons: string[];
+}
+
+export interface Requirements {
+  region?: string | null;
+  min_acres?: number | null;
+  max_price_cr?: number | null;
+  tenure?: "buy" | "lease" | "either";
+  it_mw?: number | null;
+  water_mld?: number | null;
+  water_source?: "any" | "freshwater" | "treated" | "mixed";
+  dc_type?: DcType;
+  cooling?: Cooling;
+}
+
+export interface Projection {
+  years: number[];
+  growth: "low" | "base" | "high";
+  series: Record<Resource, (number | null)[]>;
+  first: Record<Resource, { warning: number | null; breach: number | null; unknown: boolean }>;
+  evidence: Evidence;
+  note: string;
+}
+
+export interface Application {
+  id: string;
+  company: string;
+  site_id: string | null;
+  proposal: Proposal;
+  status: "submitted" | "under_review" | "approved" | "conditional" | "rejected";
+  score: number | null;
+  verdict: Verdict | null;
+  conditions: string[];
+  submitted_at: string;
+  evidence: Evidence;
+}
+
+export interface PublicView {
+  region_id: string;
+  name: string;
+  district: string | null;
+  projects: { name: string; status: string; it_mw: number | null; jobs: number | null; evidence: Evidence; people_equivalent?: number }[];
+  resources: Record<Resource, { used: number | null; limit: number | null; pressure: number | null; status: Status; evidence: Evidence }>;
+  litres_per_person_per_day: number;
+  note: string;
+}
+
+export type FeatureCollection = {
+  type: "FeatureCollection";
+  features: { type: "Feature"; geometry: { type: string; coordinates: unknown }; properties: Record<string, unknown> }[];
+};

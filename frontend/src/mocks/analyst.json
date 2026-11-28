@@ -1,0 +1,45 @@
+{
+  "regions": [
+    {
+      "region_id": "hyd-south",
+      "name": "Hyderabad South service area",
+      "district": "Demo District South",
+      "grid_mw": 0.775,
+      "freshwater_mld": 0.75,
+      "reclaimed_mld": 0.1,
+      "land_ha": 0.6,
+      "facilities": 2
+    },
+    {
+      "region_id": "hyd-north",
+      "name": "Hyderabad North service area",
+      "district": "Demo District North",
+      "grid_mw": 0.625,
+      "freshwater_mld": 0.3,
+      "reclaimed_mld": 0.2,
+      "land_ha": 0.5,
+      "facilities": 1
+    },
+    {
+      "region_id": "west-cluster",
+      "name": "West industrial cluster",
+      "district": "Demo District West",
+      "grid_mw": 0.6666666666666666,
+      "freshwater_mld": 0.7999999999999999,
+      "reclaimed_mld": 0.0,
+      "land_ha": 0.4166666666666667,
+      "facilities": 1
+    },
+    {
+      "region_id": "east-cluster",
+      "name": "East growth corridor",
+      "district": "Demo District East",
+      "grid_mw": null,
+      "freshwater_mld": 0.3333333333333333,
+      "reclaimed_mld": null,
+      "land_ha": 0.375,
+      "facilities": 0
+    }
+  ],
+  "evidence": "simulated"
+}

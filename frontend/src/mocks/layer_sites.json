@@ -1,0 +1,73 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.47,
+          17.25
+        ]
+      },
+      "properties": {
+        "id": "demo-site-a",
+        "name": "Demo Site A",
+        "ownership": "government",
+        "zoning": "industrial",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.48,
+          17.5
+        ]
+      },
+      "properties": {
+        "id": "demo-site-b",
+        "name": "Demo Site B",
+        "ownership": "private",
+        "zoning": "industrial",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.12,
+          17.58
+        ]
+      },
+      "properties": {
+        "id": "demo-site-c",
+        "name": "Demo Site C",
+        "ownership": "government",
+        "zoning": "it_ites",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.76,
+          17.28
+        ]
+      },
+      "properties": {
+        "id": "demo-site-d",
+        "name": "Demo Site D",
+        "ownership": "private",
+        "zoning": "agricultural",
+        "evidence": "simulated"
+      }
+    }
+  ]
+}

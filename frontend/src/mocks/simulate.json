@@ -1,0 +1,152 @@
+{
+  "proposal": {
+    "region_id": "hyd-south",
+    "site_id": "demo-site-a",
+    "dc_type": "ai",
+    "it_mw": 50.0,
+    "utilization": 0.8,
+    "cooling": "custom",
+    "pue_annual": 1.4,
+    "pue_peak": 1.4,
+    "wue": 0.8,
+    "reclaimed_share": 0.0,
+    "campus_acres": 25.0,
+    "start_year": 2027,
+    "phases": 1
+  },
+  "footprint": {
+    "it_mwh": 350400.0,
+    "facility_mwh": 490559.99999999994,
+    "peak_mw": 70.0,
+    "carbon_t": 331128.0,
+    "site_water_m3": 280320.0,
+    "site_water_mld": 0.768,
+    "freshwater_mld": 0.768,
+    "reclaimed_mld": 0.0,
+    "generation_water_m3": 1177343.9999999998,
+    "generation_water_mld": 3.2255999999999996,
+    "campus_ha": 10.11715,
+    "generation_land_ha_year": 750.5567999999998
+  },
+  "checks": [
+    {
+      "resource": "grid_mw",
+      "limit": {
+        "value": 400.0,
+        "unit": "MW",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "baseline": {
+        "value": 310.0,
+        "unit": "MW",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "after": {
+        "value": 380.0,
+        "unit": "MW",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "pressure_before": 0.775,
+      "pressure_after": 0.95,
+      "status": "warning",
+      "score": 37.50000000000001
+    },
+    {
+      "resource": "freshwater_mld",
+      "limit": {
+        "value": 2.0,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "baseline": {
+        "value": 1.5,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "after": {
+        "value": 2.268,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "pressure_before": 0.75,
+      "pressure_after": 1.134,
+      "status": "breach",
+      "score": 9.90000000000001
+    },
+    {
+      "resource": "reclaimed_mld",
+      "limit": {
+        "value": 1.0,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "baseline": {
+        "value": 0.1,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "after": {
+        "value": 0.1,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "pressure_before": 0.1,
+      "pressure_after": 0.1,
+      "status": "ok",
+      "score": 100.0
+    },
+    {
+      "resource": "land_ha",
+      "limit": {
+        "value": 500.0,
+        "unit": "ha",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "baseline": {
+        "value": 300.0,
+        "unit": "ha",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "after": {
+        "value": 310.11715,
+        "unit": "ha",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "pressure_before": 0.6,
+      "pressure_after": 0.6202343,
+      "status": "ok",
+      "score": 83.96876
+    }
+  ],
+  "binding": "freshwater_mld",
+  "score": 9.9,
+  "verdict": "reject",
+  "headroom_mw": {
+    "value": 64.29,
+    "unit": "MW IT",
+    "evidence": "simulated",
+    "source_id": null
+  },
+  "jobs": {
+    "value": null,
+    "unit": "jobs",
+    "evidence": "unknown",
+    "source_id": null
+  },
+  "people_equivalent": 5689,
+  "notes": [
+    "Regional limits are simulated for the demo; confirm with the utility before any decision."
+  ]
+}

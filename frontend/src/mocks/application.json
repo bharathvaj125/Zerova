@@ -1,0 +1,26 @@
+{
+  "id": "APP-003",
+  "company": "Demo Company C",
+  "site_id": "demo-site-a",
+  "proposal": {
+    "region_id": "hyd-south",
+    "site_id": "demo-site-a",
+    "dc_type": "ai",
+    "it_mw": 50.0,
+    "utilization": 0.8,
+    "cooling": "custom",
+    "pue_annual": 1.4,
+    "pue_peak": 1.4,
+    "wue": 0.8,
+    "reclaimed_share": 0.0,
+    "campus_acres": 25.0,
+    "start_year": 2027,
+    "phases": 1
+  },
+  "status": "submitted",
+  "score": 9.9,
+  "verdict": "reject",
+  "conditions": [],
+  "submitted_at": "2026-11-28T13:29:50.650273+00:00",
+  "evidence": "simulated"
+}

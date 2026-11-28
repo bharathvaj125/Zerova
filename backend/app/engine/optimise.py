@@ -1,0 +1,79 @@
+"""Proposal optimiser: find the smallest changes that make a proposal pass every known check.
+
+Brute-forces cooling x treated-water share x capacity x phasing x region (a few hundred
+combinations), evaluates each with the same engine, keeps the best option for each kind of
+change, and returns the cheapest ones. Ties prefer a higher score, then lower freshwater
+pressure (drinking water is protected first).
+"""
+import itertools
+
+from ..constants import (COOLING_PRESETS, OPT_CAPACITY_FACTORS, OPT_CHANGE_COST, OPT_PHASES,
+                         OPT_RECLAIMED_SHARES)
+from ..data_loader import get_region, list_regions
+from ..schemas import FixOption, Proposal
+from .pressure import overall_score, verdict
+from .simulate import checks_for
+from .suggest_ai import explain
+
+
+def _changes(base: Proposal, cand: Proposal, cap: float) -> tuple[list[str], list[str], int]:
+    changes, kinds, cost = [], [], 0
+    if cand.cooling != base.cooling:
+        changes.append(f"Switch cooling to {COOLING_PRESETS[cand.cooling]['label']}")
+        kinds.append("cooling")
+    if cand.reclaimed_share != base.reclaimed_share:
+        changes.append(f"Use {round(cand.reclaimed_share * 100)}% treated wastewater for cooling")
+        kinds.append("reclaimed")
+    if cap != 1.0:
+        changes.append(f"Reduce IT capacity to {cand.it_mw:g} MW")
+        kinds.append("capacity")
+    if cand.phases != base.phases:
+        changes.append("Build in 2 phases (half the capacity first)")
+        kinds.append("phases")
+    if cand.region_id != base.region_id:
+        changes.append(f"Move to {get_region(cand.region_id).get('name', cand.region_id)}")
+        kinds.append("site")
+    cost = sum(OPT_CHANGE_COST[k] for k in kinds)
+    return changes, kinds, cost
+
+
+def _fresh(checks) -> float:
+    c = next((c for c in checks if c.resource == "freshwater_mld"), None)
+    return c.pressure_after if c and c.pressure_after is not None else 9.9
+
+
+def optimise(base: Proposal, limit: int = 3) -> list[FixOption]:
+    coolings = [base.cooling] + [c for c in COOLING_PRESETS if c != base.cooling]
+    regions = [base.region_id] + [r["id"] for r in list_regions() if r["id"] != base.region_id][:3]
+    best_per_kind: dict[tuple, tuple] = {}
+    for cooling, share, cap, phases, region_id in itertools.product(
+            coolings, OPT_RECLAIMED_SHARES, OPT_CAPACITY_FACTORS, OPT_PHASES, regions):
+        cand = base.model_copy()
+        if cooling != base.cooling:
+            preset = COOLING_PRESETS[cooling]
+            cand = cand.model_copy(update={"cooling": cooling, "pue_annual": preset["pue_annual"],
+                                           "pue_peak": preset["pue_peak"], "wue": preset["wue"]})
+        cand = cand.model_copy(update={"reclaimed_share": share, "it_mw": round(base.it_mw * cap, 2),
+                                       "phases": phases, "region_id": region_id})
+        changes, kinds, cost = _changes(base, cand, cap)
+        if cost == 0:
+            continue
+        # Phase 1 of a 2-phase build only draws half the capacity at first
+        eval_p = cand.model_copy(update={"it_mw": cand.it_mw / 2}) if phases == 2 else cand
+        checks, _ = checks_for(eval_p, get_region(region_id), include_pending=False)
+        v = verdict([c.status for c in checks])
+        if v not in ("approve", "conditional"):
+            continue
+        score = overall_score([c.score for c in checks]) or 0.0
+        key = (cost, -score, _fresh(checks))
+        k = tuple(kinds)
+        if k not in best_per_kind or key < best_per_kind[k][0]:
+            best_per_kind[k] = (key, cand, checks, score, v, changes)
+
+    options = []
+    for key, cand, checks, score, v, changes in sorted(best_per_kind.values(), key=lambda x: x[0])[:limit]:
+        opt = FixOption(label=" + ".join(changes), changes=changes, proposal=cand, checks=checks,
+                        score=round(score, 1), verdict=v, change_cost=key[0], ai_explanation="")
+        opt.ai_explanation = explain(opt)
+        options.append(opt)
+    return options

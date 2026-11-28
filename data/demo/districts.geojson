@@ -1,0 +1,150 @@
+{
+ "type": "FeatureCollection",
+ "note": "Demo geometry only (simulated). Replace with geoBoundaries / official layers.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.35,
+       17.15
+      ],
+      [
+       78.6,
+       17.15
+      ],
+      [
+       78.6,
+       17.35
+      ],
+      [
+       78.35,
+       17.35
+      ],
+      [
+       78.35,
+       17.15
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "hyd-south",
+    "region_id": "hyd-south",
+    "name": "Demo District South",
+    "evidence": "simulated"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.35,
+       17.4
+      ],
+      [
+       78.6,
+       17.4
+      ],
+      [
+       78.6,
+       17.6
+      ],
+      [
+       78.35,
+       17.6
+      ],
+      [
+       78.35,
+       17.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "hyd-north",
+    "region_id": "hyd-north",
+    "name": "Demo District North",
+    "evidence": "simulated"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.95,
+       17.45
+      ],
+      [
+       78.3,
+       17.45
+      ],
+      [
+       78.3,
+       17.7
+      ],
+      [
+       77.95,
+       17.7
+      ],
+      [
+       77.95,
+       17.45
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "west-cluster",
+    "region_id": "west-cluster",
+    "name": "Demo District West",
+    "evidence": "simulated"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.62,
+       17.15
+      ],
+      [
+       78.9,
+       17.15
+      ],
+      [
+       78.9,
+       17.4
+      ],
+      [
+       78.62,
+       17.4
+      ],
+      [
+       78.62,
+       17.15
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "east-cluster",
+    "region_id": "east-cluster",
+    "name": "Demo District East",
+    "evidence": "simulated"
+   }
+  }
+ ]
+}

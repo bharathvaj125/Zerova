@@ -1,0 +1,46 @@
+[
+  {
+    "id": "demo-site-a", "name": "Demo Site A", "region_id": "hyd-south", "district": "Demo District South",
+    "lat": 17.25, "lon": 78.47, "evidence": "simulated",
+    "land": {"zoning": "industrial", "ownership": "government", "listing": "available",
+             "area_acres": {"value": 30, "evidence": "simulated"}, "price_cr": {"value": 25, "evidence": "simulated"}},
+    "water": {"groundwater_stage_pct": {"value": 82, "evidence": "simulated"}, "reservoir_km": {"value": 12, "evidence": "simulated"},
+              "stp_km": {"value": 6, "evidence": "simulated"}, "treated_surplus_mld": {"value": 1.2, "evidence": "simulated"},
+              "bulk_supply": "to_confirm"},
+    "power": {"substation_km": {"value": 4, "evidence": "simulated"}, "substation_kv": {"value": 220, "evidence": "simulated"},
+              "district_generation_mw": {"value": null, "evidence": "unknown"}}
+  },
+  {
+    "id": "demo-site-b", "name": "Demo Site B", "region_id": "hyd-north", "district": "Demo District North",
+    "lat": 17.50, "lon": 78.48, "evidence": "simulated",
+    "land": {"zoning": "industrial", "ownership": "private", "listing": "lead",
+             "area_acres": {"value": 40, "evidence": "simulated"}, "price_cr": {"value": 35, "evidence": "simulated"}},
+    "water": {"groundwater_stage_pct": {"value": 95, "evidence": "simulated"}, "reservoir_km": {"value": 20, "evidence": "simulated"},
+              "stp_km": {"value": 9, "evidence": "simulated"}, "treated_surplus_mld": {"value": 0.4, "evidence": "simulated"},
+              "bulk_supply": "available"},
+    "power": {"substation_km": {"value": 7, "evidence": "simulated"}, "substation_kv": {"value": 132, "evidence": "simulated"},
+              "district_generation_mw": {"value": null, "evidence": "unknown"}}
+  },
+  {
+    "id": "demo-site-c", "name": "Demo Site C", "region_id": "west-cluster", "district": "Demo District West",
+    "lat": 17.58, "lon": 78.12, "evidence": "simulated",
+    "land": {"zoning": "it_ites", "ownership": "government", "listing": "available",
+             "area_acres": {"value": 20, "evidence": "simulated"}, "price_cr": {"value": 15, "evidence": "simulated"}},
+    "water": {"groundwater_stage_pct": {"value": 55, "evidence": "simulated"}, "reservoir_km": {"value": 8, "evidence": "simulated"},
+              "stp_km": {"value": null, "evidence": "unknown"}, "treated_surplus_mld": {"value": null, "evidence": "unknown"},
+              "bulk_supply": "available"},
+    "power": {"substation_km": {"value": 18, "evidence": "simulated"}, "substation_kv": {"value": 132, "evidence": "simulated"},
+              "district_generation_mw": {"value": null, "evidence": "unknown"}}
+  },
+  {
+    "id": "demo-site-d", "name": "Demo Site D", "region_id": "east-cluster", "district": "Demo District East",
+    "lat": 17.28, "lon": 78.76, "evidence": "simulated",
+    "land": {"zoning": "agricultural", "ownership": "private", "listing": "lead",
+             "area_acres": {"value": 50, "evidence": "simulated"}, "price_cr": {"value": 38, "evidence": "simulated"}},
+    "water": {"groundwater_stage_pct": {"value": 104, "evidence": "simulated"}, "reservoir_km": {"value": 5, "evidence": "simulated"},
+              "stp_km": {"value": null, "evidence": "unknown"}, "treated_surplus_mld": {"value": null, "evidence": "unknown"},
+              "bulk_supply": "unknown"},
+    "power": {"substation_km": {"value": 9, "evidence": "simulated"}, "substation_kv": {"value": 220, "evidence": "simulated"},
+              "district_generation_mw": {"value": null, "evidence": "unknown"}}
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "it_mwh": 350400.0,
+  "facility_mwh": 490559.99999999994,
+  "peak_mw": 70.0,
+  "carbon_t": 331128.0,
+  "site_water_m3": 280320.0,
+  "site_water_mld": 0.768,
+  "freshwater_mld": 0.768,
+  "reclaimed_mld": 0.0,
+  "generation_water_m3": 1177343.9999999998,
+  "generation_water_mld": 3.2255999999999996,
+  "campus_ha": 10.11715,
+  "generation_land_ha_year": 750.5567999999998
+}

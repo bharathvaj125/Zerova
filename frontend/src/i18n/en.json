@@ -1,0 +1,12 @@
+{
+  "nav.myDistrict": "My district",
+  "public.title": "What is coming to your district",
+  "public.projects": "Data centre projects",
+  "public.jobs": "Jobs disclosed",
+  "public.notDisclosed": "Not disclosed",
+  "public.waterEquivalent": "Uses as much water as about {people} people every day",
+  "status.ok": "Within limits",
+  "status.warning": "Close to the limit",
+  "status.breach": "Over the limit",
+  "status.unknown": "Unknown"
+}

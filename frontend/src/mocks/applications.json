@@ -1,0 +1,56 @@
+[
+  {
+    "id": "APP-001",
+    "company": "Demo Company A",
+    "site_id": "demo-site-a",
+    "proposal": {
+      "region_id": "hyd-south",
+      "site_id": "demo-site-a",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "custom",
+      "pue_annual": 1.4,
+      "pue_peak": 1.4,
+      "wue": 0.8,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "status": "submitted",
+    "score": null,
+    "verdict": null,
+    "conditions": [],
+    "submitted_at": "2026-11-28T09:00:00+00:00",
+    "evidence": "simulated"
+  },
+  {
+    "id": "APP-002",
+    "company": "Demo Company B",
+    "site_id": "demo-site-b",
+    "proposal": {
+      "region_id": "hyd-north",
+      "site_id": "demo-site-b",
+      "dc_type": "cloud",
+      "it_mw": 30.0,
+      "utilization": 0.65,
+      "cooling": "hybrid",
+      "pue_annual": 1.35,
+      "pue_peak": 1.45,
+      "wue": 0.8,
+      "reclaimed_share": 0.5,
+      "campus_acres": 20.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "status": "approved",
+    "score": null,
+    "verdict": null,
+    "conditions": [
+      "Use treated wastewater for at least 50% of cooling"
+    ],
+    "submitted_at": "2026-11-20T09:00:00+00:00",
+    "evidence": "simulated"
+  }
+]

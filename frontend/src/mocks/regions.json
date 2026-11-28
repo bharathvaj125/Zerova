@@ -1,0 +1,214 @@
+[
+  {
+    "id": "hyd-south",
+    "name": "Hyderabad South service area",
+    "district": "Demo District South",
+    "evidence": "simulated",
+    "resources": {
+      "grid_mw": {
+        "limit": {
+          "value": 400,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 310,
+          "evidence": "simulated"
+        },
+        "pending": {
+          "value": 30,
+          "evidence": "simulated"
+        }
+      },
+      "freshwater_mld": {
+        "limit": {
+          "value": 2.0,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 1.5,
+          "evidence": "simulated"
+        }
+      },
+      "reclaimed_mld": {
+        "limit": {
+          "value": 1.0,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 0.1,
+          "evidence": "simulated"
+        }
+      },
+      "land_ha": {
+        "limit": {
+          "value": 500,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 300,
+          "evidence": "simulated"
+        }
+      }
+    },
+    "jobs_per_project": {
+      "value": null,
+      "evidence": "unknown"
+    }
+  },
+  {
+    "id": "hyd-north",
+    "name": "Hyderabad North service area",
+    "district": "Demo District North",
+    "evidence": "simulated",
+    "resources": {
+      "grid_mw": {
+        "limit": {
+          "value": 400,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 250,
+          "evidence": "simulated"
+        }
+      },
+      "freshwater_mld": {
+        "limit": {
+          "value": 2.0,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 0.6,
+          "evidence": "simulated"
+        }
+      },
+      "reclaimed_mld": {
+        "limit": {
+          "value": 0.5,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 0.1,
+          "evidence": "simulated"
+        }
+      },
+      "land_ha": {
+        "limit": {
+          "value": 400,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 200,
+          "evidence": "simulated"
+        }
+      }
+    },
+    "jobs_per_project": {
+      "value": null,
+      "evidence": "unknown"
+    }
+  },
+  {
+    "id": "west-cluster",
+    "name": "West industrial cluster",
+    "district": "Demo District West",
+    "evidence": "simulated",
+    "resources": {
+      "grid_mw": {
+        "limit": {
+          "value": 300,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 200,
+          "evidence": "simulated"
+        }
+      },
+      "freshwater_mld": {
+        "limit": {
+          "value": 1.5,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 1.2,
+          "evidence": "simulated"
+        }
+      },
+      "reclaimed_mld": {
+        "limit": {
+          "value": 0.3,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 0.0,
+          "evidence": "simulated"
+        }
+      },
+      "land_ha": {
+        "limit": {
+          "value": 600,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 250,
+          "evidence": "simulated"
+        }
+      }
+    },
+    "jobs_per_project": {
+      "value": null,
+      "evidence": "unknown"
+    }
+  },
+  {
+    "id": "east-cluster",
+    "name": "East growth corridor",
+    "district": "Demo District East",
+    "evidence": "simulated",
+    "resources": {
+      "grid_mw": {
+        "limit": {
+          "value": null,
+          "evidence": "unknown"
+        },
+        "baseline": {
+          "value": 180,
+          "evidence": "simulated"
+        }
+      },
+      "freshwater_mld": {
+        "limit": {
+          "value": 3.0,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 1.0,
+          "evidence": "simulated"
+        }
+      },
+      "reclaimed_mld": {
+        "limit": {
+          "value": null,
+          "evidence": "unknown"
+        },
+        "baseline": {
+          "value": null,
+          "evidence": "unknown"
+        }
+      },
+      "land_ha": {
+        "limit": {
+          "value": 800,
+          "evidence": "simulated"
+        },
+        "baseline": {
+          "value": 300,
+          "evidence": "simulated"
+        }
+      }
+    },
+    "jobs_per_project": {
+      "value": null,
+      "evidence": "unknown"
+    }
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "type": "FeatureCollection",
+  "note": "Demo geometry only (simulated). Replace with geoBoundaries / official layers.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.5,
+          17.24
+        ]
+      },
+      "properties": {
+        "id": "ss-1",
+        "name": "Demo Substation 1",
+        "kv": 220,
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.45,
+          17.47
+        ]
+      },
+      "properties": {
+        "id": "ss-2",
+        "name": "Demo Substation 2",
+        "kv": 132,
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.25,
+          17.6
+        ]
+      },
+      "properties": {
+        "id": "ss-3",
+        "name": "Demo Substation 3",
+        "kv": 132,
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.7,
+          17.3
+        ]
+      },
+      "properties": {
+        "id": "ss-4",
+        "name": "Demo Substation 4",
+        "kv": 220,
+        "evidence": "simulated"
+      }
+    }
+  ]
+}

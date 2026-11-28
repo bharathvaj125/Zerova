@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.42,
+          17.22
+        ]
+      },
+      "properties": {
+        "id": "demo-dc-1",
+        "name": "Demo Facility 1",
+        "status": "operating",
+        "it_mw": 60,
+        "district": "Demo District South",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.52,
+          17.3
+        ]
+      },
+      "properties": {
+        "id": "demo-dc-2",
+        "name": "Demo Facility 2",
+        "status": "under_construction",
+        "it_mw": 100,
+        "district": "Demo District South",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4,
+          17.46
+        ]
+      },
+      "properties": {
+        "id": "demo-dc-3",
+        "name": "Demo Facility 3",
+        "status": "operating",
+        "it_mw": 40,
+        "district": "Demo District North",
+        "evidence": "simulated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.05,
+          17.52
+        ]
+      },
+      "properties": {
+        "id": "demo-dc-4",
+        "name": "Demo Facility 4",
+        "status": "announced",
+        "it_mw": null,
+        "district": "Demo District West",
+        "evidence": "simulated"
+      }
+    }
+  ]
+}

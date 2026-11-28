@@ -1,0 +1,77 @@
+{
+  "site_id": "demo-site-a",
+  "name": "Demo Site A",
+  "land": {
+    "zoning": "industrial",
+    "ownership": "government",
+    "listing": "available",
+    "route": "apply_allotment",
+    "area_acres": {
+      "value": 30.0,
+      "unit": "acres",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "price_cr": {
+      "value": 25.0,
+      "unit": "INR crore",
+      "evidence": "simulated",
+      "source_id": null
+    }
+  },
+  "water": {
+    "groundwater": "semi_critical",
+    "groundwater_stage_pct": {
+      "value": 82.0,
+      "unit": "%",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "reservoir_km": {
+      "value": 12.0,
+      "unit": "km",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "stp_km": {
+      "value": 6.0,
+      "unit": "km",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "treated_surplus_mld": {
+      "value": 1.2,
+      "unit": "MLD",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "bulk_supply": "to_confirm"
+  },
+  "power": {
+    "substation_km": {
+      "value": 4.0,
+      "unit": "km",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "substation_kv": {
+      "value": 220.0,
+      "unit": "kV",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "district_generation_mw": {
+      "value": null,
+      "unit": "MW",
+      "evidence": "unknown",
+      "source_id": null
+    },
+    "connection": "likely",
+    "grid_factor": {
+      "value": 0.675,
+      "unit": "t CO2/MWh",
+      "evidence": "reported",
+      "source_id": null
+    }
+  }
+}

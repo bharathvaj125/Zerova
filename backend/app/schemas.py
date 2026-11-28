@@ -1,0 +1,172 @@
+"""API contract (Pydantic). Mirrors frontend/src/types.ts — change both together."""
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+Evidence = Literal["reported", "estimated", "assumed", "simulated", "unknown"]
+Status = Literal["ok", "warning", "breach", "unknown"]
+Verdict = Literal["approve", "conditional", "reject", "unconfirmed"]
+Cooling = Literal["air", "evaporative", "hybrid", "liquid", "custom"]
+DcType = Literal["ai", "cloud", "enterprise", "edge"]
+Resource = Literal["grid_mw", "freshwater_mld", "reclaimed_mld", "land_ha"]
+
+
+class Num(BaseModel):
+    value: Optional[float] = None
+    unit: str
+    evidence: Evidence = "unknown"
+    source_id: Optional[str] = None
+
+
+class Proposal(BaseModel):
+    region_id: str
+    site_id: Optional[str] = None
+    dc_type: DcType = "ai"
+    it_mw: float = Field(gt=0)
+    utilization: float = Field(ge=0, le=1)
+    cooling: Cooling = "custom"
+    pue_annual: float = Field(ge=1)
+    pue_peak: float = Field(ge=1)
+    wue: float = Field(ge=0)
+    reclaimed_share: float = Field(default=0, ge=0, le=1)
+    campus_acres: float = Field(ge=0)
+    start_year: int = 2027
+    phases: Literal[1, 2] = 1
+
+
+class Footprint(BaseModel):
+    it_mwh: float
+    facility_mwh: float
+    peak_mw: float
+    carbon_t: float
+    site_water_m3: float
+    site_water_mld: float
+    freshwater_mld: float
+    reclaimed_mld: float
+    generation_water_m3: float
+    generation_water_mld: float
+    campus_ha: float
+    generation_land_ha_year: float
+
+
+class ResourceCheck(BaseModel):
+    resource: Resource
+    limit: Num
+    baseline: Num
+    after: Num
+    pressure_before: Optional[float]
+    pressure_after: Optional[float]
+    status: Status
+    score: Optional[float]
+
+
+class SimulateResult(BaseModel):
+    proposal: Proposal
+    footprint: Footprint
+    checks: list[ResourceCheck]
+    binding: Optional[str]
+    score: Optional[float]
+    verdict: Verdict
+    headroom_mw: Num
+    jobs: Num
+    people_equivalent: int
+    notes: list[str] = []
+
+
+class FixOption(BaseModel):
+    label: str
+    changes: list[str]
+    proposal: Proposal
+    checks: list[ResourceCheck]
+    score: Optional[float]
+    verdict: Verdict
+    change_cost: int
+    ai_explanation: str
+
+
+class LandCheck(BaseModel):
+    zoning: Literal["industrial", "it_ites", "agricultural", "residential", "conservation", "unknown"]
+    ownership: Literal["government", "private", "unknown"]
+    listing: Literal["available", "allotted", "lead", "unknown"]
+    route: Literal["apply_allotment", "negotiate_owner", "not_permitted", "to_confirm"]
+    area_acres: Num
+    price_cr: Num
+
+
+class WaterCheck(BaseModel):
+    groundwater: Literal["safe", "semi_critical", "critical", "over_exploited", "unknown"]
+    groundwater_stage_pct: Num
+    reservoir_km: Num
+    stp_km: Num
+    treated_surplus_mld: Num
+    bulk_supply: Literal["available", "to_confirm", "unknown"]
+
+
+class PowerCheck(BaseModel):
+    substation_km: Num
+    substation_kv: Num
+    district_generation_mw: Num
+    connection: Literal["likely", "to_confirm", "unknown"]
+    grid_factor: Num
+
+
+class SiteVerification(BaseModel):
+    site_id: str
+    name: str
+    region_id: str
+    district: str
+    lat: float
+    lon: float
+    land: LandCheck
+    water: WaterCheck
+    power: PowerCheck
+    group: Literal["viable", "to_confirm", "excluded"]
+    rank_score: Optional[float]
+    reasons: list[str]
+
+
+class Requirements(BaseModel):
+    region: Optional[str] = None
+    min_acres: Optional[float] = None
+    max_price_cr: Optional[float] = None
+    tenure: Literal["buy", "lease", "either"] = "either"
+    it_mw: Optional[float] = None
+    water_mld: Optional[float] = None
+    water_source: Literal["any", "freshwater", "treated", "mixed"] = "any"
+    dc_type: DcType = "ai"
+    cooling: Cooling = "hybrid"
+
+
+class ProjectionRequest(BaseModel):
+    proposal: Proposal
+    growth: Literal["low", "base", "high"] = "base"
+
+
+class Application(BaseModel):
+    id: str
+    company: str
+    site_id: Optional[str]
+    proposal: Proposal
+    status: Literal["submitted", "under_review", "approved", "conditional", "rejected"] = "submitted"
+    score: Optional[float] = None
+    verdict: Optional[Verdict] = None
+    conditions: list[str] = []
+    submitted_at: str
+    evidence: Evidence = "simulated"
+
+
+class ApplicationCreate(BaseModel):
+    company: str
+    site_id: Optional[str] = None
+    proposal: Proposal
+
+
+class ApplicationDecision(BaseModel):
+    status: Literal["under_review", "approved", "conditional", "rejected"]
+    conditions: list[str] = []
+
+
+class Feedback(BaseModel):
+    district: Optional[str] = None
+    message: str
+    contact: Optional[str] = None

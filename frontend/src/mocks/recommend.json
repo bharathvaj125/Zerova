@@ -1,0 +1,347 @@
+[
+  {
+    "site_id": "demo-site-b",
+    "name": "Demo Site B",
+    "region_id": "hyd-north",
+    "district": "Demo District North",
+    "lat": 17.5,
+    "lon": 78.48,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "private",
+      "listing": "lead",
+      "route": "negotiate_owner",
+      "area_acres": {
+        "value": 40.0,
+        "unit": "acres",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "price_cr": {
+        "value": 35.0,
+        "unit": "INR crore",
+        "evidence": "simulated",
+        "source_id": null
+      }
+    },
+    "water": {
+      "groundwater": "critical",
+      "groundwater_stage_pct": {
+        "value": 95.0,
+        "unit": "%",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "reservoir_km": {
+        "value": 20.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "stp_km": {
+        "value": 9.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "treated_surplus_mld": {
+        "value": 0.4,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "bulk_supply": "available"
+    },
+    "power": {
+      "substation_km": {
+        "value": 7.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "substation_kv": {
+        "value": 132.0,
+        "unit": "kV",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null
+      }
+    },
+    "group": "viable",
+    "rank_score": 40.7,
+    "reasons": [
+      "Groundwater is critical: use bulk or treated water, not borewells",
+      "Meets all selected requirements"
+    ]
+  },
+  {
+    "site_id": "demo-site-a",
+    "name": "Demo Site A",
+    "region_id": "hyd-south",
+    "district": "Demo District South",
+    "lat": 17.25,
+    "lon": 78.47,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "available",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": 30.0,
+        "unit": "acres",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "price_cr": {
+        "value": 25.0,
+        "unit": "INR crore",
+        "evidence": "simulated",
+        "source_id": null
+      }
+    },
+    "water": {
+      "groundwater": "semi_critical",
+      "groundwater_stage_pct": {
+        "value": 82.0,
+        "unit": "%",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "reservoir_km": {
+        "value": 12.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "stp_km": {
+        "value": 6.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "treated_surplus_mld": {
+        "value": 1.2,
+        "unit": "MLD",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "bulk_supply": "to_confirm"
+    },
+    "power": {
+      "substation_km": {
+        "value": 4.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "demo-site-c",
+    "name": "Demo Site C",
+    "region_id": "west-cluster",
+    "district": "Demo District West",
+    "lat": 17.58,
+    "lon": 78.12,
+    "land": {
+      "zoning": "it_ites",
+      "ownership": "government",
+      "listing": "available",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": 20.0,
+        "unit": "acres",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "price_cr": {
+        "value": 15.0,
+        "unit": "INR crore",
+        "evidence": "simulated",
+        "source_id": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 55.0,
+        "unit": "%",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "reservoir_km": {
+        "value": 8.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "stp_km": {
+        "value": null,
+        "unit": "km",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "bulk_supply": "available"
+    },
+    "power": {
+      "substation_km": {
+        "value": 18.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "substation_kv": {
+        "value": 132.0,
+        "unit": "kV",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "connection": "to_confirm",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Only 20 acres (needs 25)"
+    ]
+  },
+  {
+    "site_id": "demo-site-d",
+    "name": "Demo Site D",
+    "region_id": "east-cluster",
+    "district": "Demo District East",
+    "lat": 17.28,
+    "lon": 78.76,
+    "land": {
+      "zoning": "agricultural",
+      "ownership": "private",
+      "listing": "lead",
+      "route": "not_permitted",
+      "area_acres": {
+        "value": 50.0,
+        "unit": "acres",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "price_cr": {
+        "value": 38.0,
+        "unit": "INR crore",
+        "evidence": "simulated",
+        "source_id": null
+      }
+    },
+    "water": {
+      "groundwater": "over_exploited",
+      "groundwater_stage_pct": {
+        "value": 104.0,
+        "unit": "%",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "reservoir_km": {
+        "value": 5.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "stp_km": {
+        "value": null,
+        "unit": "km",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "bulk_supply": "unknown"
+    },
+    "power": {
+      "substation_km": {
+        "value": 9.0,
+        "unit": "km",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "simulated",
+        "source_id": null
+      },
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Land zoned agricultural: data centre not permitted"
+    ]
+  }
+]
