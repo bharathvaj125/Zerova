@@ -1,6 +1,6 @@
 """Site recommendation: hard requirements first, then ranking. A failed requirement is never viable."""
-from ..constants import COOLING_PRESETS, DC_TYPE_PRESETS
-from ..data_loader import list_sites
+from ..constants import COOLING_PRESETS, DC_TYPE_PRESETS, HOURS_PER_YEAR
+from ..data_loader import get_region, list_sites
 from ..schemas import Proposal, Requirements, SiteVerification
 from .simulate import simulate
 from .suggest_ai import NAMES
@@ -10,14 +10,19 @@ from .verify import verify_site
 def proposal_from(req: Requirements, site: dict) -> Proposal:
     cooling = req.cooling if req.cooling in COOLING_PRESETS else DC_TYPE_PRESETS[req.dc_type]["default_cooling"]
     preset = COOLING_PRESETS[cooling]
+    it_mw = req.it_mw or 50
+    utilization = DC_TYPE_PRESETS[req.dc_type]["utilization"]
+    wue = preset["wue"]
+    if req.water_mld is not None:  # the company's own water need replaces the cooling preset estimate
+        wue = max(req.water_mld, 0) * 365 * 1000 / (it_mw * utilization * HOURS_PER_YEAR)
     return Proposal(region_id=site["region_id"], site_id=site["id"], dc_type=req.dc_type,
-                    it_mw=req.it_mw or 50, utilization=DC_TYPE_PRESETS[req.dc_type]["utilization"],
+                    it_mw=it_mw, utilization=utilization,
                     cooling=cooling, pue_annual=preset["pue_annual"], pue_peak=preset["pue_peak"],
-                    wue=preset["wue"], reclaimed_share=1.0 if req.water_source == "treated" else 0.0,
+                    wue=wue, reclaimed_share={"treated": 1.0, "mixed": 0.5}.get(req.water_source, 0.0),
                     campus_acres=req.min_acres or 25)
 
 
-def recommend(req: Requirements) -> list[SiteVerification]:
+def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]:
     results = []
     prices = [s["land"]["price_cr"]["value"] for s in list_sites() if s["land"].get("price_cr", {}).get("value")]
     pmin, pmax = (min(prices), max(prices)) if prices else (0, 1)
@@ -35,7 +40,7 @@ def recommend(req: Requirements) -> list[SiteVerification]:
         if req.max_price_cr and land.price_cr.value is not None and land.price_cr.value > req.max_price_cr:
             group = "excluded"
             reasons.append(f"Price INR {land.price_cr.value:g} cr is above budget")
-        sim = simulate(proposal_from(req, site), land_route=land.route)
+        sim = simulate(proposal_from(req, site), land_route=land.route, region_of=region_of)
         if sim.verdict == "reject" and group != "excluded":
             group = "excluded"
             reasons.append(f"Regional {NAMES.get(sim.binding, sim.binding)} limit would be breached "
@@ -49,13 +54,28 @@ def recommend(req: Requirements) -> list[SiteVerification]:
         if land.land_cover and land.land_cover.flag and group != "excluded":
             group = "to_confirm"
             reasons.append(f"Satellite land cover (2021): {land.land_cover.flag}")
+        # a requirement that cannot be checked is not a pass
+        unchecked = []
+        if req.min_acres and land.area_acres.value is None:
+            unchecked.append("area")
+        if req.max_price_cr and land.price_cr.value is None:
+            unchecked.append("price")
+        if req.tenure != "either":
+            unchecked.append(f"{req.tenure} terms")
+        if unchecked and group != "excluded":
+            group = "to_confirm"
+            reasons.append(f"Not published, confirm with the land provider: {', '.join(unchecked)}")
         if group == "viable":
             reasons.append("Meets all selected requirements")
         rank = None
         if group != "excluded" and sim.score is not None:
             price = land.price_cr.value
-            business = 1.0 if price is None or pmax == pmin else (pmax - price) / (pmax - pmin)
-            rank = round(0.6 * sim.score + 0.4 * business * 100, 1)
+            if price is None or pmax == pmin:
+                rank = round(sim.score, 1)  # no price to compare: environmental score only
+                if price is None:
+                    reasons.append("Ranked on environmental score only (price not published)")
+            else:
+                rank = round(0.6 * sim.score + 0.4 * (pmax - price) / (pmax - pmin) * 100, 1)
         results.append(SiteVerification(site_id=site["id"], name=site["name"], region_id=site["region_id"],
                                         district=site["district"], lat=site["lat"], lon=site["lon"],
                                         land=land, water=water, power=power, group=group,

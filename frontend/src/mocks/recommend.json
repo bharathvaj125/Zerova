@@ -95,7 +95,7 @@
       }
     },
     "group": "viable",
-    "rank_score": 40.7,
+    "rank_score": 30.9,
     "reasons": [
       "Groundwater is critical: use bulk or treated water, not borewells",
       "Meets all selected requirements"
@@ -211,9 +211,11 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 75.5,
+    "rank_score": 42.8,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price",
+      "Ranked on environmental score only (price not published)"
     ]
   },
   {
@@ -327,9 +329,11 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 75.5,
+    "rank_score": 42.8,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price",
+      "Ranked on environmental score only (price not published)"
     ]
   },
   {
@@ -442,9 +446,11 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 75.5,
+    "rank_score": 42.8,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price",
+      "Ranked on environmental score only (price not published)"
     ]
   },
   {
@@ -558,9 +564,11 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 75.5,
+    "rank_score": 42.8,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price",
+      "Ranked on environmental score only (price not published)"
     ]
   },
   {
@@ -675,7 +683,8 @@
     "rank_score": null,
     "reasons": [
       "Groundwater is over-exploited: use bulk or treated water, not borewells",
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price"
     ]
   },
   {

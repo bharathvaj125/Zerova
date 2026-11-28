@@ -132,6 +132,25 @@ def test_ledger_does_not_sum_phases_of_one_campus():
     assert summarise(rows, "r")["operating"]["reported_it_mw"] == 19
 
 
+def test_unknown_price_or_area_is_never_a_pass_or_a_bargain():
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    for r in recommend(Requirements(min_acres=25, max_price_cr=40, it_mw=50)):
+        if r.land.price_cr.value is None or r.land.area_acres.value is None:
+            assert r.group != "viable", r.name
+        if r.land.price_cr.value is None and r.rank_score is not None:
+            assert any("environmental score only" in x for x in r.reasons), r.name
+
+
+def test_company_water_need_and_mixed_source_are_used():
+    from app.engine.recommend import proposal_from
+    from app.schemas import Requirements
+    site = {"id": "s", "region_id": "tg-rangareddy"}
+    p = proposal_from(Requirements(it_mw=50, water_mld=0.9, water_source="mixed"), site)
+    assert footprint(p).site_water_mld == pytest.approx(0.9)
+    assert footprint(p).freshwater_mld == pytest.approx(0.45)
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")
