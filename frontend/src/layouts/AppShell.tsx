@@ -74,35 +74,59 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
   );
 }
 
-/** The menu, laid out across the top. On narrow screens it scrolls sideways and keeps the current page in view. */
-function TopMenu() {
+/** Shorter names for phones; wider screens show the full page name. */
+const SHORT_LABEL: Record<string, string> = {
+  "/company": "Needs", "/recommendations": "Matches", "/compare": "Compare", "/authority": "Impact",
+  "/applications": "Requests", "/analyst": "Compare", "/public": "District", "/glossary": "Help", "/methodology": "Method",
+};
+
+/** The menu: a floating dock at the bottom of the screen. Each page is an icon above its name, and the page you are on
+ *  is the highlighted capsule. When the pages do not fit, it scrolls sideways and keeps the current one in view. */
+function BottomDock() {
   const user = useUser();
   const { t } = useLanguage();
   const { pathname } = useLocation();
-  const bar = useRef<HTMLElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const nav = bar.current;
-    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (nav && active) nav.scrollTo({ left: active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
+    const box = scroller.current;
+    const active = box?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!box || !active) return;
+    const offset = active.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+    box.scrollTo({ left: offset - (box.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
   }, [pathname]);
 
   return (
-    <nav ref={bar} aria-label={`${ROLE_LABEL[user.role]} navigation`} className="zv-menu relative flex gap-1 overflow-x-auto px-2 pb-2 sm:px-4">
-      <div className="mx-auto flex w-max gap-1">
-        {NAV[user.role].map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.to === "/"} className="relative block shrink-0 rounded-full">
-            {({ isActive }) => (
-              <span className={`relative flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors ${isActive ? "text-[#04210f]" : "text-[#ecfdf5]/80 hover:bg-white/10 hover:text-white"}`}>
-                {isActive && <motion.span layoutId="menu-glow" className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_20px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                <Icon name={item.icon} className="relative h-[17px] w-[17px] shrink-0" />
-                <span className="relative">{user.role === "public" && PUBLIC_NAV_KEYS[item.to] ? t(PUBLIC_NAV_KEYS[item.to]) : item.label}</span>
-              </span>
-            )}
-          </NavLink>
-        ))}
-      </div>
-    </nav>
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-2 print:hidden">
+      <motion.nav aria-label={`${ROLE_LABEL[user.role]} navigation`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.1 }}
+        className="zv-bar pointer-events-auto max-w-full rounded-[28px] border border-lime-300/25 shadow-2xl shadow-emerald-950/40">
+        <div ref={scroller} className="zv-menu overflow-x-auto rounded-[28px] px-2 py-2">
+          <div className="mx-auto flex w-max">
+            {NAV[user.role].map((item) => {
+              const full = user.role === "public" && PUBLIC_NAV_KEYS[item.to] ? t(PUBLIC_NAV_KEYS[item.to]) : item.label;
+              // translated public labels are already short, so they are used at every width
+              const short = user.role === "public" ? full : SHORT_LABEL[item.to] ?? full;
+              return (
+                <NavLink key={item.to} to={item.to} end={item.to === "/"} title={full} className="group flex w-[72px] shrink-0 flex-col items-center gap-1 rounded-2xl sm:w-[108px]">
+                  {({ isActive }) => (
+                    <>
+                      <span className={`relative flex h-9 w-14 items-center justify-center rounded-full transition-colors ${isActive ? "text-[#04210f]" : "text-[#d1fae5] group-hover:bg-white/10 group-hover:text-white"}`}>
+                        {isActive && <motion.span layoutId="menu-glow" className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_20px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                        <Icon name={item.icon} className="relative h-5 w-5" />
+                      </span>
+                      <span className={`max-w-full truncate px-1 text-[11px] font-semibold leading-tight ${isActive ? "text-white" : "text-[#ecfdf5]/75 group-hover:text-white"}`}>
+                        <span className="sm:hidden">{short}</span>
+                        <span className="hidden sm:inline">{full}</span>
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        </div>
+      </motion.nav>
+    </div>
   );
 }
 
@@ -242,10 +266,9 @@ export default function AppShell() {
             </button>
           </div>
         </div>
-        <TopMenu />
       </header>
 
-      <main className="zv-aurora w-full flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <main className="zv-aurora w-full flex-1 px-4 pb-32 pt-5 sm:px-6 sm:pt-7 lg:px-8 print:pb-0">
         <div className="mx-auto w-full max-w-7xl">
           {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
           <AnimatePresence mode="wait" initial={false}>
@@ -255,6 +278,8 @@ export default function AppShell() {
           </AnimatePresence>
         </div>
       </main>
+
+      <BottomDock />
     </div>
   );
 }

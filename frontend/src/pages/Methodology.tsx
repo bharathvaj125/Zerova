@@ -272,7 +272,7 @@ function Calculator() {
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[19rem_1fr]">
-      <div className={`${panel} space-y-4 lg:sticky lg:top-32`}>
+      <div className={`${panel} space-y-4 lg:sticky lg:top-20`}>
         <h2 className="text-base font-semibold text-ink">Your facility</h2>
         <Slider label="IT capacity" value={itMw} min={5} max={200} step={5} suffix=" MW" onChange={setItMw} />
         <Slider label="Utilisation" value={use} min={30} max={100} step={5} suffix="%" onChange={setUse} />
