@@ -16,7 +16,7 @@ from .engine.projection import projection
 from .engine.recommend import recommend
 from .engine.simulate import simulate
 from .engine.suggest_ai import advise, ai_enabled
-from .engine.verify import verify_site
+from .engine.verify import route_for_site, verify_site
 from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
@@ -152,7 +152,7 @@ def get_application(app_id: str):
 @app.post("/api/applications", response_model=Application)
 def create_application(body: ApplicationCreate):
     _check_region(body.proposal)
-    sim = simulate(body.proposal)
+    sim = simulate(body.proposal, land_route=route_for_site(body.site_id or body.proposal.site_id))
     a = Application(id=store.next_id(), company=body.company, site_id=body.site_id, proposal=body.proposal,
                     status="submitted", score=sim.score, verdict=sim.verdict,
                     submitted_at=datetime.now(timezone.utc).isoformat())
@@ -164,7 +164,7 @@ def decide_application(app_id: str, body: ApplicationDecision):
     a = store.get_application(app_id)
     if a is None:
         raise HTTPException(404, "Unknown application")
-    sim = simulate(a.proposal)
+    sim = simulate(a.proposal, land_route=route_for_site(a.site_id))
     return store.save_application(a.model_copy(update={"status": body.status, "conditions": body.conditions,
                                                        "score": sim.score, "verdict": sim.verdict}))
 

@@ -18328,6 +18328,606 @@
     ]
   },
   {
+    "site_id": "tg-chandanvelly",
+    "name": "Chandanvelly Industrial Park (TGIIC)",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.163,
+    "lon": 78.203,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 8.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Shabd Lake",
+      "stp_km": {
+        "value": 25.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 4.9,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Chegur Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "tg-mirkhanpet",
+    "name": "Bharat Future City / Mirkhanpet Data City",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.105,
+    "lon": 78.525,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 14.4,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Ibrahimpatnam Cheruvu",
+      "stp_km": {
+        "value": 30.6,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Sewage treatment for water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 5.5,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 400.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Maheshwaram",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "tg-raviryala",
+    "name": "E-City / Raviryala Electronics Park",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.207,
+    "lon": 78.508,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 6.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Kurmalguda Cheruvu",
+      "stp_km": {
+        "value": 19.3,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Sewage treatment for water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 2.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Fabcity Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "tg-shamshabad",
+    "name": "Shamshabad Airport Tech Corridor",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.24,
+    "lon": 78.429,
+    "land": {
+      "zoning": "it_ites",
+      "ownership": "private",
+      "listing": "lead",
+      "route": "negotiate_owner",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 6.4,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Umda Sagar",
+      "stp_km": {
+        "value": 12.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 5.2,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shamshabad Substation",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "tg-maheshwaram",
+    "name": "Maheshwaram Hardware Park / EMC",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.136,
+    "lon": 78.434,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 17.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Kurmalguda Cheruvu",
+      "stp_km": {
+        "value": 23.5,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 9.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Fabcity Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
+    "site_id": "tg-budvel",
+    "name": "Budvel IT / Knowledge Park",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.343,
+    "lon": 78.391,
+    "land": {
+      "zoning": "it_ites",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 3.0,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Bairagiguda Lake",
+      "stp_km": {
+        "value": 3.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 3.9,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shivrampally TS Transco Sub station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "excluded",
+    "rank_score": null,
+    "reasons": [
+      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+    ]
+  },
+  {
     "site_id": "osm-node-7244134446",
     "name": "Fresh Meat",
     "region_id": "tg-rangareddy",

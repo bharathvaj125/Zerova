@@ -63,7 +63,10 @@
   "jobs": null,
   "evidence": "reported",
   "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)",
-  "source_url": "https://www.datacentermap.com/india/hyderabad/amazon-aws-hyd-fab-a/"
+  "source_url": "https://www.datacentermap.com/india/hyderabad/amazon-aws-hyd-fab-a/",
+  "benefit_sources": [
+   "https://www.aboutamazon.in/"
+  ]
  },
  {
   "id": "IN027",
@@ -415,7 +418,10 @@
   "jobs": null,
   "evidence": "reported",
   "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)",
-  "source_url": "https://www.datacentermap.com/india/hyderabad/ctrls-hyderabad-dc4/"
+  "source_url": "https://www.datacentermap.com/india/hyderabad/ctrls-hyderabad-dc4/",
+  "benefit_sources": [
+   "https://www.ctrls.com/"
+  ]
  },
  {
   "id": "IN121",
@@ -481,7 +487,10 @@
   "jobs": null,
   "evidence": "reported",
   "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)",
-  "source_url": "https://www.datacentermap.com/india/hyderabad/microsoft-mekaguda/"
+  "source_url": "https://www.datacentermap.com/india/hyderabad/microsoft-mekaguda/",
+  "benefit_sources": [
+   "https://invest.telangana.gov.in/"
+  ]
  },
  {
   "id": "IN145",
@@ -591,7 +600,10 @@
   "jobs": null,
   "evidence": "reported",
   "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)",
-  "source_url": "https://www.datacentermap.com/india/hyderabad/nxtra-hyderabad-i/"
+  "source_url": "https://www.datacentermap.com/india/hyderabad/nxtra-hyderabad-i/",
+  "benefit_sources": [
+   "https://invest.telangana.gov.in/"
+  ]
  },
  {
   "id": "IN193",
@@ -701,7 +713,10 @@
   "jobs": null,
   "evidence": "reported",
   "source_id": "india-datacentre-ej inventory (CC BY-NC 4.0)",
-  "source_url": "https://www.datacentermap.com/india/hyderabad/stt-hyderabad-dc1/"
+  "source_url": "https://www.datacentermap.com/india/hyderabad/stt-hyderabad-dc1/",
+  "benefit_sources": [
+   "https://invest.telangana.gov.in/"
+  ]
  },
  {
   "id": "IN261",

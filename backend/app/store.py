@@ -25,8 +25,12 @@ def _conn() -> sqlite3.Connection:
 def init() -> None:
     with _lock, _conn() as c:
         if c.execute("SELECT COUNT(*) FROM applications").fetchone()[0] == 0:
+            from .engine.simulate import simulate  # local import: engine depends on data, not on the store
+            from .engine.verify import route_for_site
             for a in load("applications.json"):
                 app = Application(**a)
+                sim = simulate(app.proposal, land_route=route_for_site(app.site_id))
+                app = app.model_copy(update={"score": sim.score, "verdict": sim.verdict})
                 c.execute("INSERT INTO applications VALUES (?,?,?)", (app.id, app.submitted_at, app.model_dump_json()))
 
 

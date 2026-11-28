@@ -4,7 +4,7 @@
     "company": "Demo Company A",
     "site_id": "demo-site-a",
     "proposal": {
-      "region_id": "hyd-south",
+      "region_id": "tg-rangareddy",
       "site_id": "demo-site-a",
       "dc_type": "ai",
       "it_mw": 50.0,
@@ -19,10 +19,62 @@
       "phases": 1
     },
     "status": "submitted",
-    "score": null,
-    "verdict": null,
+    "score": 9.9,
+    "verdict": "reject",
     "conditions": [],
     "submitted_at": "2026-11-28T09:00:00+00:00",
+    "evidence": "simulated"
+  },
+  {
+    "id": "APP-006",
+    "company": "Demo Company F",
+    "site_id": "tg-maheshwaram",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-maheshwaram",
+      "dc_type": "edge",
+      "it_mw": 8.0,
+      "utilization": 0.4,
+      "cooling": "air",
+      "pue_annual": 1.5,
+      "pue_peak": 1.6,
+      "wue": 0.2,
+      "reclaimed_share": 0.0,
+      "campus_acres": 5.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "status": "submitted",
+    "score": 58.9,
+    "verdict": "conditional",
+    "conditions": [],
+    "submitted_at": "2026-11-27T16:45:00+00:00",
+    "evidence": "simulated"
+  },
+  {
+    "id": "APP-003",
+    "company": "Demo Company C",
+    "site_id": "tg-chandanvelly",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-chandanvelly",
+      "dc_type": "ai",
+      "it_mw": 40.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 30.0,
+      "start_year": 2028,
+      "phases": 2
+    },
+    "status": "under_review",
+    "score": 45.0,
+    "verdict": "conditional",
+    "conditions": [],
+    "submitted_at": "2026-11-24T11:30:00+00:00",
     "evidence": "simulated"
   },
   {
@@ -30,7 +82,7 @@
     "company": "Demo Company B",
     "site_id": "demo-site-b",
     "proposal": {
-      "region_id": "hyd-north",
+      "region_id": "tg-medchal",
       "site_id": "demo-site-b",
       "dc_type": "cloud",
       "it_mw": 30.0,
@@ -45,12 +97,69 @@
       "phases": 1
     },
     "status": "approved",
-    "score": null,
-    "verdict": null,
+    "score": 68.8,
+    "verdict": "approve",
     "conditions": [
       "Use treated wastewater for at least 50% of cooling"
     ],
     "submitted_at": "2026-11-20T09:00:00+00:00",
+    "evidence": "simulated"
+  },
+  {
+    "id": "APP-004",
+    "company": "Demo Company D",
+    "site_id": "demo-site-c",
+    "proposal": {
+      "region_id": "tg-sangareddy",
+      "site_id": "demo-site-c",
+      "dc_type": "enterprise",
+      "it_mw": 20.0,
+      "utilization": 0.5,
+      "cooling": "air",
+      "pue_annual": 1.5,
+      "pue_peak": 1.6,
+      "wue": 0.2,
+      "reclaimed_share": 0.0,
+      "campus_acres": 15.0,
+      "start_year": 2027,
+      "phases": 2
+    },
+    "status": "conditional",
+    "score": 55.2,
+    "verdict": "conditional",
+    "conditions": [
+      "Confirm 132 kV connection capacity with TSTRANSCO",
+      "Phase the build: 10 MW first, 10 MW after review"
+    ],
+    "submitted_at": "2026-11-18T15:10:00+00:00",
+    "evidence": "simulated"
+  },
+  {
+    "id": "APP-005",
+    "company": "Demo Company E",
+    "site_id": "demo-site-d",
+    "proposal": {
+      "region_id": "tg-yadadri-bhongiri",
+      "site_id": "demo-site-d",
+      "dc_type": "cloud",
+      "it_mw": 60.0,
+      "utilization": 0.65,
+      "cooling": "evaporative",
+      "pue_annual": 1.3,
+      "pue_peak": 1.4,
+      "wue": 1.8,
+      "reclaimed_share": 0.0,
+      "campus_acres": 50.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "status": "rejected",
+    "score": 45.8,
+    "verdict": "reject",
+    "conditions": [
+      "Site is zoned agricultural: data centre not permitted"
+    ],
+    "submitted_at": "2026-11-15T10:00:00+00:00",
     "evidence": "simulated"
   }
 ]

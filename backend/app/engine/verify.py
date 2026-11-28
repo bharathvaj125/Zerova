@@ -101,6 +101,17 @@ def _district_generation(region_id: str) -> Num:
 _CACHE: dict[str, tuple] = {}
 
 
+def route_for_site(site_id: Optional[str]) -> Optional[str]:
+    """Land route for a known site id (None if no site or unknown id)."""
+    if not site_id:
+        return None
+    from ..data_loader import get_site
+    try:
+        return verify_site(get_site(site_id))[0].route
+    except KeyError:
+        return None
+
+
 def verify_site(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     """Cached per site id: the frozen layers do not change while the server runs."""
     key = site.get("id")

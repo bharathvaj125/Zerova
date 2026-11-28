@@ -220,6 +220,162 @@
   }
  },
  {
+  "id": "tg-chandanvelly",
+  "name": "Chandanvelly Industrial Park (TGIIC)",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.163,
+  "lon": 78.203,
+  "evidence": "reported",
+  "source_url": "https://tgiic.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "industrial",
+   "ownership": "government",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
+  "id": "tg-mirkhanpet",
+  "name": "Bharat Future City / Mirkhanpet Data City",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.105,
+  "lon": 78.525,
+  "evidence": "reported",
+  "source_url": "https://invest.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "industrial",
+   "ownership": "government",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
+  "id": "tg-raviryala",
+  "name": "E-City / Raviryala Electronics Park",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.207,
+  "lon": 78.508,
+  "evidence": "reported",
+  "source_url": "https://tgiic.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "industrial",
+   "ownership": "government",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
+  "id": "tg-shamshabad",
+  "name": "Shamshabad Airport Tech Corridor",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.24,
+  "lon": 78.429,
+  "evidence": "reported",
+  "source_url": "https://invest.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "it_ites",
+   "ownership": "private",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
+  "id": "tg-maheshwaram",
+  "name": "Maheshwaram Hardware Park / EMC",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.136,
+  "lon": 78.434,
+  "evidence": "reported",
+  "source_url": "https://tgiic.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "industrial",
+   "ownership": "government",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
+  "id": "tg-budvel",
+  "name": "Budvel IT / Knowledge Park",
+  "region_id": "tg-rangareddy",
+  "district": "Rangareddy",
+  "lat": 17.343,
+  "lon": 78.391,
+  "evidence": "reported",
+  "source_url": "https://tgiic.telangana.gov.in/",
+  "date_checked": "2026-11-28",
+  "land": {
+   "zoning": "it_ites",
+   "ownership": "government",
+   "listing": "lead",
+   "area_acres": {
+    "value": null,
+    "evidence": "unknown"
+   },
+   "price_cr": {
+    "value": null,
+    "evidence": "unknown"
+   }
+  },
+  "water": {},
+  "power": {}
+ },
+ {
   "id": "osm-node-7244134446",
   "name": "Fresh Meat",
   "region_id": "tg-rangareddy",

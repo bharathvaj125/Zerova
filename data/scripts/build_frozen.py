@@ -227,17 +227,38 @@ def main():
                            "operator": f["properties"].get("operator"), "status": "operating",
                            "it_mw": None, "region_id": d["id"] if d else None, "district": d["name"] if d else None,
                            "lat": lat, "lon": lon, "jobs": None, "evidence": "reported", "source_id": "osm"})
+    # 4) Team benefits sheet: add disclosed jobs / investment to a listed facility of the same operator;
+    #    only operators not already listed become new "announced" entries (district-level location).
+    def op_key(name):
+        words = [w for w in (name or "").lower().replace("(", " ").replace(")", " ").split() if len(w) > 2]
+        return words[0] if words else ""
+
+    benefits_used = 0
     for i, r in enumerate(read_csv("benefits_manual.csv")):
+        jobs, inv, mw = num(r.get("jobs_promised")), num(r.get("investment_inr_crore")), num(r.get("it_mw"))
+        key = op_key(r.get("operator"))
+        match = [f for f in facilities if key and op_key(f.get("operator")) == key]
+        if match:
+            target = max(match, key=lambda f: f.get("buildout_it_mw") or f.get("it_mw") or 0)
+            if jobs is not None:
+                target["jobs"] = jobs
+            if inv is not None:
+                target["investment_cr"] = inv
+            target.setdefault("benefit_sources", []).append(r.get("source_url"))
+            benefits_used += 1
+            continue
         d = match_district(r.get("district"))
         c = centroid.get(d["id"]) if d else None
         facilities.append({"id": f"announced-{i + 1}", "campus_id": f"announced-{i + 1}",
                            "name": r.get("project_name") or r.get("operator") or f"Announced project {i + 1}",
-                           "operator": r.get("operator"), "status": "announced", "it_mw": num(r.get("it_mw")),
-                           "investment_cr": num(r.get("investment_inr_crore")), "jobs": num(r.get("jobs_promised")),
+                           "operator": r.get("operator"), "status": "announced", "it_mw": None,
+                           "buildout_it_mw": mw, "investment_cr": inv, "jobs": jobs,
                            "region_id": d["id"] if d else None, "district": d["name"] if d else r.get("district"),
                            "lat": c[1] if c else None, "lon": c[0] if c else None, "location_precision": "district",
                            "announced": r.get("announcement_date"), "source_url": r.get("source_url"),
-                           "evidence": "reported"})
+                           "evidence": "reported", "source_id": "team benefits sheet"})
+        benefits_used += 1
+    print(f"benefits sheet rows applied: {benefits_used}")
     facilities = [f for f in facilities if f["lat"] is not None and f.get("region_id")]
     (FROZEN / "facilities.json").write_text(json.dumps(facilities, indent=1), encoding="utf-8")
     print(f"regions {len(regions)} ({sum(r['pilot'] for r in regions)} pilot), sites {len(sites)}, "
