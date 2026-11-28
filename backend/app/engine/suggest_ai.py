@@ -54,8 +54,9 @@ def _template_advice(sim, options) -> str:
                 "Consider a different region or a much smaller facility.")
     best = options[0]
     names = NAMES.get(sim.binding, sim.binding or "a resource")
+    label = best.label[0].lower() + best.label[1:]
     return (f"The proposal would push {names} past its limit (score {sim.score:.0f}/100, {sim.verdict}). "
-            f"Best option: {best.label.lower()}, which brings the score to {best.score:.0f}/100 ({best.verdict}). "
+            f"Best option: {label}, which brings the score to {best.score:.0f}/100 ({best.verdict}). "
             "Limits shown are simulated for the demo; confirm grid and water allocations with TSTRANSCO and "
             "HMWSSB before approval.")
 

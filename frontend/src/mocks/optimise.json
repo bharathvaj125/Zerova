@@ -139,15 +139,15 @@
     "ai_explanation": "Switch cooling to Liquid (closed loop). With this change the proposal can be approved with conditions (score 40/100): grid power at 93.1% of its limit, freshwater at 79.8% of its limit, treated water at 10.0% of its limit, land at 62.0% of its limit."
   },
   {
-    "label": "Build in 2 phases (half the capacity first)",
+    "label": "Approve a first phase of 25 MW only (the second phase needs a new review)",
     "changes": [
-      "Build in 2 phases (half the capacity first)"
+      "Approve a first phase of 25 MW only (the second phase needs a new review)"
     ],
     "proposal": {
       "region_id": "tg-rangareddy",
       "site_id": "demo-site-a",
       "dc_type": "ai",
-      "it_mw": 50.0,
+      "it_mw": 25.0,
       "utilization": 0.8,
       "cooling": "custom",
       "pue_annual": 1.4,
@@ -156,7 +156,7 @@
       "reclaimed_share": 0.0,
       "campus_acres": 25.0,
       "start_year": 2027,
-      "phases": 2
+      "phases": 1
     },
     "checks": [
       {
@@ -275,7 +275,7 @@
     "score": 38.7,
     "verdict": "conditional",
     "change_cost": 1,
-    "ai_explanation": "Build in 2 phases (half the capacity first). With this change the proposal can be approved with conditions (score 39/100): grid power at 86.2% of its limit, freshwater at 94.2% of its limit, treated water at 10.0% of its limit, land at 62.0% of its limit."
+    "ai_explanation": "Approve a first phase of 25 MW only (the second phase needs a new review). With this change the proposal can be approved with conditions (score 39/100): grid power at 86.2% of its limit, freshwater at 94.2% of its limit, treated water at 10.0% of its limit, land at 62.0% of its limit."
   },
   {
     "label": "Use 100% treated wastewater for cooling",

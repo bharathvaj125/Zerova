@@ -230,6 +230,35 @@ def test_recommendation_can_be_submitted_as_an_application(monkeypatch, tmp_path
     assert "Test Co" in public_names()
 
 
+def test_every_fix_card_gives_the_same_result_when_applied():
+    from app.data_loader import load
+    for a in load("applications.json"):
+        p = Proposal(**a["proposal"])
+        for option in optimise(p):
+            again = simulate(option.proposal)
+            assert (again.verdict, again.score) == (option.verdict, option.score), (a["id"], option.label)
+
+
+def test_approving_an_applied_fix_records_the_fixed_design(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from app import store
+    from app.main import app
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "decide.db")
+    store.init()
+    client = TestClient(app)
+    original = client.get("/api/applications/APP-001").json()
+    fixed = {**original["proposal"], "reclaimed_share": 1.0}
+    done = client.patch("/api/applications/APP-001", json={"status": "conditional", "proposal": fixed}).json()
+    assert done["proposal"]["reclaimed_share"] == 1.0 and done["verdict"] == "conditional"
+    assert done["submitted_proposal"]["reclaimed_share"] == 0
+    moved = {**fixed, "region_id": "tg-medchal", "site_id": None}
+    assert client.patch("/api/applications/APP-001", json={"status": "approved", "proposal": moved}).status_code == 422
+    # rejecting never swaps in a different design
+    other = client.patch("/api/applications/APP-006",
+                         json={"status": "rejected", "proposal": {**fixed, "it_mw": 1}}).json()
+    assert other["proposal"]["it_mw"] == 8
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

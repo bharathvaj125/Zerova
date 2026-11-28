@@ -172,6 +172,7 @@ class Application(BaseModel):
     score: Optional[float] = None
     verdict: Optional[Verdict] = None
     conditions: list[str] = []
+    submitted_proposal: Optional[Proposal] = None  # the original, kept when a modified design is approved
     submitted_at: str
     evidence: Evidence = "simulated"
 
@@ -191,6 +192,8 @@ class ApplicationCreate(BaseModel):
 class ApplicationDecision(BaseModel):
     status: Literal["under_review", "approved", "conditional", "rejected"]
     conditions: list[str] = []
+    # the design being approved, when it differs from what the company submitted (for example an applied fix)
+    proposal: Optional[Proposal] = None
 
 
 class Feedback(BaseModel):

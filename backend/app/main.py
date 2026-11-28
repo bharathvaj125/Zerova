@@ -22,7 +22,7 @@ from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedb
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.8.0")
+app = FastAPI(title="Zerova API", version="0.9.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -182,9 +182,18 @@ def decide_application(app_id: str, body: ApplicationDecision):
     a = store.get_application(app_id)
     if a is None:
         raise HTTPException(404, "Unknown application")
-    sim = simulate(a.proposal, land_route=route_for_site(a.site_id), region_of=_region_lookup(exclude_id=a.id))
-    return store.save_application(a.model_copy(update={"status": body.status, "conditions": body.conditions,
-                                                       "score": sim.score, "verdict": sim.verdict}))
+    approving = body.status in ("approved", "conditional")
+    changed = approving and body.proposal is not None and body.proposal != a.proposal
+    proposal = body.proposal if changed else a.proposal
+    if changed and get_region(proposal.region_id)["id"] != get_region(a.proposal.region_id)["id"]:
+        raise HTTPException(422, "A move to another area needs a new application with a chosen site")
+    site_id = (proposal.site_id if changed else None) or a.site_id
+    sim = simulate(proposal, land_route=route_for_site(site_id), region_of=_region_lookup(exclude_id=a.id))
+    update = {"status": body.status, "conditions": body.conditions, "score": sim.score, "verdict": sim.verdict,
+              "proposal": proposal, "site_id": site_id}
+    if changed:
+        update["submitted_proposal"] = a.submitted_proposal or a.proposal
+    return store.save_application(a.model_copy(update=update))
 
 
 def _resource_summary(region: dict) -> dict:

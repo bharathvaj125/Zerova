@@ -1,70 +1,1250 @@
-// Owner: Keerthana — Authority 3D impact simulator, the showpiece (work split page 6, section B).
-// TODO: click a location -> 3D building rises (deck.gl extruded polygon / ColumnLayer), animated rings,
-// district column grows, score dial, Approve / Conditions / Reject (api.decideApplication),
-// Fix options drawer with Apply, 2026-2055 timeline slider (api.projection).
-import { useState } from "react";
+// Owner: Keerthana — Authority 3D impact simulator (work split page 6, section B).
+// Upgraded to full geographical GIS impact simulator with five impact dimensions.
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from "recharts";
 import { api, DEMO_PROPOSAL } from "../api/client";
 import { useApi } from "../hooks/useApi";
-import { Card, DevJson, Gauge, PageHeader, VerdictBadge } from "../components/ui";
-import type { FixOption, Proposal, Suggestion } from "../types";
+import {
+  Card, EvidenceBadge, Gauge, PageHeader, StatusBadge, VerdictBadge,
+} from "../components/ui";
+import ImpactOverlay, { type ImpactTab } from "../components/map3d/ImpactOverlay";
+import type {
+  Application, Evidence, FixOption, Footprint, LandCheck, PowerCheck, Projection,
+  Proposal, Resource, ResourceCheck, SimulateResult, SiteVerification,
+  Suggestion, Verdict, WaterCheck,
+} from "../types";
 
-const LABEL = { grid_mw: "Grid power", freshwater_mld: "Freshwater", reclaimed_mld: "Treated water", land_ha: "Land" };
+// ---------------------------------------------------------------------------
+// Constants — no computed values, only display/scale config
+// ---------------------------------------------------------------------------
 
-export default function AuthoritySim() {
-  const [proposal, setProposal] = useState<Proposal>(DEMO_PROPOSAL);
-  const sim = useApi(() => api.simulate(proposal), [proposal]);
-  const [options, setOptions] = useState<FixOption[] | null>(null);
-  const [advice, setAdvice] = useState<Suggestion["advice"] | null>(null);
-  const findFixes = () =>
-    api.suggest(proposal).then((s) => { setOptions(s.options); setAdvice(s.advice); });
+const RESOURCE_LABEL: Record<string, string> = {
+  grid_mw:        "Grid power",
+  freshwater_mld: "Freshwater",
+  reclaimed_mld:  "Treated water",
+  land_ha:        "Land",
+};
 
-  if (sim.loading || !sim.data) return <p>Loading…</p>;
-  const r = sim.data;
+const TIMELINE_RESOURCES: { key: Resource; label: string; icon: string }[] = [
+  { key: "grid_mw",        label: "Grid power",    icon: "⚡" },
+  { key: "freshwater_mld", label: "Freshwater",    icon: "💧" },
+  { key: "reclaimed_mld",  label: "Treated water", icon: "♻️" },
+  { key: "land_ha",        label: "Land",          icon: "🌍" },
+];
+
+const IMPACT_TABS: { id: ImpactTab; label: string; icon: string }[] = [
+  { id: "overview",     label: "Overview",     icon: "🏢" },
+  { id: "water",        label: "Water",        icon: "💧" },
+  { id: "electricity",  label: "Electricity",  icon: "⚡" },
+  { id: "land",         label: "Land",         icon: "🌍" },
+  { id: "environment",  label: "Environment",  icon: "🌿" },
+];
+
+// ---------------------------------------------------------------------------
+// Pure helpers — no data fabrication
+// ---------------------------------------------------------------------------
+
+function pressureStatus(p: number | null): "ok" | "warning" | "breach" | "unknown" {
+  if (p === null) return "unknown";
+  if (p >= 1.0)   return "breach";
+  if (p >= 0.8)   return "warning";
+  return "ok";
+}
+
+function fmt(v: number | null, dp = 2): string {
+  return v == null ? "—" : v.toLocaleString(undefined, { maximumFractionDigits: dp });
+}
+
+function fmtPct(v: number | null): string {
+  return v == null ? "—" : `${(v * 100).toFixed(1)}%`;
+}
+
+function deltaSign(after: number | null, before: number | null): string {
+  if (after == null || before == null) return "";
+  const d = after - before;
+  return d > 0 ? "▲" : d < 0 ? "▼" : "=";
+}
+
+// ---------------------------------------------------------------------------
+// ScoreRing — SVG ring, purely visual
+// ---------------------------------------------------------------------------
+
+function ScoreRing({ score, verdict }: { score: number | null; verdict: Verdict }) {
+  const pct  = score === null ? 0 : Math.min(Math.max(score, 0), 100);
+  const ring = 2 * Math.PI * 36;
+  const dash = (pct / 100) * ring;
+  const col  = verdict === "approve" ? "#16a34a" : verdict === "conditional" ? "#d97706" : verdict === "reject" ? "#dc2626" : "#6b7280";
   return (
-    <div>
-      <PageHeader title="Authority impact simulator" owner="Keerthana" />
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card title="Decision" className="md:col-span-1">
-          <div className="text-5xl font-bold">{r.score === null ? "—" : Math.round(r.score)}</div>
-          <p className="mb-3 text-sm text-muted">Impact score / 100 (lowest resource score)</p>
-          <VerdictBadge verdict={r.verdict} />
-          <p className="mt-3 text-sm">Water use ≈ {r.people_equivalent.toLocaleString()} people's daily water</p>
-          {r.verdict === "reject" && (
-            <button className="mt-4 rounded-lg bg-brand px-4 py-2 text-white"
-              onClick={findFixes}>
-              Find fixes
-            </button>
-          )}
-        </Card>
-        <Card title="Region before → after" className="md:col-span-2">
-          <div className="space-y-3">
-            {r.checks.map((c) => <Gauge key={c.resource} label={LABEL[c.resource]} value={c.pressure_after} />)}
-          </div>
-          <p className="mt-3 text-xs text-muted">{r.notes.join(" ")}</p>
-        </Card>
+    <div className="relative inline-flex items-center justify-center">
+      <svg width={96} height={96} className="-rotate-90">
+        <circle cx={48} cy={48} r={36} fill="none" stroke="#f3f4f6" strokeWidth={8} />
+        <circle cx={48} cy={48} r={36} fill="none" stroke={col} strokeWidth={8}
+          strokeDasharray={`${dash} ${ring}`} strokeLinecap="round"
+          style={{ transition: "stroke-dasharray 0.8s ease" }} />
+      </svg>
+      <div className="absolute text-center">
+        <p className="text-2xl font-bold leading-none" style={{ color: col }}>
+          {score === null ? "—" : Math.round(score)}
+        </p>
+        <p className="text-[10px] text-gray-400 leading-none mt-0.5">/ 100</p>
       </div>
-      {advice && (
-        <Card title={advice.source === "ai" ? "AI advice" : "Advice"} className="mt-4">
-          <p className="text-sm">{advice.text}</p>
-          <p className="mt-1 text-xs text-muted">
-            {advice.source === "ai" ? `Written by ${advice.model} from the engine's numbers` : "Template text (AI off)"}
-          </p>
-        </Card>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Site info header — shows what's being reviewed
+// ---------------------------------------------------------------------------
+
+function SiteHeader({ app, sim }: { app: Application; sim: SimulateResult | null }) {
+  const fp = sim?.footprint;
+  return (
+    <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-1.5">
+      <div>
+        <p className="text-xs text-teal-600 uppercase tracking-wider font-semibold">Application</p>
+        <p className="text-sm font-bold text-teal-900">{app.company}</p>
+        <p className="text-xs text-teal-700">{app.id} · {app.proposal.region_id}</p>
+      </div>
+      <div className="h-8 w-px bg-teal-200 hidden sm:block" />
+      <div>
+        <p className="text-xs text-teal-600">Type</p>
+        <p className="text-sm font-semibold text-teal-900">{app.proposal.dc_type.toUpperCase()} DC</p>
+      </div>
+      <div>
+        <p className="text-xs text-teal-600">Capacity</p>
+        <p className="text-sm font-semibold text-teal-900">{app.proposal.it_mw} MW IT</p>
+      </div>
+      <div>
+        <p className="text-xs text-teal-600">Land required</p>
+        <p className="text-sm font-semibold text-teal-900">{app.proposal.campus_acres} acres</p>
+      </div>
+      {fp && (
+        <>
+          <div>
+            <p className="text-xs text-teal-600">Campus</p>
+            <p className="text-sm font-semibold text-teal-900">{fmt(fp.campus_ha)} ha</p>
+          </div>
+          <div>
+            <p className="text-xs text-teal-600">Peak draw</p>
+            <p className="text-sm font-semibold text-teal-900">{fmt(fp.peak_mw)} MW</p>
+          </div>
+        </>
       )}
-      {options && (
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {options.map((o) => (
-            <Card key={o.label} title={o.label}>
-              <p className="text-sm">{o.ai_explanation}</p>
-              <button className="mt-3 rounded bg-ink px-3 py-1 text-sm text-white"
-                onClick={() => { setProposal(o.proposal); setOptions(null); setAdvice(null); }}>
-                Apply
-              </button>
-            </Card>
-          ))}
+      {app.site_id && (
+        <div>
+          <p className="text-xs text-teal-600">Site</p>
+          <p className="text-sm font-semibold text-teal-900">{app.site_id}</p>
         </div>
       )}
-      <DevJson data={r} />
+      <div className="ml-auto flex items-center gap-2">
+        <VerdictBadge verdict={sim?.verdict ?? "unconfirmed"} />
+        <EvidenceBadge evidence={app.evidence} />
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Impact tab navigation
+// ---------------------------------------------------------------------------
+
+function TabBar({
+  active,
+  onChange,
+}: {
+  active: ImpactTab;
+  onChange: (t: ImpactTab) => void;
+}) {
+  return (
+    <div className="flex gap-1 overflow-x-auto pb-0.5">
+      {IMPACT_TABS.map((t) => (
+        <button
+          key={t.id}
+          onClick={() => onChange(t.id)}
+          className={[
+            "flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors",
+            active === t.id
+              ? "bg-teal-600 text-white shadow-sm"
+              : "bg-gray-100 text-gray-600 hover:bg-gray-200",
+          ].join(" ")}
+        >
+          <span>{t.icon}</span>
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Before/after comparison card — numerical diff + gauge
+// ---------------------------------------------------------------------------
+
+function BeforeAfterGauge({ check }: { check: ResourceCheck }) {
+  const label = RESOURCE_LABEL[check.resource] ?? check.resource;
+  const delta = (() => {
+    if (check.pressure_after == null || check.pressure_before == null) return null;
+    return check.pressure_after - check.pressure_before;
+  })();
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium">{label}</span>
+        <div className="flex items-center gap-1.5">
+          {delta !== null && (
+            <span className={`text-[10px] font-semibold ${delta > 0 ? "text-red-600" : "text-green-600"}`}>
+              {deltaSign(check.pressure_after, check.pressure_before)}&thinsp;
+              {Math.abs(delta * 100).toFixed(1)} pp
+            </span>
+          )}
+          <StatusBadge status={check.status} />
+        </div>
+      </div>
+      {/* Numerical before/after */}
+      <div className="grid grid-cols-2 gap-2 text-xs mb-1">
+        <div className="rounded bg-gray-50 px-2 py-1">
+          <p className="text-gray-400">Before</p>
+          <p className="font-semibold">
+            {fmt(check.baseline.value)} {check.baseline.unit}
+            <span className="ml-1 text-gray-400">({fmtPct(check.pressure_before)})</span>
+          </p>
+          <EvidenceBadge evidence={check.baseline.evidence} />
+        </div>
+        <div className="rounded bg-gray-50 px-2 py-1">
+          <p className="text-gray-400">After</p>
+          <p className="font-semibold">
+            {fmt(check.after.value)} {check.after.unit}
+            <span className="ml-1 text-gray-400">({fmtPct(check.pressure_after)})</span>
+          </p>
+          <EvidenceBadge evidence={check.after.evidence} />
+        </div>
+      </div>
+      {/* Animated gauge */}
+      <div className="flex items-center gap-2">
+        <span className="w-14 text-right text-[10px] text-gray-400 flex-shrink-0">Before</span>
+        <div className="flex-1"><Gauge value={check.pressure_before} label="" /></div>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="w-14 text-right text-[10px] text-gray-400 flex-shrink-0">After</span>
+        <div className="flex-1"><Gauge value={check.pressure_after} label="" /></div>
+      </div>
+      {check.limit.value != null && (
+        <p className="text-[10px] text-gray-400 pl-16">
+          Limit: {fmt(check.limit.value)} {check.limit.unit}
+          {check.limit.scope && ` (${check.limit.scope})`}
+          {" "}<EvidenceBadge evidence={check.limit.evidence} />
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Footprint metric card
+// ---------------------------------------------------------------------------
+
+function FootprintCard({ icon, label, value, unit, sub }: {
+  icon: string; label: string; value: number | null; unit: string; sub?: string;
+}) {
+  return (
+    <Card className="flex flex-col gap-1">
+      <div className="text-xl">{icon}</div>
+      <p className="text-xs text-gray-500">{label}</p>
+      <motion.p
+        key={value ?? "null"}
+        initial={{ opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="text-lg font-bold leading-tight"
+      >
+        {value === null ? "—" : value.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+        <span className="ml-1 text-xs font-normal text-gray-400">{unit}</span>
+      </motion.p>
+      {sub && <p className="text-[10px] text-gray-400">{sub}</p>}
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Water impact panel
+// ---------------------------------------------------------------------------
+
+function WaterPanel({ check, verify }: { check: ResourceCheck | null; verify: SiteVerification | null }) {
+  const w: WaterCheck | null = verify?.water ?? null;
+  return (
+    <div className="space-y-4">
+      {check && <BeforeAfterGauge check={check} />}
+      {w ? (
+        <div className="rounded-xl border border-blue-100 bg-blue-50 p-3 space-y-2">
+          <p className="text-xs font-semibold text-blue-700 uppercase tracking-wider">Site water detail</p>
+          <Row label="Groundwater status" value={w.groundwater.replace(/_/g, " ")} />
+          <NumRow label="Groundwater stage"   num={w.groundwater_stage_pct} />
+          <NumRow label="Nearest reservoir"   num={w.reservoir_km} note={w.reservoir_name ?? undefined} />
+          <NumRow label="Nearest STP"         num={w.stp_km}       note={w.stp_name ?? undefined} />
+          <NumRow label="Treated surplus"     num={w.treated_surplus_mld} />
+          <Row label="Bulk supply" value={w.bulk_supply.replace(/_/g, " ")} />
+        </div>
+      ) : (
+        <p className="text-xs text-gray-400">Site verification data unavailable.</p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Electricity impact panel
+// ---------------------------------------------------------------------------
+
+function ElectricityPanel({ check, verify }: { check: ResourceCheck | null; verify: SiteVerification | null }) {
+  const p: PowerCheck | null = verify?.power ?? null;
+  return (
+    <div className="space-y-4">
+      {check && <BeforeAfterGauge check={check} />}
+      {p ? (
+        <div className="rounded-xl border border-yellow-100 bg-yellow-50 p-3 space-y-2">
+          <p className="text-xs font-semibold text-yellow-700 uppercase tracking-wider">Site power detail</p>
+          <NumRow label="Substation distance" num={p.substation_km} note={p.substation_name ?? undefined} />
+          <NumRow label="Substation voltage"  num={p.substation_kv} />
+          <NumRow label="District generation" num={p.district_generation_mw} />
+          <Row    label="Connection"           value={p.connection.replace(/_/g, " ")} />
+          <NumRow label="Grid emission factor" num={p.grid_factor} />
+        </div>
+      ) : (
+        <p className="text-xs text-gray-400">Site verification data unavailable.</p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Land impact panel
+// ---------------------------------------------------------------------------
+
+function LandPanel({ check, verify, proposal }: {
+  check: ResourceCheck | null; verify: SiteVerification | null; proposal: Proposal;
+}) {
+  const l: LandCheck | null = verify?.land ?? null;
+  return (
+    <div className="space-y-4">
+      {check && <BeforeAfterGauge check={check} />}
+      <div className="rounded-xl border border-green-100 bg-green-50 p-3 space-y-2">
+        <p className="text-xs font-semibold text-green-700 uppercase tracking-wider">Proposal footprint</p>
+        <Row label="Required" value={`${proposal.campus_acres} acres`} />
+        <Row label="Phases"   value={String(proposal.phases)} />
+        <Row label="Start"    value={String(proposal.start_year)} />
+      </div>
+      {l ? (
+        <div className="rounded-xl border border-green-200 bg-white p-3 space-y-2">
+          <p className="text-xs font-semibold text-green-700 uppercase tracking-wider">Site land detail</p>
+          <Row    label="Zoning"    value={l.zoning.replace(/_/g, " ")} />
+          <Row    label="Ownership" value={l.ownership} />
+          <Row    label="Listing"   value={l.listing} />
+          <Row    label="Route"     value={l.route.replace(/_/g, " ")} />
+          <NumRow label="Area"      num={l.area_acres} />
+          <NumRow label="Price"     num={l.price_cr} />
+        </div>
+      ) : (
+        <p className="text-xs text-gray-400">Site land detail unavailable.</p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Environment panel — Recharts carbon chart from projection.series
+// ---------------------------------------------------------------------------
+
+function EnvironmentPanel({ footprint, proj, checks }: {
+  footprint: Footprint | null;
+  proj: Projection | null;
+  checks: ResourceCheck[];
+}) {
+  // Build chart data from API projection years — no interpolation, no fabrication.
+  // We show grid pressure as a proxy for energy/carbon trajectory since projection.series
+  // exposes pressure fractions, not absolute carbon. Actual carbon comes from footprint.
+  const chartData = useMemo(() => {
+    if (!proj) return [];
+    return proj.years.map((y, i) => ({
+      year: y,
+      grid:       (proj.series.grid_mw?.[i]        ?? null),
+      freshwater: (proj.series.freshwater_mld?.[i] ?? null),
+      p10:        (proj.p10.grid_mw?.[i]           ?? null),
+      p90:        (proj.p90.grid_mw?.[i]           ?? null),
+    }));
+  }, [proj]);
+
+  return (
+    <div className="space-y-4">
+      {/* Carbon footprint metrics from simulation — API values only */}
+      {footprint && (
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-3 space-y-2">
+          <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Carbon footprint</p>
+          <Row label="Annual CO₂" value={`${footprint.carbon_t.toLocaleString(undefined, { maximumFractionDigits: 0 })} t`} />
+          <Row label="Generation water" value={`${footprint.generation_water_mld.toFixed(3)} MLD`} />
+          <Row label="Generation land"  value={`${footprint.generation_land_ha_year.toFixed(0)} ha·yr`} />
+        </div>
+      )}
+
+      {/* Resource pressure trajectory chart */}
+      {chartData.length > 0 && (
+        <div>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+            Resource pressure trajectory (backend projection)
+          </p>
+          <ResponsiveContainer width="100%" height={160}>
+            <AreaChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
+              <defs>
+                <linearGradient id="gGrid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%"  stopColor="#f59e0b" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.03} />
+                </linearGradient>
+                <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%"  stopColor="#38bdf8" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.03} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+              <XAxis dataKey="year" tick={{ fontSize: 10 }} tickLine={false} />
+              <YAxis tick={{ fontSize: 10 }} tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`} domain={[0, "auto"]} />
+              <Tooltip
+                formatter={(v: unknown, name: unknown) => {
+                  const n = typeof v === "number" ? v : 0;
+                  return [`${(n * 100).toFixed(1)}%`, String(name ?? "")];
+                }}
+                labelStyle={{ fontSize: 11 }}
+                contentStyle={{ fontSize: 11, borderRadius: 8 }}
+              />
+              <Area type="monotone" dataKey="grid"       name="Grid pressure"  stroke="#f59e0b" fill="url(#gGrid)"  strokeWidth={2} dot={false} />
+              <Area type="monotone" dataKey="freshwater" name="Water pressure" stroke="#38bdf8" fill="url(#gWater)" strokeWidth={2} dot={false} />
+            </AreaChart>
+          </ResponsiveContainer>
+          {proj && (
+            <p className="mt-1 text-[9px] text-gray-400">{proj.note}</p>
+          )}
+        </div>
+      )}
+
+      {/* Per-resource checks */}
+      {checks.map((c) => (
+        c.resource === "land_ha" ? null : <BeforeAfterGauge key={c.resource} check={c} />
+      ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Overview panel
+// ---------------------------------------------------------------------------
+
+function OverviewPanel({ r }: { r: SimulateResult }) {
+  const fp = r.footprint;
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-6">
+        <ScoreRing score={r.score} verdict={r.verdict} />
+        <div className="space-y-1.5">
+          <VerdictBadge verdict={r.verdict} />
+          {r.binding && (
+            <p className="text-xs text-gray-500">Binding: <strong>{RESOURCE_LABEL[r.binding] ?? r.binding}</strong></p>
+          )}
+          <p className="text-xs text-gray-500">Water ≈ <strong>{r.people_equivalent.toLocaleString()}</strong> people/day</p>
+          {r.headroom_mw.value !== null && (
+            <p className="text-xs text-gray-500">
+              Grid headroom: <strong>{r.headroom_mw.value} {r.headroom_mw.unit}</strong>{" "}
+              <EvidenceBadge evidence={r.headroom_mw.evidence} />
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <MetricChip icon="⚡" label="Peak draw"  value={`${fmt(fp.peak_mw)} MW`} />
+        <MetricChip icon="💧" label="Freshwater" value={`${fmt(fp.freshwater_mld)} MLD`} />
+        <MetricChip icon="♻️" label="Reclaimed"  value={`${fmt(fp.reclaimed_mld)} MLD`} />
+        <MetricChip icon="🌍" label="Campus"     value={`${fmt(fp.campus_ha)} ha`} />
+        <MetricChip icon="🏭" label="CO₂/yr"     value={`${fp.carbon_t.toLocaleString(undefined, { maximumFractionDigits: 0 })} t`} />
+        <MetricChip icon="💼" label="IT energy"  value={`${fp.it_mwh.toLocaleString(undefined, { maximumFractionDigits: 0 })} MWh/yr`} />
+      </div>
+      {r.notes.map((n) => <p key={n} className="text-xs text-gray-400">{n}</p>)}
+    </div>
+  );
+}
+
+function MetricChip({ icon, label, value }: { icon: string; label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-2 rounded-lg bg-gray-50 px-2.5 py-2">
+      <span className="text-base">{icon}</span>
+      <div>
+        <p className="text-[10px] text-gray-400">{label}</p>
+        <p className="text-xs font-semibold text-gray-800">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Row/NumRow helpers for detail panels (read-only, never calculate)
+// ---------------------------------------------------------------------------
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between text-xs">
+      <span className="text-gray-500">{label}</span>
+      <span className="font-medium text-right">{value}</span>
+    </div>
+  );
+}
+
+function NumRow({ label, num, note }: {
+  label: string;
+  num: { value: number | null; unit: string; evidence: Evidence } | null | undefined;
+  note?: string;
+}) {
+  if (!num) return null;
+  return (
+    <div className="text-xs">
+      <div className="flex justify-between">
+        <span className="text-gray-500">{label}</span>
+        <span className="font-medium">
+          {num.value != null ? `${fmt(num.value)} ${num.unit}` : "—"}
+          {" "}<EvidenceBadge evidence={num.evidence} />
+        </span>
+      </div>
+      {note && <p className="text-[10px] text-gray-400 mt-0.5">{note}</p>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Fix option card
+// ---------------------------------------------------------------------------
+
+function FixCard({ option, onApply }: { option: FixOption; onApply: (o: FixOption) => void }) {
+  return (
+    <Card
+      title={
+        <div className="flex items-start justify-between gap-2">
+          <span className="text-sm font-semibold">{option.label}</span>
+          <VerdictBadge verdict={option.verdict} />
+        </div>
+      }
+    >
+      <p className="text-sm text-gray-600 mt-2">{option.ai_explanation}</p>
+      <div className="mt-3 space-y-1.5">
+        {option.checks.map((c) => (
+          <div key={c.resource} className="flex items-center justify-between text-xs">
+            <span className="text-gray-500">{RESOURCE_LABEL[c.resource] ?? c.resource}</span>
+            <div className="flex items-center gap-1">
+              <span className="text-gray-400">{c.pressure_after != null ? `${(c.pressure_after * 100).toFixed(0)}%` : "—"}</span>
+              <StatusBadge status={c.status} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center gap-2 text-xs text-gray-400">
+        <span>Score: <strong>{option.score != null ? Math.round(option.score) : "—"}</strong></span>
+        <span title="Lower means fewer and smaller changes">Change cost: <strong>{option.change_cost}</strong></span>
+      </div>
+      <button
+        onClick={() => onApply(option)}
+        className="mt-3 w-full rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 transition-colors"
+      >
+        Apply this fix
+      </button>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Timeline panel
+// ---------------------------------------------------------------------------
+
+function TimelinePanel({
+  proj, resource, yearIndex, onYearChange, onResourceChange,
+}: {
+  proj: Projection; resource: Resource; yearIndex: number;
+  onYearChange: (i: number) => void; onResourceChange: (r: Resource) => void;
+}) {
+  const years    = proj.years;
+  const minYear  = years[0];
+  const maxYear  = years[years.length - 1];
+  const selYear  = years[yearIndex] ?? minYear;
+  const series   = proj.series[resource] ?? [];
+  const p10      = proj.p10[resource]    ?? [];
+  const p90      = proj.p90[resource]    ?? [];
+  const pressure = series[yearIndex]  ?? null;
+  const pLo      = p10[yearIndex]     ?? null;
+  const pHi      = p90[yearIndex]     ?? null;
+  const status   = pressureStatus(pressure);
+  const first    = proj.first[resource];
+  const warnYear  = first?.warning  ?? null;
+  const breachYear= first?.breach   ?? null;
+  const isUnknown = first?.unknown  ?? false;
+  const yearPct  = (y: number) => ((y - minYear) / (maxYear - minYear)) * 100;
+
+  return (
+    <Card
+      title={
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span>Resource pressure timeline · 2026–2055</span>
+          <EvidenceBadge evidence={proj.evidence} />
+        </div>
+      }
+    >
+      <div className="flex flex-wrap gap-2 mt-2 mb-4">
+        {TIMELINE_RESOURCES.map(({ key, label, icon }) => (
+          <button
+            key={key}
+            onClick={() => onResourceChange(key)}
+            className={[
+              "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
+              key === resource
+                ? "border-teal-500 bg-teal-50 text-teal-700"
+                : "border-black/10 bg-white text-gray-600 hover:bg-gray-50",
+            ].join(" ")}
+          >
+            <span>{icon}</span>{label}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-end justify-between mb-3">
+        <div>
+          <p className="text-3xl font-bold leading-none tabular-nums">{selYear}</p>
+          <p className="text-xs text-gray-400 mt-0.5">Selected year</p>
+        </div>
+        <div className="text-right">
+          <div className="flex items-center justify-end gap-2">
+            <span className="text-2xl font-bold leading-none tabular-nums">
+              {pressure !== null ? `${(pressure * 100).toFixed(1)}%` : "—"}
+            </span>
+            <StatusBadge status={status} />
+          </div>
+          {pLo !== null && pHi !== null && (
+            <p className="text-[10px] text-gray-400 mt-0.5">P10–P90: {(pLo * 100).toFixed(1)}% – {(pHi * 100).toFixed(1)}%</p>
+          )}
+        </div>
+      </div>
+
+      <Gauge value={pressure} label={RESOURCE_LABEL[resource] ?? resource} />
+
+      <div className="relative mt-5 mb-2 px-1">
+        {warnYear !== null && (
+          <div className="absolute -top-5 flex flex-col items-center"
+            style={{ left: `${yearPct(warnYear)}%`, transform: "translateX(-50%)" }}>
+            <span className="text-[9px] font-semibold text-amber-600 leading-none whitespace-nowrap">⚠ {warnYear}</span>
+            <div className="mt-0.5 h-3 w-px bg-amber-400" />
+          </div>
+        )}
+        {breachYear !== null && (
+          <div className="absolute -top-5 flex flex-col items-center"
+            style={{ left: `${yearPct(breachYear)}%`, transform: "translateX(-50%)" }}>
+            <span className="text-[9px] font-semibold text-red-600 leading-none whitespace-nowrap">🔴 {breachYear}</span>
+            <div className="mt-0.5 h-3 w-px bg-red-400" />
+          </div>
+        )}
+        <input
+          type="range" min={0} max={years.length - 1} step={1} value={yearIndex}
+          onChange={(e) => onYearChange(Number(e.target.value))}
+          className="w-full h-2 cursor-pointer appearance-none rounded-full bg-gray-200
+            [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5
+            [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full
+            [&::-webkit-slider-thumb]:bg-teal-600 [&::-webkit-slider-thumb]:shadow-sm
+            [&::-webkit-slider-thumb]:transition-all [&::-webkit-slider-thumb]:hover:scale-110"
+          aria-label={`Select projection year (${selYear})`}
+        />
+        <div className="flex justify-between mt-1 text-[10px] text-gray-400">
+          <span>{minYear}</span><span>{maxYear}</span>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className={`rounded-lg px-2.5 py-2 text-xs ${warnYear !== null ? "bg-amber-50 text-amber-800" : "bg-gray-50 text-gray-400"}`}>
+          <p className="font-semibold">First warning</p>
+          <p className="text-sm font-bold mt-0.5">
+            {isUnknown ? "Unknown" : warnYear !== null ? warnYear : "None in range"}
+          </p>
+        </div>
+        <div className={`rounded-lg px-2.5 py-2 text-xs ${breachYear !== null ? "bg-red-50 text-red-800" : "bg-gray-50 text-gray-400"}`}>
+          <p className="font-semibold">First breach</p>
+          <p className="text-sm font-bold mt-0.5">
+            {isUnknown ? "Unknown" : breachYear !== null ? breachYear : "None in range"}
+          </p>
+        </div>
+      </div>
+      <p className="mt-3 text-[10px] text-gray-400 leading-snug">{proj.note}</p>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Application selector
+// ---------------------------------------------------------------------------
+
+function AppSelector({
+  apps, selectedId, onSelect,
+}: { apps: Application[]; selectedId: string | null; onSelect: (id: string) => void }) {
+  const STATUS_COLOUR: Record<Application["status"], string> = {
+    submitted:    "bg-blue-100 text-blue-800",
+    under_review: "bg-purple-100 text-purple-800",
+    approved:     "bg-green-100 text-green-800",
+    conditional:  "bg-amber-100 text-amber-800",
+    rejected:     "bg-red-100 text-red-800",
+  };
+  return (
+    <Card title="Applications">
+      <ul className="divide-y divide-black/5">
+        {apps.map((a) => (
+          <li key={a.id}>
+            <button
+              onClick={() => onSelect(a.id)}
+              className={[
+                "w-full text-left py-2.5 px-1 rounded-lg transition-colors",
+                selectedId === a.id ? "bg-teal-50 ring-1 ring-teal-400" : "hover:bg-gray-50",
+              ].join(" ")}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="text-sm font-medium">{a.company}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{a.id} · {a.proposal.dc_type.toUpperCase()} · {a.proposal.it_mw} MW</p>
+                  <p className="text-xs text-gray-400">{a.proposal.region_id}</p>
+                </div>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium flex-shrink-0 ${STATUS_COLOUR[a.status]}`}>
+                  {a.status.replace("_", " ")}
+                </span>
+              </div>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Decision buttons
+// ---------------------------------------------------------------------------
+
+type DecideState = "idle" | "deciding" | "done";
+
+function DecisionButtons({
+  appId, currentStatus, onDecided,
+  modified, appliedChanges, movedArea, engineVerdict,
+}: {
+  appId: string; currentStatus: Application["status"]; onDecided: (a: Application) => void;
+  modified: Proposal | null; appliedChanges: string[]; movedArea: boolean; engineVerdict: Verdict;
+}) {
+  const [state, setState]       = useState<DecideState>("idle");
+  const [conditions, setConds]  = useState("");
+  const [error, setError]       = useState<string | null>(null);
+
+  const decide = useCallback(async (status: Application["status"]) => {
+    setState("deciding"); setError(null);
+    try {
+      const typed = status === "conditional" && conditions.trim()
+        ? conditions.split("\n").map((s) => s.trim()).filter(Boolean) : [];
+      const approving = status !== "rejected";
+      const condList = approving ? [...appliedChanges, ...typed] : typed;
+      const updated = await api.decideApplication(appId, status, condList, approving ? modified ?? undefined : undefined);
+      onDecided(updated);
+      setState("done");
+    } catch (e) { setError((e as Error).message); setState("idle"); }
+  }, [appId, conditions, onDecided, modified, appliedChanges]);
+
+  if (state === "done") return <p className="text-sm text-green-600 font-medium">Decision recorded.</p>;
+  const isFinal = currentStatus === "approved" || currentStatus === "rejected" || currentStatus === "conditional";
+
+  return (
+    <div className="space-y-3">
+      {isFinal && (
+        <p className="text-xs text-amber-600 bg-amber-50 rounded-lg px-2 py-1">
+          Already decided: <strong>{currentStatus}</strong>. You can override below.
+        </p>
+      )}
+      {movedArea && (
+        <p className="text-xs text-amber-700 bg-amber-50 rounded-lg px-2 py-1">
+          This option moves the project to another area. Ask the company to apply again with a chosen site there.
+        </p>
+      )}
+      {modified && !movedArea && (
+        <p className="text-xs text-teal-700 bg-teal-50 rounded-lg px-2 py-1">
+          Approve or Conditional records the modified design shown here, with its changes as conditions.
+          Reject applies to what the company submitted.
+        </p>
+      )}
+      {engineVerdict === "reject" && (
+        <p className="text-xs text-red-700 bg-red-50 rounded-lg px-2 py-1">The engine's verdict for this design is Reject.</p>
+      )}
+      <div>
+        <label className="text-xs text-gray-500 mb-1 block">Conditions (one per line, for conditional approval)</label>
+        <textarea
+          className="w-full rounded-lg border border-black/10 px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-teal-400 resize-none"
+          rows={2} placeholder="e.g. Use treated water for cooling"
+          value={conditions} onChange={(e) => setConds(e.target.value)}
+        />
+      </div>
+      <div className="flex gap-2">
+        <button disabled={state === "deciding" || movedArea} onClick={() => decide("approved")}
+          className="flex-1 rounded-lg bg-green-600 py-1.5 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50 transition-colors">Approve</button>
+        <button disabled={state === "deciding" || movedArea} onClick={() => decide("conditional")}
+          className="flex-1 rounded-lg bg-amber-500 py-1.5 text-sm font-medium text-white hover:bg-amber-600 disabled:opacity-50 transition-colors">Conditional</button>
+        <button disabled={state === "deciding"} onClick={() => decide("rejected")}
+          className="flex-1 rounded-lg bg-red-600 py-1.5 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50 transition-colors">Reject</button>
+      </div>
+      {error  && <p className="text-xs text-red-500">{error}</p>}
+      {state === "deciding" && <p className="text-xs text-gray-400">Saving…</p>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Main page
+// ---------------------------------------------------------------------------
+
+export default function AuthoritySim() {
+  // ── Application list ──────────────────────────────────────────────────────
+  const appList = useApi<Application[]>(() => api.applications(), []);
+  const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
+  // decisions made in this session, so the list and header stay current without reloading
+  const [decided, setDecided] = useState<Record<string, Application>>({});
+
+  const selectedApp: Application | null = useMemo(() => {
+    const base = appList.data?.find((a) => a.id === selectedAppId) ?? null;
+    return (base && decided[base.id]) || base;
+  }, [appList.data, selectedAppId, decided]);
+
+  const onDecided = useCallback((a: Application) => setDecided((prev) => ({ ...prev, [a.id]: a })), []);
+
+  // ── Proposal override (after applying a fix) ───────────────────────────────
+  const [proposalOverride, setProposalOverride] = useState<Proposal | null>(null);
+  const [appliedChanges, setAppliedChanges]     = useState<string[]>([]);
+  const activeProposal: Proposal = proposalOverride ?? selectedApp?.proposal ?? DEMO_PROPOSAL;
+  const movedArea = !!(proposalOverride && selectedApp && proposalOverride.region_id !== selectedApp.proposal.region_id);
+
+  const handleSelectApp = useCallback((id: string) => {
+    setSelectedAppId(id);
+    setProposalOverride(null);
+    setAppliedChanges([]);
+    setTimelineActive(false);
+    setFixOptions(null);
+    setAdvice(null);
+    setActiveTab("overview");
+  }, []);
+
+  // ── Simulation ─────────────────────────────────────────────────────────────
+  const sim = useApi<SimulateResult>(
+    () => api.simulate(activeProposal) as Promise<SimulateResult>,
+    [activeProposal],
+  );
+
+  // ── Site verification (for water/land/power detail panels) ─────────────────
+  // a fix that moves to another area has no site: never keep showing the old site's details for it
+  const siteId = activeProposal.site_id ?? (proposalOverride ? null : selectedApp?.site_id ?? null);
+  const verify = useApi<SiteVerification | null>(
+    () => siteId
+      ? (api.verify(siteId) as unknown as Promise<SiteVerification>)
+      : Promise.resolve(null),
+    [siteId],
+  );
+
+  // ── Fix options ─────────────────────────────────────────────────────────────
+  const [fixOptions, setFixOptions]       = useState<FixOption[] | null>(null);
+  const [advice, setAdvice]               = useState<Suggestion["advice"] | null>(null);
+  const [fetchingFixes, setFetchingFixes] = useState(false);
+
+  const findFixes = useCallback(async () => {
+    setFetchingFixes(true);
+    try {
+      const s = await api.suggest(activeProposal) as Suggestion;
+      setFixOptions(s.options);
+      setAdvice(s.advice);
+    } finally { setFetchingFixes(false); }
+  }, [activeProposal]);
+
+  const applyFix = useCallback((option: FixOption) => {
+    setProposalOverride(option.proposal);
+    setAppliedChanges((prev) => [...prev, ...option.changes]);
+    setTimelineActive(false);
+    setFixOptions(null);
+    setAdvice(null);
+  }, []);
+
+  // ── Projection timeline ────────────────────────────────────────────────────
+  const proj = useApi<Projection>(
+    () => api.projection(activeProposal) as Promise<Projection>,
+    [activeProposal],
+  );
+  const [yearIndex, setYearIndex]               = useState(0);
+  const [timelineActive, setTimelineActive]     = useState(false);
+  const [timelineResource, setTimelineResource] = useState<Resource>("grid_mw");
+
+  const prevProj = useRef(proj.data);
+  useEffect(() => {
+    if (proj.data !== prevProj.current) { setYearIndex(0); setTimelineActive(false); prevProj.current = proj.data; }
+  }, [proj.data]);
+
+  const projPressure: number | null = proj.data?.series?.[timelineResource]?.[yearIndex] ?? null;
+
+  // ── Infrastructure layers (demand-loaded per tab) ─────────────────────────
+  const [tabLayersEnabled, setTabLayersEnabled] = useState<Partial<Record<ImpactTab, true>>>({});
+
+  const [activeTab, setActiveTab] = useState<ImpactTab>("overview");
+  const handleTabChange = useCallback((t: ImpactTab) => {
+    setActiveTab(t);
+    setTabLayersEnabled((p) => ({ ...p, [t]: true }));
+  }, []);
+
+  const needWater  = !!(activeTab === "water"       || tabLayersEnabled.water);
+  const needElec   = !!(activeTab === "electricity" || tabLayersEnabled.electricity);
+  const needLand   = !!(activeTab === "land"        || tabLayersEnabled.land);
+  const needEnv    = !!(activeTab === "environment" || tabLayersEnabled.environment);
+
+  const reservoirsData     = useApi(() => api.layer("reservoirs"),       [needWater]);
+  const stpData            = useApi(() => api.layer("stp"),              [needWater]);
+  const substationsData    = useApi(() => api.layer("substations"),      [needElec]);
+  const powerLinesData     = useApi(() => api.layer("power_lines"),      [needElec]);
+  const powerPlantsData    = useApi(() => api.layer("power_plants"),     [needElec]);
+  const sitesData          = useApi(() => api.layer("sites"),            [needLand]);
+  const industrialData     = useApi(() => api.layer("industrial_areas"), [needLand]);
+  const districtsData      = useApi(() => api.layer("districts"),        [needEnv]);
+
+  // ── Derived values ─────────────────────────────────────────────────────────
+  // position comes from the site layer; with no known site, nothing is drawn rather than guessing a spot
+  const sitePoint = sitesData.data?.features.find((f) => f.properties.id === siteId);
+  const coord = sitePoint ? (sitePoint.geometry.coordinates as [number, number]) : null;
+  const regionId = activeProposal.region_id;
+  const r: SimulateResult | null = sim.data ?? null;
+  const fp: Footprint | null     = r?.footprint ?? null;
+
+  const checkByResource = useMemo(() => {
+    const m: Partial<Record<Resource, ResourceCheck>> = {};
+    for (const c of r?.checks ?? []) m[c.resource] = c;
+    return m;
+  }, [r]);
+
+  // ── Render guards ──────────────────────────────────────────────────────────
+  if (appList.loading) {
+    return (
+      <div>
+        <PageHeader title="Authority impact simulator" owner="Keerthana" />
+        <p className="text-sm text-gray-400">Loading applications…</p>
+      </div>
+    );
+  }
+  if (appList.error) {
+    return (
+      <div>
+        <PageHeader title="Authority impact simulator" owner="Keerthana" />
+        <p className="text-sm text-red-500">Could not load applications: {appList.error}</p>
+      </div>
+    );
+  }
+
+  const apps = (appList.data ?? []).map((a) => decided[a.id] ?? a);
+  const verifyData: SiteVerification | null = (verify.data ?? null) as SiteVerification | null;
+
+  return (
+    <div className="space-y-5">
+      <PageHeader title="Authority impact simulator" owner="Keerthana">
+        <p className="text-sm text-muted">
+          3D geographical impact analysis — select an application, then explore each dimension.
+        </p>
+      </PageHeader>
+
+      {/* ── Application selector ── */}
+      <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
+        <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} />
+
+        {/* Map container */}
+        <div className="h-[420px] lg:h-auto min-h-80 rounded-xl overflow-hidden shadow-sm border border-black/5 relative">
+          {selectedApp && coord ? (
+            <ImpactOverlay
+              coord={coord}
+              footprint={fp}
+              verdict={r?.verdict ?? "unconfirmed"}
+              projPressure={proj.data && timelineActive ? projPressure : null}
+              activeTab={activeTab}
+              regionId={regionId}
+              reservoirs={reservoirsData.data ?? null}
+              stpLayer={stpData.data ?? null}
+              substations={substationsData.data ?? null}
+              powerLines={powerLinesData.data ?? null}
+              powerPlants={powerPlantsData.data ?? null}
+              sites={sitesData.data ?? null}
+              industrialAreas={industrialData.data ?? null}
+              districts={districtsData.data ?? null}
+            />
+          ) : (
+            <div className="h-full flex items-center justify-center bg-gray-50 px-6 text-center text-sm text-gray-400">
+              {!selectedApp ? "Select an application to view its site"
+                : sitesData.loading ? "Loading site location…"
+                : movedArea ? "This option moves the project to another area. No site is chosen there yet, so nothing is drawn."
+                : "This application has no known site location, so nothing is drawn."}
+            </div>
+          )}
+
+          {selectedApp && coord && (
+            <div className="absolute top-3 left-3 rounded-lg bg-white/90 border border-black/10 px-2.5 py-1.5 text-[10px] text-gray-600 shadow">
+              {timelineActive
+                ? `Colour and height: ${RESOURCE_LABEL[timelineResource]} pressure in ${proj.data?.years[yearIndex] ?? ""}`
+                : "Colour: verdict · height follows peak MW"}
+              <span className="block text-gray-400">Building not to scale</span>
+              {timelineActive && (
+                <button onClick={() => setTimelineActive(false)} className="mt-0.5 font-semibold text-teal-700 underline">
+                  Back to verdict view
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Legend overlay — stays on top of map canvas */}
+          {selectedApp && coord && activeTab !== "overview" && (
+            <div className="absolute bottom-3 left-3 rounded-lg bg-white/90 backdrop-blur border border-black/10 px-2.5 py-2 text-[10px] shadow pointer-events-none">
+              {activeTab === "water" && (
+                <div className="space-y-1">
+                  <p className="font-semibold text-gray-600">Water</p>
+                  <LegendDot color="bg-sky-400"  label="Reservoir" />
+                  <LegendDot color="bg-cyan-500" label="STP" />
+                </div>
+              )}
+              {activeTab === "electricity" && (
+                <div className="space-y-1">
+                  <p className="font-semibold text-gray-600">Electricity</p>
+                  <LegendLine color="bg-orange-500" label="≥ 400 kV" />
+                  <LegendLine color="bg-yellow-400" label="220 kV" />
+                  <LegendDot  color="bg-yellow-300" label="Substation" />
+                </div>
+              )}
+              {activeTab === "land" && (
+                <div className="space-y-1">
+                  <p className="font-semibold text-gray-600">Land</p>
+                  <LegendDot color="bg-amber-300"  label="Campus boundary" />
+                  <LegendDot color="bg-green-400"  label="Industrial area" />
+                  <LegendDot color="bg-teal-500"   label="Candidate site" />
+                </div>
+              )}
+              {activeTab === "environment" && (
+                <div className="space-y-1">
+                  <p className="font-semibold text-gray-600">Environment</p>
+                  <LegendDot color="bg-teal-600" label="This proposal's district" />
+                  <p className="max-w-40 text-gray-500">Height follows annual CO₂ (display scale only, not an impact rating)</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ── Selected application header ── */}
+      {selectedApp && r && <SiteHeader app={selectedApp} sim={r} />}
+
+      {/* ── Simulation state banners ── */}
+      {selectedApp && (
+        <>
+          {sim.loading && <p className="text-sm text-gray-400 animate-pulse">Running simulation…</p>}
+          {sim.error   && <p className="text-sm text-red-500">Simulation failed: {sim.error}</p>}
+          {proposalOverride && (
+            <div className="flex items-center gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
+              <span>⚠</span>
+              <span>Showing a modified design: {appliedChanges.join("; ")}. Not recorded until you decide.</span>
+              <button
+                onClick={() => { setProposalOverride(null); setAppliedChanges([]); setFixOptions(null); setAdvice(null); }}
+                className="ml-auto rounded px-2 py-0.5 bg-amber-200 hover:bg-amber-300 transition-colors"
+              >
+                Reset
+              </button>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* ── Main content (requires simulation result) ── */}
+      {selectedApp && r && (
+        <>
+          {/* Tab bar */}
+          <TabBar active={activeTab} onChange={handleTabChange} />
+
+          {/* Two-column layout: tab panel (left) + decision/score (right) */}
+          <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+
+            {/* ── Left: animated tab content ── */}
+            <div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {activeTab === "overview" && <Card title="Impact overview"><OverviewPanel r={r} /></Card>}
+
+                  {activeTab === "water" && (
+                    <Card title="Water impact analysis">
+                      <WaterPanel check={checkByResource.freshwater_mld ?? null} verify={verifyData} />
+                      {verify.loading && <p className="text-xs text-gray-400 mt-2">Loading site detail…</p>}
+                    </Card>
+                  )}
+
+                  {activeTab === "electricity" && (
+                    <Card title="Electricity impact analysis">
+                      <ElectricityPanel check={checkByResource.grid_mw ?? null} verify={verifyData} />
+                      {verify.loading && <p className="text-xs text-gray-400 mt-2">Loading site detail…</p>}
+                    </Card>
+                  )}
+
+                  {activeTab === "land" && (
+                    <Card title="Land impact analysis">
+                      <LandPanel
+                        check={checkByResource.land_ha ?? null}
+                        verify={verifyData}
+                        proposal={activeProposal}
+                      />
+                      {verify.loading && <p className="text-xs text-gray-400 mt-2">Loading site detail…</p>}
+                    </Card>
+                  )}
+
+                  {activeTab === "environment" && (
+                    <Card title="Environmental impact analysis">
+                      <EnvironmentPanel footprint={fp} proj={proj.data ?? null} checks={r.checks} />
+                    </Card>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Footprint cards — always visible below the tab content */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 mt-4">
+                <FootprintCard icon="⚡" label="Facility energy"  value={fp?.facility_mwh ?? null}  unit="MWh/yr" sub={fp ? `Peak ${fp.peak_mw} MW` : undefined} />
+                <FootprintCard icon="💧" label="Freshwater draw"  value={fp?.freshwater_mld ?? null} unit="MLD" />
+                <FootprintCard icon="♻️" label="Reclaimed water"  value={fp?.reclaimed_mld ?? null}  unit="MLD" />
+                <FootprintCard icon="🌍" label="Campus land"      value={fp?.campus_ha ?? null}       unit="ha"  sub={fp ? `${fp.generation_land_ha_year.toFixed(0)} ha·yr generation` : undefined} />
+                <FootprintCard icon="🏭" label="Carbon"           value={fp?.carbon_t ?? null}        unit="t CO₂/yr" />
+              </div>
+
+              {/* Full before/after resource gauges */}
+              <Card title="All resource pressures — before and after" className="mt-4">
+                <div className="grid gap-5 sm:grid-cols-2 mt-2">
+                  {r.checks.map((c) => <BeforeAfterGauge key={c.resource} check={c} />)}
+                </div>
+              </Card>
+            </div>
+
+            {/* ── Right: score, decision, fixes ── */}
+            <div className="space-y-4">
+              <Card title="Impact score &amp; verdict">
+                <div className="flex items-center gap-4 mt-2">
+                  <ScoreRing score={r.score} verdict={r.verdict} />
+                  <div className="space-y-1.5">
+                    <VerdictBadge verdict={r.verdict} />
+                    {r.binding && (
+                      <p className="text-xs text-gray-500">
+                        Binding: <strong>{RESOURCE_LABEL[r.binding] ?? r.binding}</strong>
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {r.notes.map((n) => (
+                  <p key={n} className="mt-2 text-xs text-gray-400">{n}</p>
+                ))}
+              </Card>
+
+              <Card title="Authority decision">
+                <DecisionButtons
+                  key={selectedApp.id}
+                  appId={selectedApp.id}
+                  currentStatus={selectedApp.status}
+                  onDecided={onDecided}
+                  modified={proposalOverride}
+                  appliedChanges={appliedChanges}
+                  movedArea={movedArea}
+                  engineVerdict={r.verdict}
+                />
+                {r.verdict !== "approve" && (
+                  <div className="mt-4 border-t border-black/5 pt-3">
+                    <button
+                      disabled={fetchingFixes}
+                      onClick={findFixes}
+                      className="w-full rounded-lg border border-teal-500 py-1.5 text-sm text-teal-600 hover:bg-teal-50 disabled:opacity-50 transition-colors"
+                    >
+                      {fetchingFixes ? "Finding fixes…" : "Find fix options"}
+                    </button>
+                  </div>
+                )}
+              </Card>
+
+              {/* AI advice */}
+              {advice && (
+                <Card title={
+                  <div className="flex items-center gap-2">
+                    <span>{advice.source === "ai" ? "AI advice" : "Advisory note"}</span>
+                    {advice.source === "ai" && advice.model && (
+                      <span className="text-[10px] rounded bg-purple-100 text-purple-700 px-1.5 py-0.5">{advice.model}</span>
+                    )}
+                  </div>
+                }>
+                  <p className="text-sm text-gray-700">{advice.text}</p>
+                  {advice.source !== "ai" && <p className="mt-1 text-xs text-gray-400">Template text (AI unavailable)</p>}
+                </Card>
+              )}
+            </div>
+          </div>
+
+          {/* ── Fix options ── */}
+          {fixOptions && fixOptions.length > 0 && (
+            <div>
+              <h2 className="mb-3 text-base font-semibold">
+                Fix options <span className="text-sm font-normal text-gray-400">— apply one to rerun the simulation</span>
+              </h2>
+              <div className="grid gap-4 md:grid-cols-3">
+                {fixOptions.slice(0, 3).map((o) => (
+                  <FixCard key={o.label} option={o} onApply={applyFix} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ── Timeline ── */}
+          {proj.loading && <p className="text-sm text-gray-400 animate-pulse">Loading projection…</p>}
+          {proj.error   && <p className="text-sm text-red-500">Projection unavailable: {proj.error}</p>}
+          {proj.data && (
+            <TimelinePanel
+              proj={proj.data}
+              resource={timelineResource}
+              yearIndex={yearIndex}
+              onYearChange={(i) => { setYearIndex(i); setTimelineActive(true); }}
+              onResourceChange={(res) => { setTimelineResource(res); setTimelineActive(true); }}
+            />
+          )}
+        </>
+      )}
+
+      {!selectedApp && apps.length === 0 && (
+        <Card><p className="text-sm text-gray-400">No applications found in the system.</p></Card>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Tiny legend helpers (used inside the map overlay legend box)
+// ---------------------------------------------------------------------------
+
+function LegendDot({ color, label }: { color: string; label: string }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className={`h-2.5 w-2.5 rounded-full flex-shrink-0 ${color}`} />
+      <span className="text-gray-600">{label}</span>
+    </div>
+  );
+}
+
+function LegendLine({ color, label }: { color: string; label: string }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className={`h-1.5 w-5 rounded flex-shrink-0 ${color}`} />
+      <span className="text-gray-600">{label}</span>
     </div>
   );
 }

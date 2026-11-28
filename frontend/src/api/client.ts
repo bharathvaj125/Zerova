@@ -52,8 +52,9 @@ export const api = {
   application: (id: string) => call<Application>("application", "GET", `/applications/${id}`),
   submitApplication: (company: string, proposal: Proposal, siteId?: string) =>
     call<Application>("application", "POST", "/applications", { company, proposal, site_id: siteId }),
-  decideApplication: (id: string, status: Application["status"], conditions: string[] = []) =>
-    call<Application>("application", "PATCH", `/applications/${id}`, { status, conditions }),
+  /** Pass `proposal` when approving a modified design (an applied fix); it replaces the submitted one. */
+  decideApplication: (id: string, status: Application["status"], conditions: string[] = [], proposal?: Proposal) =>
+    call<Application>("application", "PATCH", `/applications/${id}`, { status, conditions, proposal }),
   publicView: (regionId: string) => call<PublicView>("public", "GET", `/public/${regionId}`),
   analystSummary: () => call<Record<string, unknown>>("analyst", "GET", "/analyst/summary"),
   feedback: (message: string, district?: string) =>

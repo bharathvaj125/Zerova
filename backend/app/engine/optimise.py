@@ -17,7 +17,7 @@ from .suggest_ai import explain
 from .verify import site_open_checks
 
 
-def _changes(base: Proposal, cand: Proposal, cap: float) -> tuple[list[str], list[str], int]:
+def _changes(base: Proposal, cand: Proposal, cap: float, first_phase: bool) -> tuple[list[str], list[str], int]:
     changes, kinds, cost = [], [], 0
     if cand.cooling != base.cooling:
         changes.append(f"Switch cooling to {COOLING_PRESETS[cand.cooling]['label']}")
@@ -28,8 +28,8 @@ def _changes(base: Proposal, cand: Proposal, cap: float) -> tuple[list[str], lis
     if cap != 1.0:
         changes.append(f"Reduce IT capacity to {cand.it_mw:g} MW")
         kinds.append("capacity")
-    if cand.phases != base.phases:
-        changes.append("Build in 2 phases (half the capacity first)")
+    if first_phase:
+        changes.append(f"Approve a first phase of {cand.it_mw:g} MW only (the second phase needs a new review)")
         kinds.append("phases")
     if cand.region_id != base.region_id:
         changes.append(f"Move to {get_region(cand.region_id).get('name', cand.region_id)}")
@@ -61,14 +61,18 @@ def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: s
             preset = COOLING_PRESETS[cooling]
             cand = cand.model_copy(update={"cooling": cooling, "pue_annual": preset["pue_annual"],
                                            "pue_peak": preset["pue_peak"], "wue": preset["wue"]})
-        cand = cand.model_copy(update={"reclaimed_share": share, "it_mw": round(base.it_mw * cap, 2),
-                                       "phases": phases, "region_id": region_id})
-        changes, kinds, cost = _changes(base, cand, cap)
+        # "2 phases" means: ask for the first half now. The returned proposal is exactly that half, so
+        # re-simulating it gives the same result as the card. It is not combined with a capacity cut.
+        first_phase = phases == 2
+        if first_phase and cap != 1.0:
+            continue
+        cand = cand.model_copy(update={"reclaimed_share": share,
+                                       "it_mw": round(base.it_mw * cap / (2 if first_phase else 1), 2),
+                                       "phases": 1 if first_phase else base.phases, "region_id": region_id})
+        changes, kinds, cost = _changes(base, cand, 1.0 if first_phase else cap, first_phase)
         if cost == 0:
             continue
-        # Phase 1 of a 2-phase build only draws half the capacity at first
-        eval_p = cand.model_copy(update={"it_mw": cand.it_mw / 2}) if phases == 2 else cand
-        checks, _ = checks_for(eval_p, region(region_id), include_pending=False)
+        checks, _ = checks_for(cand, region(region_id), include_pending=False)
         moved = region_id != base.region_id
         if moved:  # a different area means a different, not yet chosen site
             cand = cand.model_copy(update={"site_id": None})

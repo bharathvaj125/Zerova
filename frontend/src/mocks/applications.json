@@ -22,6 +22,7 @@
     "score": 9.9,
     "verdict": "reject",
     "conditions": [],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-28T09:00:00+00:00",
     "evidence": "simulated"
   },
@@ -48,6 +49,7 @@
     "score": 58.9,
     "verdict": "conditional",
     "conditions": [],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-27T16:45:00+00:00",
     "evidence": "simulated"
   },
@@ -74,6 +76,7 @@
     "score": 45.0,
     "verdict": "conditional",
     "conditions": [],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-24T11:30:00+00:00",
     "evidence": "simulated"
   },
@@ -102,6 +105,7 @@
     "conditions": [
       "Use treated wastewater for at least 50% of cooling"
     ],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-20T09:00:00+00:00",
     "evidence": "simulated"
   },
@@ -131,6 +135,7 @@
       "Confirm 132 kV connection capacity with TSTRANSCO",
       "Phase the build: 10 MW first, 10 MW after review"
     ],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-18T15:10:00+00:00",
     "evidence": "simulated"
   },
@@ -159,6 +164,7 @@
     "conditions": [
       "Site is zoned agricultural: data centre not permitted"
     ],
+    "submitted_proposal": null,
     "submitted_at": "2026-11-15T10:00:00+00:00",
     "evidence": "simulated"
   }

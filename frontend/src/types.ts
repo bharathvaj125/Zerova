@@ -176,6 +176,8 @@ export interface Application {
   score: number | null;
   verdict: Verdict | null;
   conditions: string[];
+  /** The original proposal, kept when the authority approves a modified design. */
+  submitted_proposal?: Proposal | null;
   submitted_at: string;
   evidence: Evidence;
 }
