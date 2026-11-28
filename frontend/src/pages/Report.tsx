@@ -39,6 +39,13 @@ export default function Report() {
   }
 
   const verifiedSite = siteVerify.data as unknown as SiteVerification | null;
+  const queuedPeers = (apps.data ?? []).filter(
+    (other) =>
+      other.id !== app.id &&
+      other.proposal.region_id === app.proposal.region_id &&
+      (other.status === "submitted" || other.status === "under_review"),
+  );
+  const queuedPeerMw = queuedPeers.reduce((sum, p) => sum + p.proposal.it_mw, 0);
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 print:max-w-none print:space-y-3">
@@ -59,7 +66,7 @@ export default function Report() {
         <div className="flex gap-2">
           <Link
             to="/methodology"
-            className="rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-gray-50"
+            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50"
           >
             Methodology &amp; formulas
           </Link>
@@ -88,6 +95,7 @@ export default function Report() {
               <strong className="text-ink">{app.site_id ?? "Unassigned"}</strong> · Submitted:{" "}
               {new Date(app.submitted_at).toLocaleDateString()} · Application status:{" "}
               <strong className="capitalize text-ink">{app.status.replace("_", " ")}</strong>
+              {app.reference ? ` · Ref: ${app.reference}` : ""}
             </p>
           </div>
           <div className="flex flex-col items-end gap-1.5">
@@ -131,7 +139,7 @@ export default function Report() {
             </dl>
           </Card>
 
-          <Card title="2. Annual operational &amp; upstream footprint">
+          <Card title="2. Annual local &amp; power-plant footprint">
             <dl className="grid grid-cols-2 gap-y-2 text-xs">
               <dt className="text-muted">IT energy</dt>
               <dd className="font-semibold text-ink">{Math.round(sim.data.footprint.it_mwh).toLocaleString()} MWh/yr</dd>
@@ -144,15 +152,15 @@ export default function Report() {
                 {Math.round(sim.data.footprint.carbon_t).toLocaleString()} t CO₂/yr{" "}
                 <EvidenceBadge evidence="reported" />
               </dd>
-              <dt className="text-muted">Site water (total)</dt>
+              <dt className="text-muted">Site water (local district)</dt>
               <dd className="font-semibold text-ink">
                 {sim.data.footprint.site_water_mld.toFixed(3)} MLD (≈ {sim.data.people_equivalent.toLocaleString()} people/day)
               </dd>
-              <dt className="text-muted">Generation water (proxy)</dt>
+              <dt className="text-muted">Power-plant water (upstream)</dt>
               <dd className="font-semibold text-ink">
                 {sim.data.footprint.generation_water_mld.toFixed(3)} MLD <EvidenceBadge evidence="assumed" />
               </dd>
-              <dt className="text-muted">Generation land (proxy)</dt>
+              <dt className="text-muted">Power-plant land (proxy)</dt>
               <dd className="font-semibold text-ink">
                 {sim.data.footprint.generation_land_ha_year.toFixed(1)} ha-yr/yr <EvidenceBadge evidence="assumed" />
               </dd>
@@ -167,7 +175,7 @@ export default function Report() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-black/10 text-muted">
+                <tr className="border-b border-slate-200 text-muted">
                   <th className="py-2 pr-3">Resource</th>
                   <th className="py-2 pr-3">Baseline</th>
                   <th className="py-2 pr-3">After +1</th>
@@ -179,7 +187,7 @@ export default function Report() {
               </thead>
               <tbody>
                 {sim.data.checks.map((c) => (
-                  <tr key={c.resource} className="border-b border-black/5">
+                  <tr key={c.resource} className="border-b border-slate-100">
                     <td className="py-2 pr-3 font-medium text-ink">{RESOURCE_NAME[c.resource] ?? c.resource}</td>
                     <td className="py-2 pr-3">{c.baseline.value !== null ? c.baseline.value.toFixed(2) : "Unknown"}</td>
                     <td className="py-2 pr-3 font-semibold text-ink">{c.after.value !== null ? c.after.value.toFixed(2) : "Unknown"}</td>
@@ -213,8 +221,15 @@ export default function Report() {
           ) : (
             <p className="text-xs text-muted">No authority conditions recorded.</p>
           )}
+          {queuedPeers.length > 0 && (
+            <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-2 text-[11px] text-amber-900">
+              <strong>Pending queue in {app.proposal.region_id}:</strong> {queuedPeers.length} other{" "}
+              {queuedPeers.length === 1 ? "application" : "applications"} ({queuedPeerMw} MW IT total:{" "}
+              {queuedPeers.map((p) => p.id).join(", ")}) awaiting decision.
+            </p>
+          )}
           {sim.data && sim.data.notes.length > 0 && (
-            <ul className="mt-3 list-disc space-y-1 border-t border-black/10 pl-5 pt-2 text-[11px] text-muted">
+            <ul className="mt-3 list-disc space-y-1 border-t border-slate-200 pl-5 pt-2 text-[11px] text-muted">
               {sim.data.notes.map((n, i) => <li key={i}>{n}</li>)}
             </ul>
           )}
@@ -232,7 +247,19 @@ export default function Report() {
               <dt className="text-muted">Groundwater</dt>
               <dd className="font-medium capitalize text-ink">{verifiedSite.water.groundwater.replace("_", " ")}</dd>
               <dt className="text-muted">Power connection</dt>
-              <dd className="font-medium capitalize text-ink">{verifiedSite.power.connection.replace("_", " ")}</dd>
+              <dd className="font-medium capitalize text-ink">
+                {verifiedSite.power.connection.replace("_", " ")}
+                {verifiedSite.power.substation_name ? ` (${verifiedSite.power.substation_name})` : ""}
+              </dd>
+              {verifiedSite.water.stp_name && (
+                <>
+                  <dt className="text-muted">Nearest STP</dt>
+                  <dd className="font-medium text-ink">
+                    {verifiedSite.water.stp_name}
+                    {verifiedSite.water.stp_km.value !== null ? ` (${verifiedSite.water.stp_km.value} km)` : ""}
+                  </dd>
+                </>
+              )}
             </dl>
           ) : (
             <p className="text-xs text-muted">Site-level verification details not attached to this application.</p>
@@ -241,7 +268,7 @@ export default function Report() {
       </div>
 
       {/* Honesty / Boundary Disclosure */}
-      <Card className="print-break-avoid bg-gray-50">
+      <Card className="print-break-avoid bg-slate-50">
         <p className="text-[11px] leading-relaxed text-muted">
           <strong>Boundary &amp; Data Honesty Notice:</strong> This report is a partial operational environmental screening
           (facility + attributable grid generation). Construction embodied carbon and hardware lifecycle are excluded.

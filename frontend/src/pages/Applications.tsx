@@ -23,7 +23,17 @@ const RESOURCE_LABEL: Record<string, string> = {
   land_ha: "Industrial land (ha)",
 };
 
-function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => void }) {
+const isQueued = (status: Application["status"]) => status === "submitted" || status === "under_review";
+
+function ApplicationDrawer({
+  app,
+  peersInQueue,
+  onClose,
+}: {
+  app: Application;
+  peersInQueue: Application[];
+  onClose: () => void;
+}) {
   const [sim, setSim] = useState<SimulateResult | null>(null);
   const [simLoading, setSimLoading] = useState(true);
 
@@ -45,20 +55,32 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
 
   const effectiveScore = app.score ?? sim?.score ?? null;
   const effectiveVerdict = app.verdict ?? sim?.verdict ?? null;
+  const peerMw = peersInQueue.reduce((sum, p) => sum + p.proposal.it_mw, 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-ink/40 backdrop-blur-[1px]" onClick={onClose} role="dialog" aria-modal="true" aria-label={`Application ${app.id} details`}>
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[1px]"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Application ${app.id} details`}
+    >
       <div
         className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs font-semibold text-brand">{app.id}</span>
               <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${STATUS_META[app.status].pill}`}>
                 {STATUS_META[app.status].label}
               </span>
+              {app.land_verified && (
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                  Land verified
+                </span>
+              )}
               <EvidenceBadge evidence={app.evidence} />
             </div>
             <h2 className="mt-1 text-xl font-bold text-ink">{app.company}</h2>
@@ -66,19 +88,33 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
               Site: <span className="font-medium text-ink">{app.site_id ?? "Unassigned"}</span> · Region:{" "}
               <span className="font-medium text-ink">{app.proposal.region_id}</span> · Submitted{" "}
               {new Date(app.submitted_at).toLocaleDateString()}
+              {app.reference ? ` · Ref: ${app.reference}` : ""}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-black/10 px-2.5 py-1 text-xs font-medium text-muted hover:bg-gray-50 hover:text-ink"
+            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-muted hover:bg-slate-50 hover:text-ink"
           >
             Close
           </button>
         </div>
 
         <div className="mt-5 space-y-5">
-          <div className="grid grid-cols-2 gap-3 rounded-xl bg-brand-light/60 p-4">
+          {peersInQueue.length > 0 && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+              <p className="font-semibold">
+                Pending queue contention in {app.proposal.region_id}: +{peerMw} MW IT across {peersInQueue.length} other{" "}
+                {peersInQueue.length === 1 ? "request" : "requests"}
+              </p>
+              <p className="mt-1 text-[11px] opacity-90">
+                Also waiting for review: {peersInQueue.map((p) => `${p.id} (${p.company}, ${p.proposal.it_mw} MW)`).join(" · ")}.
+                Approving this request reduces available headroom for the rest of the queue.
+              </p>
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 rounded-xl bg-brand-light/70 p-4">
             <div>
               <p className="text-xs text-muted">Impact score (0–100)</p>
               <p className="mt-0.5 text-2xl font-bold text-ink">
@@ -94,30 +130,41 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
             </div>
           </div>
 
+          {app.submitted_proposal && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs text-sky-900">
+              <p className="font-semibold">Modified design approved by authority</p>
+              <p className="mt-0.5 text-[11px]">
+                Original submission: {app.submitted_proposal.it_mw} MW IT · {app.submitted_proposal.cooling} cooling ·{" "}
+                {Math.round(app.submitted_proposal.reclaimed_share * 100)}% reclaimed water → updated to{" "}
+                {app.proposal.it_mw} MW IT · {app.proposal.cooling} · {Math.round(app.proposal.reclaimed_share * 100)}% reclaimed water.
+              </p>
+            </div>
+          )}
+
           <section>
             <h3 className="mb-2 text-sm font-semibold text-ink">Proposed configuration</h3>
             <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">IT Load</span>
                 <p className="font-semibold text-ink">{app.proposal.it_mw} MW</p>
               </div>
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">Utilisation</span>
                 <p className="font-semibold text-ink">{Math.round(app.proposal.utilization * 100)}%</p>
               </div>
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">Annual PUE / WUE</span>
                 <p className="font-semibold text-ink">{app.proposal.pue_annual} / {app.proposal.wue} L/kWh</p>
               </div>
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">Cooling</span>
                 <p className="font-semibold capitalize text-ink">{app.proposal.cooling}</p>
               </div>
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">Reclaimed water</span>
                 <p className="font-semibold text-ink">{Math.round(app.proposal.reclaimed_share * 100)}%</p>
               </div>
-              <div className="rounded-lg border border-black/5 bg-gray-50 p-2.5">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
                 <span className="text-muted">Campus / Start</span>
                 <p className="font-semibold text-ink">{app.proposal.campus_acres} ac · {app.proposal.start_year}</p>
               </div>
@@ -136,7 +183,7 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
             {simLoading ? (
               <p className="text-xs text-muted">Running resource check…</p>
             ) : sim ? (
-              <div className="space-y-3 rounded-xl border border-black/5 p-3.5">
+              <div className="space-y-3 rounded-xl border border-slate-200 p-3.5">
                 {sim.checks.map((c) => (
                   <div key={c.resource} className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
@@ -152,6 +199,16 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
                     <Gauge value={c.pressure_after} label={RESOURCE_LABEL[c.resource] ?? c.resource} />
                   </div>
                 ))}
+                <div className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-2.5 text-[11px] text-muted">
+                  <div>
+                    Site water: <strong className="text-ink">{sim.footprint.site_water_mld.toFixed(3)} MLD</strong>{" "}
+                    (≈ {sim.people_equivalent.toLocaleString()} people/day)
+                  </div>
+                  <div>
+                    Power-plant water: <strong className="text-ink">{sim.footprint.generation_water_mld.toFixed(3)} MLD</strong>{" "}
+                    <EvidenceBadge evidence="assumed" />
+                  </div>
+                </div>
               </div>
             ) : (
               <p className="text-xs text-muted">Simulation unavailable for this proposal.</p>
@@ -161,7 +218,7 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
           <section>
             <h3 className="mb-2 text-sm font-semibold text-ink">Authority conditions</h3>
             {app.conditions.length > 0 ? (
-              <ul className="list-disc space-y-1 rounded-xl border border-amber-200 bg-amber-50/60 py-2.5 pl-7 pr-3 text-xs text-amber-950">
+              <ul className="list-disc space-y-1 rounded-xl border border-amber-200 bg-amber-50/70 py-2.5 pl-7 pr-3 text-xs text-amber-950">
                 {app.conditions.map((c, idx) => <li key={idx}>{c}</li>)}
               </ul>
             ) : (
@@ -170,7 +227,7 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
           </section>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-black/10 pt-4">
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-200 pt-4">
           <Link
             to={`/report/${app.id}`}
             className="rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
@@ -179,7 +236,7 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
           </Link>
           <Link
             to={`/authority?app=${app.id}`}
-            className="rounded-lg border border-black/15 px-4 py-2 text-xs font-semibold text-ink hover:bg-gray-50"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-ink hover:bg-slate-50"
           >
             Review and decide in 3D
           </Link>
@@ -208,6 +265,27 @@ export default function Applications() {
     return map;
   }, [data]);
 
+  const queueByRegion = useMemo(() => {
+    const map: Record<string, Application[]> = {};
+    for (const a of data ?? []) {
+      if (!isQueued(a.status)) continue;
+      (map[a.proposal.region_id] ??= []).push(a);
+    }
+    return map;
+  }, [data]);
+
+  const contendedRegions = useMemo(
+    () =>
+      Object.entries(queueByRegion)
+        .filter(([, list]) => list.length > 1)
+        .map(([region, list]) => ({
+          region,
+          count: list.length,
+          totalMw: list.reduce((sum, a) => sum + a.proposal.it_mw, 0),
+        })),
+    [queueByRegion],
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (data ?? []).filter((a) => {
@@ -227,12 +305,24 @@ export default function Applications() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-ink">Requests register</h1>
-          <p className="text-sm text-muted">Requests received offline and what was decided. An approved site is marked sold and is no longer suggested.</p>
+          <p className="text-sm text-muted">
+            Requests received offline and what was decided. An approved site is marked sold and is no longer suggested.
+          </p>
         </div>
         <Link to="/authority?new=1" className="rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95">
           + Record a request
         </Link>
       </div>
+
+      {contendedRegions.length > 0 && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+          <span className="font-semibold">Queue contention detected:</span>{" "}
+          {contendedRegions
+            .map((c) => `${c.region} has ${c.count} pending requests totalling ${c.totalMw} MW IT`)
+            .join(" · ")}
+          . Reviewing one request without checking the queue can leave the next applicant over the grid or water limit.
+        </div>
+      )}
 
       <Card>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -248,7 +338,7 @@ export default function Applications() {
                   className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
                       ? "border-brand bg-brand text-white"
-                      : "border-black/10 bg-white text-muted hover:border-brand/40 hover:text-ink"
+                      : "border-slate-200 bg-white text-muted hover:border-brand/40 hover:text-ink"
                   }`}
                 >
                   {label} <span className="ml-1 opacity-75">({counts[key]})</span>
@@ -261,7 +351,7 @@ export default function Applications() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search ID, company, site, region…"
-            className="w-full rounded-lg border border-black/15 px-3 py-1.5 text-sm outline-none focus:border-brand sm:w-64"
+            className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-brand sm:w-64"
           />
         </div>
 
@@ -272,7 +362,7 @@ export default function Applications() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead>
-                <tr className="border-b border-black/10 text-xs uppercase tracking-wide text-muted">
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-muted">
                   <th className="py-2.5 pr-3">ID</th>
                   <th className="py-2.5 pr-3">Company</th>
                   <th className="py-2.5 pr-3">Site / Region</th>
@@ -283,61 +373,74 @@ export default function Applications() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((a) => (
-                  <tr
-                    key={a.id}
-                    className="cursor-pointer border-b border-black/5 transition hover:bg-brand-light/40"
-                    onClick={() => setSelected(a)}
-                  >
-                    <td className="py-3 pr-3 font-mono text-xs font-semibold text-brand">
-                      <div className="flex items-center gap-1.5">
-                        <span>{a.id}</span>
-                        <EvidenceBadge evidence={a.evidence} />
-                      </div>
-                    </td>
-                    <td className="py-3 pr-3 font-medium text-ink">{a.company}</td>
-                    <td className="py-3 pr-3 text-xs text-muted">
-                      <div className="font-medium text-ink">{a.site_id ?? "Unassigned"}</div>
-                      <div>{a.proposal.region_id}</div>
-                    </td>
-                    <td className="py-3 pr-3 text-xs text-muted">
-                      <span className="font-semibold text-ink">{a.proposal.it_mw} MW</span> · {a.proposal.campus_acres} ac ·{" "}
-                      <span className="capitalize">{a.proposal.cooling}</span>
-                    </td>
-                    <td className="py-3 pr-3">
-                      <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${STATUS_META[a.status].pill}`}>
-                        {STATUS_META[a.status].label}
-                      </span>
-                    </td>
-                    <td className="py-3 pr-3 text-xs">
-                      {a.verdict ? (
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-ink">{a.score !== null ? Math.round(a.score) : "—"}</span>
-                          <VerdictBadge verdict={a.verdict} />
+                {filtered.map((a) => {
+                  const peers = isQueued(a.status)
+                    ? (queueByRegion[a.proposal.region_id] ?? []).filter((p) => p.id !== a.id)
+                    : [];
+                  const peerMw = peers.reduce((sum, p) => sum + p.proposal.it_mw, 0);
+                  return (
+                    <tr
+                      key={a.id}
+                      className="cursor-pointer border-b border-slate-100 transition hover:bg-brand-light/40"
+                      onClick={() => setSelected(a)}
+                    >
+                      <td className="py-3 pr-3 font-mono text-xs font-semibold text-brand">
+                        <div className="flex items-center gap-1.5">
+                          <span>{a.id}</span>
+                          <EvidenceBadge evidence={a.evidence} />
                         </div>
-                      ) : (
-                        <span className="text-muted">Click to inspect</span>
-                      )}
-                    </td>
-                    <td className="py-3 text-right" onClick={(e) => e.stopPropagation()}>
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(a)}
-                          className="rounded border border-black/15 px-2.5 py-1 text-xs font-medium text-ink hover:bg-gray-50"
-                        >
-                          Details
-                        </button>
-                        <Link
-                          className="rounded bg-ink px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
-                          to={`/report/${a.id}`}
-                        >
-                          Report
-                        </Link>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="py-3 pr-3 font-medium text-ink">
+                        <div>{a.company}</div>
+                        {peers.length > 0 && (
+                          <span className="mt-0.5 inline-block rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+                            +{peerMw} MW also queued in region
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3 pr-3 text-xs text-muted">
+                        <div className="font-medium text-ink">{a.site_id ?? "Unassigned"}</div>
+                        <div>{a.proposal.region_id}</div>
+                      </td>
+                      <td className="py-3 pr-3 text-xs text-muted">
+                        <span className="font-semibold text-ink">{a.proposal.it_mw} MW</span> · {a.proposal.campus_acres} ac ·{" "}
+                        <span className="capitalize">{a.proposal.cooling}</span>
+                      </td>
+                      <td className="py-3 pr-3">
+                        <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${STATUS_META[a.status].pill}`}>
+                          {STATUS_META[a.status].label}
+                        </span>
+                      </td>
+                      <td className="py-3 pr-3 text-xs">
+                        {a.verdict ? (
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-ink">{a.score !== null ? Math.round(a.score) : "—"}</span>
+                            <VerdictBadge verdict={a.verdict} />
+                          </div>
+                        ) : (
+                          <span className="text-muted">Click to inspect</span>
+                        )}
+                      </td>
+                      <td className="py-3 text-right" onClick={(e) => e.stopPropagation()}>
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelected(a)}
+                            className="rounded border border-slate-200 px-2.5 py-1 text-xs font-medium text-ink hover:bg-slate-50"
+                          >
+                            Details
+                          </button>
+                          <Link
+                            className="rounded bg-ink px-2.5 py-1 text-xs font-medium text-white hover:opacity-90"
+                            to={`/report/${a.id}`}
+                          >
+                            Report
+                          </Link>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
                 {filtered.length === 0 && (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-sm text-muted">
@@ -351,7 +454,17 @@ export default function Applications() {
         )}
       </Card>
 
-      {selected && <ApplicationDrawer app={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <ApplicationDrawer
+          app={selected}
+          peersInQueue={
+            isQueued(selected.status)
+              ? (queueByRegion[selected.proposal.region_id] ?? []).filter((p) => p.id !== selected.id)
+              : []
+          }
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   );
 }

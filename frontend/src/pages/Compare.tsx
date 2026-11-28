@@ -29,12 +29,15 @@ const GROUP_STYLE: Record<SiteVerification["group"], string> = {
   excluded: "bg-red-100 text-red-800",
 };
 
-function NumRow({ label, num }: { label: string; num: Num }) {
+function NumRow({ label, num, subtitle }: { label: string; num: Num; subtitle?: string | null }) {
   if (num.value === null) return null; // unpublished figures are left out rather than shown as "Unknown"
   return (
-    <div className="flex items-center justify-between gap-2 py-1 text-xs">
-      <span className="text-muted">{label}</span>
-      <span className="flex items-center gap-1.5 font-medium text-ink">
+    <div className="flex items-start justify-between gap-2 py-1 text-xs">
+      <div>
+        <span className="text-muted">{label}</span>
+        {subtitle && <p className="text-[11px] text-ink/80">{subtitle}</p>}
+      </div>
+      <span className="flex shrink-0 items-center gap-1.5 font-medium text-ink">
         <span>{num.value} {num.unit}</span>
         <EvidenceBadge evidence={num.evidence} />
       </span>
@@ -99,7 +102,7 @@ export default function Compare() {
         <div>
           <h1 className="text-2xl font-bold text-ink">Compare candidate sites</h1>
           <p className="text-sm text-muted">
-            Side-by-side land, water and power checks, with the impact of adding your facility to each site.
+            Side-by-side land, water, nearest grid/STP infrastructure, and the local + upstream impact of adding your facility.
           </p>
           <p className="mt-1 text-xs text-muted">
             {saved ? "Your requirements: " : "Example requirements: "}
@@ -109,7 +112,7 @@ export default function Compare() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/recommendations" className="rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-gray-50">
+          <Link to="/recommendations" className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50">
             Back to recommendations
           </Link>
           <Link to="/land-route" className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95">
@@ -131,7 +134,7 @@ export default function Compare() {
                   <select
                     value={selectedIds[idx] ?? ""}
                     onChange={(e) => updateSlot(idx, e.target.value)}
-                    className="w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand"
                   >
                     <option value="">— None —</option>
                     {sites.map((s) => (
@@ -151,15 +154,18 @@ export default function Compare() {
               return (
                 <Card key={s.site_id} className="flex flex-col justify-between space-y-4">
                   <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
+                    <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
                         <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${GROUP_STYLE[s.group]}`}>
                           {s.group.replaceAll("_", " ")}
                         </span>
                         <h2 className="mt-1 text-lg font-bold text-ink">{s.name}</h2>
-                        <p className="text-xs text-muted">{s.district} · {s.region_id}</p>
+                        <p className="text-xs text-muted">
+                          {s.district} · {s.region_id}
+                          {s.distance_km != null ? ` · ${s.distance_km.toFixed(1)} km from hub` : ""}
+                        </p>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 text-right">
                         <span className="text-[11px] text-muted">Site fit</span>
                         <p className="text-lg font-bold text-brand">
                           {s.rank_score !== null ? s.rank_score.toFixed(1) : "Unknown"}
@@ -167,11 +173,32 @@ export default function Compare() {
                       </div>
                     </div>
 
+                    {s.fit && (
+                      <div className="grid grid-cols-4 gap-1.5 rounded-lg bg-slate-50 p-2 text-center text-[10px]">
+                        <div>
+                          <span className="block text-muted">Env</span>
+                          <strong className="text-xs text-ink">{s.fit.environment !== null ? Math.round(s.fit.environment) : "—"}</strong>
+                        </div>
+                        <div>
+                          <span className="block text-muted">Power</span>
+                          <strong className="text-xs text-ink">{s.fit.power_access !== null ? Math.round(s.fit.power_access) : "—"}</strong>
+                        </div>
+                        <div>
+                          <span className="block text-muted">Water</span>
+                          <strong className="text-xs text-ink">{s.fit.water_access !== null ? Math.round(s.fit.water_access) : "—"}</strong>
+                        </div>
+                        <div>
+                          <span className="block text-muted">Known</span>
+                          <strong className="text-xs text-ink">{s.fit.evidence_known !== null ? `${Math.round(s.fit.evidence_known)}%` : "—"}</strong>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Land */}
-                    <section className="rounded-lg bg-gray-50 p-3">
+                    <section className="rounded-lg bg-slate-50 p-3">
                       <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink">Land</h3>
                       <p className="mb-1.5 text-xs font-medium text-brand">{ROUTE_LABEL[s.land.route]}</p>
-                      <div className="divide-y divide-black/5">
+                      <div className="divide-y divide-slate-200/70">
                         <div className="flex justify-between py-1 text-xs">
                           <span className="text-muted">Zoning / Ownership</span>
                           <span className="font-medium capitalize text-ink">
@@ -180,19 +207,35 @@ export default function Compare() {
                         </div>
                         <NumRow label="Parcel area" num={s.land.area_acres} />
                         <NumRow label="Indicative price" num={s.land.price_cr} />
+                        {s.land.land_cover && (
+                          <div className="flex items-start justify-between gap-2 py-1 text-xs">
+                            <span className="text-muted">Satellite cover (500 m)</span>
+                            <span className="text-right font-medium capitalize text-ink">
+                              {s.land.land_cover.dominant.replaceAll("_", " ")}{" "}
+                              <EvidenceBadge evidence={s.land.land_cover.evidence} />
+                            </span>
+                          </div>
+                        )}
                       </div>
                     </section>
 
                     {/* Water */}
-                    <section className="rounded-lg bg-gray-50 p-3">
+                    <section className="rounded-lg bg-slate-50 p-3">
                       <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink">Water</h3>
-                      <div className="divide-y divide-black/5">
+                      <div className="divide-y divide-slate-200/70">
                         <div className="flex justify-between py-1 text-xs">
                           <span className="text-muted">Groundwater</span>
                           <span className="font-medium text-ink">{GW_LABEL[s.water.groundwater]}</span>
                         </div>
                         <NumRow label="Extraction stage" num={s.water.groundwater_stage_pct} />
-                        <NumRow label="Nearest STP" num={s.water.stp_km} />
+                        {s.water.water_stress && (
+                          <div className="flex justify-between gap-2 py-1 text-xs">
+                            <span className="text-muted">Baseline stress (WRI)</span>
+                            <span className="text-right font-medium text-ink">{s.water.water_stress}</span>
+                          </div>
+                        )}
+                        <NumRow label="Nearest reservoir" num={s.water.reservoir_km} subtitle={s.water.reservoir_name} />
+                        <NumRow label="Nearest STP" num={s.water.stp_km} subtitle={s.water.stp_name} />
                         <NumRow label="Treated surplus" num={s.water.treated_surplus_mld} />
                         <div className="flex justify-between py-1 text-xs">
                           <span className="text-muted">Bulk supply</span>
@@ -202,14 +245,14 @@ export default function Compare() {
                     </section>
 
                     {/* Power */}
-                    <section className="rounded-lg bg-gray-50 p-3">
+                    <section className="rounded-lg bg-slate-50 p-3">
                       <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink">Power</h3>
-                      <div className="divide-y divide-black/5">
+                      <div className="divide-y divide-slate-200/70">
                         <div className="flex justify-between py-1 text-xs">
                           <span className="text-muted">Connection</span>
                           <span className="font-medium capitalize text-ink">{s.power.connection.replace("_", " ")}</span>
                         </div>
-                        <NumRow label="Substation distance" num={s.power.substation_km} />
+                        <NumRow label="Substation distance" num={s.power.substation_km} subtitle={s.power.substation_name} />
                         <NumRow label="Substation voltage" num={s.power.substation_kv} />
                         <NumRow label="District generation" num={s.power.district_generation_mw} />
                         <NumRow label="Grid factor" num={s.power.grid_factor} />
@@ -219,7 +262,9 @@ export default function Compare() {
                     {/* Simulated +1 Impact */}
                     <section className="rounded-lg border border-brand/20 bg-brand-light/40 p-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink">Impact of adding {s.proposal?.it_mw ?? "your"} MW IT</h3>
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink">
+                          Impact of adding {s.proposal?.it_mw ?? "your"} MW IT
+                        </h3>
                         {sim && <VerdictBadge verdict={sim.verdict} />}
                       </div>
                       {sim ? (
@@ -239,9 +284,14 @@ export default function Compare() {
                               <Gauge value={c.pressure_after} label={c.resource.replace("_", " ")} />
                             </div>
                           ))}
-                          <div className="grid grid-cols-2 gap-1.5 pt-1 text-[11px] text-muted">
-                            <div>Carbon: <strong className="text-ink">{Math.round(sim.footprint.carbon_t).toLocaleString()} t/yr</strong></div>
-                            <div>Site water: <strong className="text-ink">{sim.footprint.site_water_mld.toFixed(3)} MLD</strong></div>
+                          <div className="grid grid-cols-2 gap-1.5 border-t border-brand/15 pt-2 text-[11px] text-muted">
+                            <div>Peak power: <strong className="text-ink">{sim.footprint.peak_mw.toFixed(1)} MW</strong></div>
+                            <div>Grid CO₂: <strong className="text-ink">{Math.round(sim.footprint.carbon_t).toLocaleString()} t/yr</strong></div>
+                            <div>Local site water: <strong className="text-ink">{sim.footprint.site_water_mld.toFixed(3)} MLD</strong></div>
+                            <div>
+                              Power-plant water: <strong className="text-ink">{sim.footprint.generation_water_mld.toFixed(3)} MLD</strong>{" "}
+                              <EvidenceBadge evidence="assumed" />
+                            </div>
                           </div>
                         </div>
                       ) : (
@@ -256,10 +306,10 @@ export default function Compare() {
                     )}
                   </div>
 
-                  <div className="flex gap-2 border-t border-black/10 pt-3">
+                  <div className="flex gap-2 border-t border-slate-200 pt-3">
                     <Link
                       to={`/map?site=${s.site_id}`}
-                      className="flex-1 rounded-lg border border-black/15 py-1.5 text-center text-xs font-semibold text-ink hover:bg-gray-50"
+                      className="flex-1 rounded-lg border border-slate-200 py-1.5 text-center text-xs font-semibold text-ink hover:bg-slate-50"
                     >
                       View on 3D map
                     </Link>
