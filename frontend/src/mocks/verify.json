@@ -39,7 +39,7 @@
       "source_id": null,
       "scope": null
     },
-    "reservoir_name": "Himayat Sagar",
+    "reservoir_name": null,
     "stp_km": {
       "value": 6.0,
       "unit": "km",
@@ -47,7 +47,7 @@
       "source_id": null,
       "scope": null
     },
-    "stp_name": "Dr. Water",
+    "stp_name": null,
     "treated_surplus_mld": {
       "value": 1.2,
       "unit": "MLD",

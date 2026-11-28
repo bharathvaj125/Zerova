@@ -142,6 +142,17 @@ def test_unknown_price_or_area_is_never_a_pass_or_a_bargain():
             assert any("environmental score only" in x for x in r.reasons), r.name
 
 
+def test_buy_or_lease_preference_is_a_note_not_a_filter():
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    base = {"region": "tg-medchal", "min_acres": 25, "max_price_cr": 40, "it_mw": 50, "water_mld": 0.5}
+    either = recommend(Requirements(**base))
+    buy = recommend(Requirements(**base, tenure="buy"))
+    assert [r.group for r in either] == [r.group for r in buy]
+    assert any(r.group == "viable" for r in buy)
+    assert all(any("buy preference is not checked" in x for x in r.reasons) for r in buy if r.group != "excluded")
+
+
 def test_company_water_need_and_mixed_source_are_used():
     from app.engine.recommend import proposal_from
     from app.schemas import Requirements
@@ -197,3 +208,11 @@ def test_unknown_limit_stays_unknown():
     grid = next(c for c in r.checks if c.resource == "grid_mw")
     assert grid.status == "unknown" and grid.score is None
     assert r.verdict in ("reject", "unconfirmed")
+
+
+def test_real_feature_names_are_not_attached_to_simulated_distances():
+    from app.data_loader import get_site
+    from app.engine.verify import verify_site
+    _, water, _ = verify_site(get_site("demo-site-b"))
+    assert water.reservoir_km.evidence == "simulated"
+    assert water.reservoir_name is None and water.stp_name is None

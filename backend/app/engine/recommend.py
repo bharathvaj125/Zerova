@@ -60,13 +60,15 @@ def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]
             unchecked.append("area")
         if req.max_price_cr and land.price_cr.value is None:
             unchecked.append("price")
-        if req.tenure != "either":
-            unchecked.append(f"{req.tenure} terms")
         if unchecked and group != "excluded":
             group = "to_confirm"
             reasons.append(f"Not published, confirm with the land provider: {', '.join(unchecked)}")
         if group == "viable":
-            reasons.append("Meets all selected requirements")
+            reasons.append("Meets all selected requirements" if req.tenure == "either"
+                           else "Meets all requirements that can be checked")
+        # buy / lease is a preference: no source publishes tenure terms, so it is a note, not a filter
+        if req.tenure != "either" and group != "excluded":
+            reasons.append(f"Your {req.tenure} preference is not checked: terms are not published, ask the land provider")
         rank = None
         if group != "excluded" and sim.score is not None:
             price = land.price_cr.value

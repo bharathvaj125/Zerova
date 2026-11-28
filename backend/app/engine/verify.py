@@ -180,9 +180,10 @@ def _verify(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     water = WaterCheck(
         groundwater=groundwater_category(stage.value), groundwater_stage_pct=stage,
         reservoir_km=_n(W["reservoir_km"], "km") if "reservoir_km" in W else _est(res),
-        reservoir_name=(res[1].get("name") if res else None),
+        # a name belongs only to a distance we computed from that same feature
+        reservoir_name=(res[1].get("name") if res and "reservoir_km" not in W else None),
         stp_km=_n(W["stp_km"], "km") if "stp_km" in W else _est(stp),
-        stp_name=(stp[1].get("name") if stp else None),
+        stp_name=(stp[1].get("name") if stp and "stp_km" not in W else None),
         treated_surplus_mld=_n(W.get("treated_surplus_mld"), "MLD"),
         bulk_supply=W.get("bulk_supply", "to_confirm"),
         water_stress=(region.get("water_stress") or {}).get("label"))

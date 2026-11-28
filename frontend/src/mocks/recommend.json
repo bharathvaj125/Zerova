@@ -43,7 +43,7 @@
         "source_id": null,
         "scope": null
       },
-      "reservoir_name": "Kapra lake",
+      "reservoir_name": null,
       "stp_km": {
         "value": 9.0,
         "unit": "km",
@@ -51,7 +51,7 @@
         "source_id": null,
         "scope": null
       },
-      "stp_name": "Peddacheruvu STP",
+      "stp_name": null,
       "treated_surplus_mld": {
         "value": 0.4,
         "unit": "MLD",
@@ -731,7 +731,7 @@
         "source_id": null,
         "scope": null
       },
-      "reservoir_name": "Himayat Sagar",
+      "reservoir_name": null,
       "stp_km": {
         "value": 6.0,
         "unit": "km",
@@ -739,7 +739,7 @@
         "source_id": null,
         "scope": null
       },
-      "stp_name": "Dr. Water",
+      "stp_name": null,
       "treated_surplus_mld": {
         "value": 1.2,
         "unit": "MLD",
@@ -832,7 +832,7 @@
         "source_id": null,
         "scope": null
       },
-      "reservoir_name": "Singur reservoir",
+      "reservoir_name": null,
       "stp_km": {
         "value": null,
         "unit": "km",
@@ -933,7 +933,7 @@
         "source_id": null,
         "scope": null
       },
-      "reservoir_name": "Pedda Cheruvu",
+      "reservoir_name": null,
       "stp_km": {
         "value": null,
         "unit": "km",
@@ -941,7 +941,7 @@
         "source_id": null,
         "scope": null
       },
-      "stp_name": "Nallacheruvu Sewage Treatment plant",
+      "stp_name": null,
       "treated_surplus_mld": {
         "value": null,
         "unit": "MLD",
