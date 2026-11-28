@@ -91,6 +91,47 @@ def test_groundwater_categories():
     assert groundwater_category(None) == "unknown"
 
 
+def test_land_cover_flags_never_exclude():
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    flagged = [r for r in recommend(Requirements(it_mw=10)) if r.land.land_cover and r.land.land_cover.flag]
+    assert flagged, "expected some sites with a satellite land-cover flag"
+    assert all(r.group != "viable" for r in flagged)
+    assert all("Satellite land cover" not in x for r in flagged if r.group == "excluded" for x in r.reasons)
+
+
+def test_approved_application_uses_up_headroom():
+    from app.data_loader import get_region
+    from app.engine.ledger import committed, committed_region
+    from app.schemas import Application
+    other = DEMO.model_copy(update={"it_mw": 10, "campus_acres": 5})
+    approved = Application(id="APP-900", company="X", site_id=None, proposal=other, status="approved",
+                           submitted_at="2026-11-28T00:00:00+00:00")
+
+    def resolve(rid):
+        return get_region(rid)["id"]
+
+    def lookup(rid):
+        r = get_region(rid)
+        return committed_region(r, committed([approved], r["id"], resolve, proposal=DEMO))
+
+    def grid(s):
+        return next(c for c in s.checks if c.resource == "grid_mw").pressure_after
+
+    before, after = simulate(DEMO), simulate(DEMO, region_of=lookup)
+    assert grid(after) == pytest.approx(grid(before) + 14 / 400)
+    assert any("APP-900" in n for n in after.notes)
+    # re-testing the approved proposal itself must not count it twice
+    assert committed([approved], resolve(DEMO.region_id), resolve, proposal=other) == []
+
+
+def test_ledger_does_not_sum_phases_of_one_campus():
+    from app.engine.ledger import summarise
+    rows = [{"id": "a", "campus_id": "c", "region_id": "r", "status": "operating", "it_mw": 10},
+            {"id": "b", "campus_id": "c", "region_id": "r", "status": "operating", "it_mw": 19}]
+    assert summarise(rows, "r")["operating"]["reported_it_mw"] == 19
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

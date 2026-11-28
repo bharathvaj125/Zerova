@@ -34,8 +34,8 @@ def _samples(p: Proposal) -> dict:
             "land_ha": np.full(n, footprint(p).campus_ha)}
 
 
-def projection(p: Proposal, growth: str = "base") -> dict:
-    region = get_region(p.region_id)
+def projection(p: Proposal, growth: str = "base", region_of=get_region) -> dict:
+    region = region_of(p.region_id)
     rate = GROWTH_RATES[growth]
     fp = footprint(p)
     draws = _samples(p)

@@ -42,7 +42,14 @@ def _fresh(checks) -> float:
     return c.pressure_after if c and c.pressure_after is not None else 9.9
 
 
-def optimise(base: Proposal, limit: int = 3) -> list[FixOption]:
+def optimise(base: Proposal, limit: int = 3, region_of=get_region) -> list[FixOption]:
+    cache: dict[str, dict] = {}
+
+    def region(rid):
+        if rid not in cache:
+            cache[rid] = region_of(rid)
+        return cache[rid]
+
     coolings = [base.cooling] + [c for c in COOLING_PRESETS if c != base.cooling]
     regions = [base.region_id] + [r["id"] for r in list_regions() if r["id"] != base.region_id][:3]
     best_per_kind: dict[tuple, tuple] = {}
@@ -60,7 +67,7 @@ def optimise(base: Proposal, limit: int = 3) -> list[FixOption]:
             continue
         # Phase 1 of a 2-phase build only draws half the capacity at first
         eval_p = cand.model_copy(update={"it_mw": cand.it_mw / 2}) if phases == 2 else cand
-        checks, _ = checks_for(eval_p, get_region(region_id), include_pending=False)
+        checks, _ = checks_for(eval_p, region(region_id), include_pending=False)
         v = verdict([c.status for c in checks])
         if v not in ("approve", "conditional"):
             continue

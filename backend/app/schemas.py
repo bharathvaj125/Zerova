@@ -85,6 +85,16 @@ class FixOption(BaseModel):
     ai_explanation: str
 
 
+class LandCover(BaseModel):
+    """ESA WorldCover 2021 around the site. Physical land cover, not legal zoning."""
+    dominant: str
+    shares: dict[str, float]
+    radius_m: int
+    flag: Optional[str] = None
+    evidence: Evidence = "estimated"
+    source_id: Optional[str] = None
+
+
 class LandCheck(BaseModel):
     zoning: Literal["industrial", "it_ites", "agricultural", "residential", "conservation", "unknown"]
     ownership: Literal["government", "private", "unknown"]
@@ -92,6 +102,7 @@ class LandCheck(BaseModel):
     route: Literal["apply_allotment", "negotiate_owner", "not_permitted", "to_confirm"]
     area_acres: Num
     price_cr: Num
+    land_cover: Optional[LandCover] = None
 
 
 class WaterCheck(BaseModel):

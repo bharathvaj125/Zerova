@@ -20,7 +20,8 @@
       "evidence": "simulated",
       "source_id": null,
       "scope": null
-    }
+    },
+    "land_cover": null
   },
   "water": {
     "groundwater": "semi_critical",

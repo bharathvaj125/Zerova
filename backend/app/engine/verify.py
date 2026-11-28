@@ -58,6 +58,14 @@ def _est(d: Optional[tuple], unit="km") -> Num:
     return Num(value=round(d[0], 1), unit=unit, evidence="estimated", source_id=d[1].get("source_id", "osm"))
 
 
+@lru_cache(maxsize=1)
+def _land_cover() -> dict:
+    try:
+        return load("land_cover.json")["sites"]
+    except FileNotFoundError:
+        return {}
+
+
 def land_route(zoning: str, ownership: str) -> str:
     if zoning in ("agricultural", "residential", "conservation"):
         return "not_permitted"
@@ -134,7 +142,8 @@ def _verify(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     land = LandCheck(zoning=L.get("zoning", "unknown"), ownership=L.get("ownership", "unknown"),
                      listing=L.get("listing", "unknown"),
                      route=land_route(L.get("zoning", "unknown"), L.get("ownership", "unknown")),
-                     area_acres=_n(L.get("area_acres"), "acres"), price_cr=_n(L.get("price_cr"), "INR crore"))
+                     area_acres=_n(L.get("area_acres"), "acres"), price_cr=_n(L.get("price_cr"), "INR crore"),
+                     land_cover=_land_cover().get(site.get("id")))
 
     stage = _n(W.get("groundwater_stage_pct") or region.get("groundwater_stage_pct"), "%")
     res = nearest("reservoirs", lon, lat)

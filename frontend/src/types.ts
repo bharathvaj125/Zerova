@@ -82,7 +82,18 @@ export interface FixOption {
   ai_explanation: string;
 }
 
+/** ESA WorldCover 2021 around the site. Physical land cover, not legal zoning. */
+export interface LandCover {
+  dominant: string;
+  shares: Record<string, number>;
+  radius_m: number;
+  flag?: string | null;
+  evidence: Evidence;
+  source_id?: string | null;
+}
+
 export interface LandCheck {
+  land_cover?: LandCover | null;
   zoning: "industrial" | "it_ites" | "agricultural" | "residential" | "conservation" | "unknown";
   ownership: "government" | "private" | "unknown";
   listing: "available" | "allotted" | "lead" | "unknown";
@@ -168,6 +179,11 @@ export interface PublicView {
   name: string;
   district: string | null;
   pilot: boolean;
+  ledger: Record<"operating" | "under_construction" | "announced", {
+    listings: number; campuses: number; reported_it_mw: number | null;
+    campuses_without_mw: number; reported_buildout_it_mw: number | null;
+  }>;
+  committed?: { applications: string[]; grid_mw: number; freshwater_mld: number; reclaimed_mld: number; land_ha: number } | null;
   jobs_disclosed: number | null;
   groundwater_stage_pct: Num | null;
   population: { value: number | null; year?: number; evidence: Evidence; source_id?: string } | null;

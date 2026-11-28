@@ -14,7 +14,8 @@ BREACH_AT = 1.00
 
 FACTORS = {
     "grid_co2_t_per_mwh": {"value": 0.675, "unit": "t CO2/MWh", "evidence": "reported",
-                           "source": "CEA CO2 Baseline Database v22, FY2025-26 weighted average"},
+                           "source": "CEA CO2 Baseline Database for the Indian Power Sector, User Guide v22.0 (Aug 2026): FY2025-26 weighted average",
+                           "source_url": "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82"},
     "generation_water_m3_per_mwh": {"value": 2.4, "unit": "m3/MWh", "evidence": "assumed",
                                     "source": "NREL operational water intensity range (US context)"},
     "generation_land_ha_year_per_mwh": {"value": 0.00153, "unit": "ha-year/MWh", "evidence": "assumed",

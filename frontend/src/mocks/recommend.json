@@ -24,7 +24,8 @@
         "evidence": "simulated",
         "source_id": null,
         "scope": null
-      }
+      },
+      "land_cover": null
     },
     "water": {
       "groundwater": "critical",
@@ -125,6 +126,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.047,
+          "shrubland": 0.038,
+          "grassland": 0.351,
+          "cropland": 0.162,
+          "built-up": 0.352,
+          "bare / sparse": 0.05
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -225,6 +241,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.138,
+          "shrubland": 0.015,
+          "grassland": 0.239,
+          "cropland": 0.586,
+          "built-up": 0.021,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -325,6 +356,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.188,
+          "shrubland": 0.003,
+          "grassland": 0.109,
+          "cropland": 0.105,
+          "built-up": 0.549,
+          "bare / sparse": 0.027,
+          "water": 0.019
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -425,6 +472,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.003,
+          "shrubland": 0.002,
+          "grassland": 0.523,
+          "cropland": 0.246,
+          "built-up": 0.107,
+          "bare / sparse": 0.118,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -525,6 +588,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.07,
+          "shrubland": 0.011,
+          "grassland": 0.063,
+          "cropland": 0.029,
+          "built-up": 0.8,
+          "bare / sparse": 0.026
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -625,6 +703,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.311,
+          "shrubland": 0.035,
+          "grassland": 0.153,
+          "cropland": 0.099,
+          "built-up": 0.395,
+          "bare / sparse": 0.007
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -725,6 +818,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.303,
+          "shrubland": 0.03,
+          "grassland": 0.09,
+          "cropland": 0.092,
+          "built-up": 0.48,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -825,6 +933,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.326,
+          "shrubland": 0.003,
+          "grassland": 0.056,
+          "cropland": 0.02,
+          "built-up": 0.584,
+          "bare / sparse": 0.012
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -925,6 +1048,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.406,
+          "shrubland": 0.079,
+          "grassland": 0.148,
+          "cropland": 0.1,
+          "built-up": 0.265,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1025,6 +1163,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.117,
+          "shrubland": 0.003,
+          "grassland": 0.003,
+          "cropland": 0.006,
+          "built-up": 0.868,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1125,6 +1278,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.268,
+          "shrubland": 0.096,
+          "grassland": 0.267,
+          "cropland": 0.029,
+          "built-up": 0.295,
+          "bare / sparse": 0.045
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1225,6 +1393,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.208,
+          "shrubland": 0.078,
+          "grassland": 0.097,
+          "cropland": 0.088,
+          "built-up": 0.495,
+          "bare / sparse": 0.033
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1325,6 +1508,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.033,
+          "shrubland": 0.001,
+          "grassland": 0.03,
+          "cropland": 0.011,
+          "built-up": 0.906,
+          "bare / sparse": 0.02,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1425,6 +1624,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.296,
+          "shrubland": 0.129,
+          "grassland": 0.493,
+          "cropland": 0.025,
+          "built-up": 0.057,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1525,6 +1739,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.006,
+          "grassland": 0.108,
+          "cropland": 0.022,
+          "built-up": 0.854,
+          "bare / sparse": 0.01
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1625,6 +1853,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.567,
+          "shrubland": 0.28,
+          "grassland": 0.081,
+          "cropland": 0.013,
+          "built-up": 0.059
+        },
+        "radius_m": 500,
+        "flag": "57% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1697,7 +1939,8 @@
     "group": "to_confirm",
     "rank_score": 75.5,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 57% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -1725,6 +1968,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.4,
+          "shrubland": 0.273,
+          "grassland": 0.049,
+          "cropland": 0.005,
+          "built-up": 0.27,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1825,6 +2083,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "shrubland",
+        "shares": {
+          "tree cover": 0.077,
+          "shrubland": 0.305,
+          "grassland": 0.269,
+          "cropland": 0.034,
+          "built-up": 0.275,
+          "bare / sparse": 0.014,
+          "water": 0.025
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -1925,6 +2199,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.321,
+          "shrubland": 0.092,
+          "grassland": 0.249,
+          "cropland": 0.045,
+          "built-up": 0.289,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2025,6 +2314,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.127,
+          "shrubland": 0.011,
+          "grassland": 0.011,
+          "cropland": 0.001,
+          "built-up": 0.849,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2125,6 +2429,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.018,
+          "shrubland": 0.0,
+          "grassland": 0.079,
+          "cropland": 0.117,
+          "built-up": 0.766,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2225,6 +2544,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.269,
+          "shrubland": 0.049,
+          "grassland": 0.145,
+          "cropland": 0.099,
+          "built-up": 0.432,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2325,6 +2659,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.257,
+          "shrubland": 0.078,
+          "grassland": 0.199,
+          "cropland": 0.073,
+          "built-up": 0.389,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2425,6 +2774,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.064,
+          "shrubland": 0.009,
+          "grassland": 0.04,
+          "cropland": 0.025,
+          "built-up": 0.846,
+          "bare / sparse": 0.016
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2525,6 +2889,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.238,
+          "shrubland": 0.099,
+          "grassland": 0.118,
+          "cropland": 0.006,
+          "built-up": 0.533,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2625,6 +3004,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.206,
+          "shrubland": 0.117,
+          "grassland": 0.234,
+          "cropland": 0.086,
+          "built-up": 0.299,
+          "bare / sparse": 0.047,
+          "water": 0.011
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2725,6 +3120,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.115,
+          "shrubland": 0.003,
+          "grassland": 0.079,
+          "cropland": 0.775,
+          "built-up": 0.021,
+          "bare / sparse": 0.002,
+          "water": 0.005
+        },
+        "radius_m": 500,
+        "flag": "78% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2797,7 +3208,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 78% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -2825,6 +3237,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.354,
+          "shrubland": 0.002,
+          "grassland": 0.033,
+          "cropland": 0.032,
+          "built-up": 0.559,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -2926,6 +3353,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.335,
+          "grassland": 0.006,
+          "cropland": 0.004,
+          "built-up": 0.655,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3026,6 +3467,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.253,
+          "grassland": 0.037,
+          "cropland": 0.122,
+          "built-up": 0.583,
+          "bare / sparse": 0.003,
+          "water": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3126,6 +3582,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.045,
+          "shrubland": 0.003,
+          "grassland": 0.02,
+          "cropland": 0.018,
+          "built-up": 0.907,
+          "bare / sparse": 0.007
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3226,6 +3697,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.128,
+          "grassland": 0.004,
+          "cropland": 0.034,
+          "built-up": 0.811,
+          "bare / sparse": 0.018,
+          "water": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3326,6 +3812,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.68,
+          "grassland": 0.002,
+          "cropland": 0.004,
+          "built-up": 0.312,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": "68% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3398,7 +3898,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 68% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -3426,6 +3927,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.183,
+          "grassland": 0.031,
+          "cropland": 0.033,
+          "built-up": 0.74,
+          "bare / sparse": 0.013
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3526,6 +4041,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.075,
+          "shrubland": 0.404,
+          "grassland": 0.061,
+          "cropland": 0.006,
+          "built-up": 0.426,
+          "bare / sparse": 0.028
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3626,6 +4156,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.143,
+          "shrubland": 0.003,
+          "grassland": 0.054,
+          "cropland": 0.03,
+          "built-up": 0.765,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3726,6 +4271,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.818,
+          "shrubland": 0.012,
+          "grassland": 0.006,
+          "cropland": 0.001,
+          "built-up": 0.163
+        },
+        "radius_m": 500,
+        "flag": "82% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3799,7 +4358,8 @@
     "rank_score": null,
     "reasons": [
       "Groundwater is over-exploited: use bulk or treated water, not borewells",
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 82% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -3827,6 +4387,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.098,
+          "shrubland": 0.003,
+          "grassland": 0.006,
+          "cropland": 0.011,
+          "built-up": 0.881,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -3928,6 +4503,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.231,
+          "shrubland": 0.004,
+          "grassland": 0.077,
+          "cropland": 0.037,
+          "built-up": 0.569,
+          "bare / sparse": 0.079,
+          "water": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4028,6 +4619,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.184,
+          "shrubland": 0.005,
+          "grassland": 0.051,
+          "cropland": 0.042,
+          "built-up": 0.714,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4128,6 +4734,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.203,
+          "shrubland": 0.025,
+          "grassland": 0.019,
+          "cropland": 0.168,
+          "built-up": 0.477,
+          "bare / sparse": 0.015,
+          "water": 0.092
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4228,6 +4850,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.231,
+          "shrubland": 0.004,
+          "grassland": 0.05,
+          "cropland": 0.0,
+          "built-up": 0.537,
+          "bare / sparse": 0.018,
+          "water": 0.159
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4329,6 +4967,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.196,
+          "grassland": 0.01,
+          "cropland": 0.0,
+          "built-up": 0.785,
+          "bare / sparse": 0.009
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4430,6 +5082,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.015,
+          "shrubland": 0.014,
+          "grassland": 0.023,
+          "cropland": 0.02,
+          "built-up": 0.91,
+          "bare / sparse": 0.019
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4530,6 +5197,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.102,
+          "shrubland": 0.161,
+          "grassland": 0.02,
+          "cropland": 0.548,
+          "built-up": 0.164,
+          "bare / sparse": 0.002,
+          "water": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4630,6 +5313,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.439,
+          "grassland": 0.06,
+          "cropland": 0.074,
+          "built-up": 0.417,
+          "bare / sparse": 0.01
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4730,6 +5427,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.094,
+          "shrubland": 0.005,
+          "grassland": 0.044,
+          "cropland": 0.008,
+          "built-up": 0.844,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4831,6 +5543,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.62,
+          "grassland": 0.018,
+          "cropland": 0.018,
+          "built-up": 0.304,
+          "bare / sparse": 0.04
+        },
+        "radius_m": 500,
+        "flag": "62% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -4903,7 +5629,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 62% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -4931,6 +5658,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.17,
+          "shrubland": 0.015,
+          "grassland": 0.02,
+          "cropland": 0.09,
+          "built-up": 0.617,
+          "bare / sparse": 0.088
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5031,6 +5773,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.003,
+          "grassland": 0.021,
+          "cropland": 0.921,
+          "built-up": 0.049,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": "92% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5103,7 +5859,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 92% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -5131,6 +5888,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.062,
+          "shrubland": 0.001,
+          "grassland": 0.101,
+          "cropland": 0.736,
+          "built-up": 0.095,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": "74% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5203,7 +5975,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 74% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -5231,6 +6004,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.034,
+          "shrubland": 0.0,
+          "grassland": 0.061,
+          "cropland": 0.108,
+          "built-up": 0.784,
+          "bare / sparse": 0.013
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5331,6 +6119,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.086,
+          "grassland": 0.041,
+          "cropland": 0.02,
+          "built-up": 0.836,
+          "bare / sparse": 0.017
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5431,6 +6233,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.025,
+          "grassland": 0.01,
+          "built-up": 0.963,
+          "bare / sparse": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5532,6 +6347,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.208,
+          "shrubland": 0.003,
+          "grassland": 0.06,
+          "cropland": 0.07,
+          "built-up": 0.655,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5632,6 +6462,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.05,
+          "shrubland": 0.165,
+          "grassland": 0.234,
+          "cropland": 0.434,
+          "built-up": 0.072,
+          "bare / sparse": 0.029,
+          "water": 0.015
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5732,6 +6578,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.685,
+          "shrubland": 0.027,
+          "grassland": 0.118,
+          "cropland": 0.023,
+          "built-up": 0.104,
+          "bare / sparse": 0.036,
+          "water": 0.008
+        },
+        "radius_m": 500,
+        "flag": "68% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5804,7 +6666,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 68% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -5832,6 +6695,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.149,
+          "grassland": 0.018,
+          "cropland": 0.002,
+          "built-up": 0.707,
+          "bare / sparse": 0.122,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -5932,6 +6810,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.001,
+          "shrubland": 0.014,
+          "grassland": 0.017,
+          "cropland": 0.747,
+          "built-up": 0.213,
+          "bare / sparse": 0.008
+        },
+        "radius_m": 500,
+        "flag": "75% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6004,7 +6897,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 75% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -6032,6 +6926,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "water",
+        "shares": {
+          "tree cover": 0.173,
+          "shrubland": 0.155,
+          "grassland": 0.024,
+          "cropland": 0.017,
+          "built-up": 0.093,
+          "bare / sparse": 0.067,
+          "water": 0.47
+        },
+        "radius_m": 500,
+        "flag": "47% water or wetland within 500 m: check water-body buffer rules",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6104,7 +7014,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 47% water or wetland within 500 m: check water-body buffer rules"
     ]
   },
   {
@@ -6132,6 +7043,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.401,
+          "shrubland": 0.003,
+          "grassland": 0.361,
+          "cropland": 0.133,
+          "built-up": 0.048,
+          "bare / sparse": 0.053,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6232,6 +7159,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.109,
+          "shrubland": 0.006,
+          "grassland": 0.116,
+          "cropland": 0.649,
+          "built-up": 0.12,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": "65% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6304,7 +7246,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 65% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -6332,6 +7275,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.109,
+          "grassland": 0.235,
+          "cropland": 0.294,
+          "built-up": 0.347,
+          "bare / sparse": 0.014
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6432,6 +7389,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.332,
+          "grassland": 0.01,
+          "cropland": 0.018,
+          "built-up": 0.619,
+          "bare / sparse": 0.017,
+          "water": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6532,6 +7504,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.135,
+          "shrubland": 0.234,
+          "grassland": 0.04,
+          "cropland": 0.076,
+          "built-up": 0.492,
+          "bare / sparse": 0.023
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6632,6 +7619,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.353,
+          "shrubland": 0.008,
+          "grassland": 0.26,
+          "cropland": 0.055,
+          "built-up": 0.282,
+          "bare / sparse": 0.042
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6732,6 +7734,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.443,
+          "shrubland": 0.0,
+          "grassland": 0.017,
+          "cropland": 0.01,
+          "built-up": 0.514,
+          "bare / sparse": 0.016
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6833,6 +7850,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.15,
+          "shrubland": 0.017,
+          "grassland": 0.038,
+          "cropland": 0.181,
+          "built-up": 0.61,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -6933,6 +7965,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.407,
+          "shrubland": 0.002,
+          "grassland": 0.113,
+          "cropland": 0.289,
+          "built-up": 0.165,
+          "bare / sparse": 0.002,
+          "water": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7033,6 +8081,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.052,
+          "shrubland": 0.0,
+          "grassland": 0.084,
+          "cropland": 0.027,
+          "built-up": 0.758,
+          "bare / sparse": 0.079
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7133,6 +8196,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.004,
+          "shrubland": 0.018,
+          "grassland": 0.304,
+          "cropland": 0.056,
+          "built-up": 0.492,
+          "bare / sparse": 0.099,
+          "water": 0.027
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7233,6 +8312,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.715,
+          "shrubland": 0.152,
+          "grassland": 0.051,
+          "cropland": 0.002,
+          "built-up": 0.077,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": "72% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7305,7 +8399,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 72% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -7333,6 +8428,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.255,
+          "shrubland": 0.016,
+          "grassland": 0.045,
+          "cropland": 0.023,
+          "built-up": 0.649,
+          "bare / sparse": 0.013
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7434,6 +8544,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "water",
+        "shares": {
+          "tree cover": 0.146,
+          "shrubland": 0.024,
+          "grassland": 0.1,
+          "cropland": 0.002,
+          "built-up": 0.066,
+          "bare / sparse": 0.066,
+          "water": 0.596
+        },
+        "radius_m": 500,
+        "flag": "60% water or wetland within 500 m: check water-body buffer rules",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7506,7 +8632,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 60% water or wetland within 500 m: check water-body buffer rules"
     ]
   },
   {
@@ -7534,6 +8661,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.015,
+          "shrubland": 0.0,
+          "grassland": 0.266,
+          "cropland": 0.034,
+          "built-up": 0.472,
+          "bare / sparse": 0.198,
+          "water": 0.014
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7634,6 +8777,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.093,
+          "shrubland": 0.039,
+          "grassland": 0.035,
+          "cropland": 0.166,
+          "built-up": 0.663,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7734,6 +8892,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.008,
+          "shrubland": 0.0,
+          "grassland": 0.177,
+          "cropland": 0.512,
+          "built-up": 0.303
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7834,6 +9006,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.065,
+          "shrubland": 0.058,
+          "grassland": 0.382,
+          "cropland": 0.299,
+          "built-up": 0.093,
+          "bare / sparse": 0.098,
+          "water": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -7934,6 +9122,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.628,
+          "shrubland": 0.165,
+          "grassland": 0.16,
+          "cropland": 0.003,
+          "built-up": 0.041,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": "63% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8006,7 +9209,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 63% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -8034,6 +9238,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.447,
+          "shrubland": 0.002,
+          "grassland": 0.234,
+          "cropland": 0.022,
+          "built-up": 0.216,
+          "bare / sparse": 0.079
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8134,6 +9353,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.544,
+          "shrubland": 0.005,
+          "grassland": 0.082,
+          "cropland": 0.102,
+          "built-up": 0.26,
+          "bare / sparse": 0.007
+        },
+        "radius_m": 500,
+        "flag": "54% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8206,7 +9440,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 54% tree cover within 500 m: check forest / conservation status"
     ]
   },
   {
@@ -8234,6 +9469,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.008,
+          "shrubland": 0.0,
+          "grassland": 0.125,
+          "cropland": 0.645,
+          "built-up": 0.222
+        },
+        "radius_m": 500,
+        "flag": "64% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8306,7 +9555,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 64% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -8334,6 +9584,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "shrubland": 0.001,
+          "grassland": 0.399,
+          "cropland": 0.447,
+          "built-up": 0.15,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8434,6 +9698,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.046,
+          "shrubland": 0.057,
+          "grassland": 0.124,
+          "cropland": 0.673,
+          "built-up": 0.1
+        },
+        "radius_m": 500,
+        "flag": "67% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8506,7 +9784,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 67% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -8534,6 +9813,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.042,
+          "shrubland": 0.022,
+          "grassland": 0.31,
+          "cropland": 0.199,
+          "built-up": 0.426,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8634,6 +9928,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.026,
+          "shrubland": 0.048,
+          "grassland": 0.067,
+          "cropland": 0.82,
+          "built-up": 0.032,
+          "bare / sparse": 0.007,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": "82% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8706,7 +10016,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 82% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -8734,6 +10045,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.001,
+          "shrubland": 0.003,
+          "grassland": 0.085,
+          "cropland": 0.618,
+          "built-up": 0.294
+        },
+        "radius_m": 500,
+        "flag": "62% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8806,7 +10131,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 62% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -8834,6 +10160,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.001,
+          "grassland": 0.282,
+          "cropland": 0.699,
+          "built-up": 0.017,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": "70% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -8906,7 +10246,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 70% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -8934,6 +10275,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.025,
+          "shrubland": 0.021,
+          "grassland": 0.312,
+          "cropland": 0.234,
+          "built-up": 0.409,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9034,6 +10390,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "grassland": 0.468,
+          "cropland": 0.467,
+          "built-up": 0.064,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9134,6 +10503,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.052,
+          "shrubland": 0.007,
+          "grassland": 0.149,
+          "cropland": 0.771,
+          "built-up": 0.02
+        },
+        "radius_m": 500,
+        "flag": "77% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9206,7 +10589,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 77% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -9234,6 +10618,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "shrubland": 0.005,
+          "grassland": 0.054,
+          "cropland": 0.833,
+          "built-up": 0.107
+        },
+        "radius_m": 500,
+        "flag": "83% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9306,7 +10703,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 83% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -9334,6 +10732,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.002,
+          "shrubland": 0.021,
+          "grassland": 0.184,
+          "cropland": 0.722,
+          "built-up": 0.07
+        },
+        "radius_m": 500,
+        "flag": "72% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9406,7 +10818,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 72% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -9434,6 +10847,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.18,
+          "grassland": 0.077,
+          "cropland": 0.309,
+          "built-up": 0.422,
+          "bare / sparse": 0.005,
+          "water": 0.007
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9534,6 +10962,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.075,
+          "grassland": 0.089,
+          "cropland": 0.437,
+          "built-up": 0.39,
+          "bare / sparse": 0.008
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9634,6 +11076,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.231,
+          "grassland": 0.073,
+          "cropland": 0.405,
+          "built-up": 0.281,
+          "bare / sparse": 0.004,
+          "water": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9734,6 +11191,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.06,
+          "shrubland": 0.001,
+          "grassland": 0.11,
+          "cropland": 0.697,
+          "built-up": 0.105,
+          "bare / sparse": 0.003,
+          "water": 0.024
+        },
+        "radius_m": 500,
+        "flag": "70% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9806,7 +11279,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 70% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -9834,6 +11308,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "bare / sparse",
+        "shares": {
+          "tree cover": 0.002,
+          "shrubland": 0.039,
+          "grassland": 0.129,
+          "cropland": 0.048,
+          "bare / sparse": 0.782
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -9934,6 +11422,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.054,
+          "shrubland": 0.011,
+          "grassland": 0.333,
+          "cropland": 0.411,
+          "built-up": 0.167,
+          "bare / sparse": 0.024
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10034,6 +11537,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.165,
+          "shrubland": 0.011,
+          "grassland": 0.142,
+          "cropland": 0.425,
+          "built-up": 0.049,
+          "bare / sparse": 0.011,
+          "water": 0.197
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10134,6 +11653,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.218,
+          "shrubland": 0.001,
+          "grassland": 0.014,
+          "cropland": 0.428,
+          "built-up": 0.34
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10234,6 +11767,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.039,
+          "grassland": 0.002,
+          "cropland": 0.002,
+          "built-up": 0.957
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10335,6 +11881,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.307,
+          "shrubland": 0.02,
+          "grassland": 0.088,
+          "cropland": 0.031,
+          "built-up": 0.551,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10435,6 +11996,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.031,
+          "grassland": 0.21,
+          "cropland": 0.373,
+          "built-up": 0.377,
+          "bare / sparse": 0.009
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10535,6 +12110,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.052,
+          "grassland": 0.021,
+          "cropland": 0.005,
+          "built-up": 0.864,
+          "bare / sparse": 0.009,
+          "water": 0.049
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10635,6 +12225,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.081,
+          "shrubland": 0.018,
+          "grassland": 0.053,
+          "cropland": 0.744,
+          "built-up": 0.103,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": "74% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10707,7 +12312,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 74% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -10735,6 +12341,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.086,
+          "grassland": 0.005,
+          "cropland": 0.0,
+          "built-up": 0.902,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10836,6 +12456,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.086,
+          "shrubland": 0.043,
+          "grassland": 0.025,
+          "cropland": 0.043,
+          "built-up": 0.786,
+          "bare / sparse": 0.017
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -10936,6 +12571,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.04,
+          "shrubland": 0.154,
+          "grassland": 0.181,
+          "cropland": 0.37,
+          "built-up": 0.225,
+          "bare / sparse": 0.031
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11036,6 +12686,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.033,
+          "shrubland": 0.047,
+          "grassland": 0.079,
+          "cropland": 0.527,
+          "built-up": 0.302,
+          "bare / sparse": 0.011,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11136,6 +12802,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.023,
+          "shrubland": 0.0,
+          "grassland": 0.1,
+          "cropland": 0.047,
+          "built-up": 0.791,
+          "bare / sparse": 0.039
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11236,6 +12917,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.018,
+          "shrubland": 0.034,
+          "grassland": 0.106,
+          "cropland": 0.04,
+          "built-up": 0.766,
+          "bare / sparse": 0.036
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11336,6 +13032,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.073,
+          "shrubland": 0.001,
+          "grassland": 0.072,
+          "cropland": 0.086,
+          "built-up": 0.762,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11436,6 +13147,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.096,
+          "grassland": 0.049,
+          "cropland": 0.073,
+          "built-up": 0.782,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11536,6 +13261,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.087,
+          "grassland": 0.145,
+          "cropland": 0.592,
+          "built-up": 0.155,
+          "bare / sparse": 0.021
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11636,6 +13375,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.19,
+          "shrubland": 0.005,
+          "grassland": 0.156,
+          "cropland": 0.19,
+          "built-up": 0.415,
+          "bare / sparse": 0.043,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11736,6 +13491,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.077,
+          "grassland": 0.008,
+          "cropland": 0.0,
+          "built-up": 0.895,
+          "bare / sparse": 0.019,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11837,6 +13607,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.115,
+          "grassland": 0.011,
+          "cropland": 0.015,
+          "built-up": 0.857,
+          "bare / sparse": 0.002,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -11937,6 +13722,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.15,
+          "shrubland": 0.01,
+          "grassland": 0.154,
+          "cropland": 0.036,
+          "built-up": 0.633,
+          "bare / sparse": 0.016,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12037,6 +13838,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.082,
+          "grassland": 0.092,
+          "cropland": 0.107,
+          "built-up": 0.713,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12137,6 +13952,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.162,
+          "shrubland": 0.0,
+          "grassland": 0.043,
+          "cropland": 0.031,
+          "built-up": 0.761,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12238,6 +14068,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.044,
+          "shrubland": 0.001,
+          "grassland": 0.04,
+          "cropland": 0.021,
+          "built-up": 0.89,
+          "bare / sparse": 0.004,
+          "water": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12338,6 +14184,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.115,
+          "shrubland": 0.003,
+          "grassland": 0.152,
+          "cropland": 0.471,
+          "built-up": 0.232,
+          "bare / sparse": 0.008,
+          "water": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12438,6 +14300,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.039,
+          "shrubland": 0.011,
+          "grassland": 0.023,
+          "cropland": 0.002,
+          "built-up": 0.921,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12539,6 +14416,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.142,
+          "shrubland": 0.013,
+          "grassland": 0.067,
+          "cropland": 0.002,
+          "built-up": 0.762,
+          "bare / sparse": 0.015
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12640,6 +14532,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.016,
+          "shrubland": 0.003,
+          "grassland": 0.19,
+          "cropland": 0.616,
+          "built-up": 0.166,
+          "bare / sparse": 0.009
+        },
+        "radius_m": 500,
+        "flag": "62% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12712,7 +14619,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 62% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -12740,6 +14648,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.155,
+          "grassland": 0.054,
+          "cropland": 0.023,
+          "built-up": 0.761,
+          "bare / sparse": 0.007
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12840,6 +14762,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.146,
+          "grassland": 0.062,
+          "cropland": 0.015,
+          "built-up": 0.773,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -12940,6 +14876,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.047,
+          "grassland": 0.049,
+          "cropland": 0.45,
+          "built-up": 0.449,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13040,6 +14990,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.156,
+          "shrubland": 0.003,
+          "grassland": 0.068,
+          "cropland": 0.344,
+          "built-up": 0.421,
+          "bare / sparse": 0.008
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13140,6 +15105,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.145,
+          "shrubland": 0.0,
+          "grassland": 0.063,
+          "cropland": 0.098,
+          "built-up": 0.679,
+          "bare / sparse": 0.016
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13240,6 +15220,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.034,
+          "grassland": 0.013,
+          "cropland": 0.094,
+          "built-up": 0.858,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13340,6 +15334,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.01,
+          "grassland": 0.028,
+          "cropland": 0.028,
+          "built-up": 0.929,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13440,6 +15448,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.229,
+          "grassland": 0.03,
+          "cropland": 0.009,
+          "built-up": 0.729,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13540,6 +15562,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.213,
+          "grassland": 0.043,
+          "cropland": 0.027,
+          "built-up": 0.712,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13640,6 +15676,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.069,
+          "grassland": 0.003,
+          "cropland": 0.01,
+          "built-up": 0.918,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13740,6 +15790,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.154,
+          "shrubland": 0.001,
+          "grassland": 0.013,
+          "cropland": 0.034,
+          "built-up": 0.797,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13840,6 +15905,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.028,
+          "grassland": 0.008,
+          "cropland": 0.013,
+          "built-up": 0.946,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -13940,6 +16019,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.461,
+          "grassland": 0.017,
+          "cropland": 0.011,
+          "built-up": 0.51,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14040,6 +16133,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.142,
+          "shrubland": 0.001,
+          "grassland": 0.004,
+          "cropland": 0.011,
+          "built-up": 0.823,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14141,6 +16249,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.376,
+          "shrubland": 0.006,
+          "grassland": 0.035,
+          "cropland": 0.003,
+          "built-up": 0.573,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14242,6 +16365,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.088,
+          "grassland": 0.038,
+          "cropland": 0.105,
+          "built-up": 0.676,
+          "bare / sparse": 0.005,
+          "water": 0.088
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14342,6 +16480,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.075,
+          "grassland": 0.103,
+          "cropland": 0.04,
+          "built-up": 0.751,
+          "bare / sparse": 0.004,
+          "water": 0.001,
+          "wetland": 0.027
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14442,6 +16596,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.1,
+          "shrubland": 0.005,
+          "grassland": 0.076,
+          "cropland": 0.458,
+          "built-up": 0.296,
+          "bare / sparse": 0.005,
+          "water": 0.059
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14542,6 +16712,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.145,
+          "grassland": 0.066,
+          "cropland": 0.069,
+          "built-up": 0.717,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14642,6 +16826,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.123,
+          "shrubland": 0.014,
+          "grassland": 0.261,
+          "cropland": 0.162,
+          "built-up": 0.434,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14742,6 +16941,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.05,
+          "shrubland": 0.003,
+          "grassland": 0.002,
+          "cropland": 0.002,
+          "built-up": 0.942,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14843,6 +17057,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.004,
+          "shrubland": 0.003,
+          "grassland": 0.058,
+          "cropland": 0.149,
+          "built-up": 0.776,
+          "bare / sparse": 0.011
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -14943,6 +17172,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.339,
+          "grassland": 0.064,
+          "cropland": 0.017,
+          "built-up": 0.561,
+          "bare / sparse": 0.013,
+          "water": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15044,6 +17288,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.138,
+          "shrubland": 0.003,
+          "grassland": 0.011,
+          "cropland": 0.004,
+          "built-up": 0.822,
+          "bare / sparse": 0.021
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15144,6 +17403,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.121,
+          "shrubland": 0.004,
+          "grassland": 0.039,
+          "cropland": 0.009,
+          "built-up": 0.817,
+          "bare / sparse": 0.01
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15245,6 +17519,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.136,
+          "shrubland": 0.004,
+          "grassland": 0.044,
+          "cropland": 0.009,
+          "built-up": 0.798,
+          "bare / sparse": 0.01
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15346,6 +17635,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.134,
+          "shrubland": 0.006,
+          "grassland": 0.039,
+          "cropland": 0.009,
+          "built-up": 0.802,
+          "bare / sparse": 0.01
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15447,6 +17751,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.114,
+          "shrubland": 0.001,
+          "grassland": 0.008,
+          "cropland": 0.006,
+          "built-up": 0.869,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15547,6 +17866,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.099,
+          "shrubland": 0.047,
+          "grassland": 0.031,
+          "cropland": 0.069,
+          "built-up": 0.742,
+          "bare / sparse": 0.012
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15647,6 +17981,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.105,
+          "grassland": 0.024,
+          "cropland": 0.156,
+          "built-up": 0.714,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15747,6 +18095,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.164,
+          "shrubland": 0.001,
+          "grassland": 0.032,
+          "cropland": 0.289,
+          "built-up": 0.509,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15847,6 +18210,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.275,
+          "shrubland": 0.103,
+          "grassland": 0.163,
+          "cropland": 0.024,
+          "built-up": 0.421,
+          "bare / sparse": 0.014,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -15947,6 +18326,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.105,
+          "grassland": 0.01,
+          "cropland": 0.011,
+          "built-up": 0.872,
+          "bare / sparse": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16047,6 +18440,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.068,
+          "shrubland": 0.002,
+          "grassland": 0.075,
+          "cropland": 0.04,
+          "built-up": 0.795,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16147,6 +18555,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.296,
+          "grassland": 0.084,
+          "cropland": 0.413,
+          "built-up": 0.185,
+          "bare / sparse": 0.013,
+          "water": 0.009
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16247,6 +18670,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.157,
+          "shrubland": 0.0,
+          "grassland": 0.023,
+          "cropland": 0.008,
+          "built-up": 0.81,
+          "bare / sparse": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16348,6 +18786,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.066,
+          "grassland": 0.037,
+          "cropland": 0.0,
+          "built-up": 0.645,
+          "bare / sparse": 0.024,
+          "water": 0.227
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16449,6 +18902,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.05,
+          "grassland": 0.033,
+          "cropland": 0.001,
+          "built-up": 0.688,
+          "bare / sparse": 0.023,
+          "water": 0.205
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16550,6 +19018,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.077,
+          "shrubland": 0.008,
+          "grassland": 0.145,
+          "cropland": 0.094,
+          "built-up": 0.667,
+          "bare / sparse": 0.009
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16650,6 +19133,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.017,
+          "grassland": 0.012,
+          "cropland": 0.028,
+          "built-up": 0.94,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16750,6 +19247,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.162,
+          "shrubland": 0.048,
+          "grassland": 0.041,
+          "cropland": 0.042,
+          "built-up": 0.693,
+          "bare / sparse": 0.014
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16850,6 +19362,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.027,
+          "shrubland": 0.007,
+          "grassland": 0.106,
+          "cropland": 0.539,
+          "built-up": 0.317,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -16950,6 +19477,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.109,
+          "shrubland": 0.003,
+          "grassland": 0.127,
+          "cropland": 0.158,
+          "built-up": 0.597,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17050,6 +19592,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.009,
+          "shrubland": 0.003,
+          "grassland": 0.41,
+          "cropland": 0.432,
+          "built-up": 0.106,
+          "bare / sparse": 0.04
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17150,6 +19707,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.221,
+          "shrubland": 0.012,
+          "grassland": 0.122,
+          "cropland": 0.275,
+          "built-up": 0.351,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17250,6 +19822,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.176,
+          "grassland": 0.001,
+          "cropland": 0.0,
+          "built-up": 0.823,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17350,6 +19936,18 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.006,
+          "built-up": 0.994,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17451,6 +20049,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.021,
+          "grassland": 0.001,
+          "cropland": 0.0,
+          "built-up": 0.978,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17552,6 +20164,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.432,
+          "shrubland": 0.001,
+          "grassland": 0.11,
+          "cropland": 0.114,
+          "built-up": 0.339,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17652,6 +20279,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.057,
+          "shrubland": 0.003,
+          "grassland": 0.139,
+          "cropland": 0.79,
+          "built-up": 0.003,
+          "bare / sparse": 0.009
+        },
+        "radius_m": 500,
+        "flag": "79% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17724,7 +20366,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 79% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -17752,6 +20395,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.104,
+          "shrubland": 0.004,
+          "grassland": 0.092,
+          "cropland": 0.701,
+          "built-up": 0.099,
+          "bare / sparse": 0.0
+        },
+        "radius_m": 500,
+        "flag": "70% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17824,7 +20482,8 @@
     "group": "to_confirm",
     "rank_score": null,
     "reasons": [
-      "Some evidence still needs confirmation with the authority or utility"
+      "Some evidence still needs confirmation with the authority or utility",
+      "Satellite land cover (2021): 70% cropland within 500 m: confirm land-use conversion"
     ]
   },
   {
@@ -17852,6 +20511,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.375,
+          "shrubland": 0.003,
+          "grassland": 0.131,
+          "cropland": 0.298,
+          "built-up": 0.179,
+          "bare / sparse": 0.008,
+          "water": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -17952,6 +20627,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.0,
+          "shrubland": 0.015,
+          "grassland": 0.221,
+          "cropland": 0.531,
+          "built-up": 0.231,
+          "bare / sparse": 0.002
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18052,7 +20742,8 @@
         "evidence": "simulated",
         "source_id": null,
         "scope": null
-      }
+      },
+      "land_cover": null
     },
     "water": {
       "groundwater": "semi_critical",
@@ -18152,7 +20843,8 @@
         "evidence": "simulated",
         "source_id": null,
         "scope": null
-      }
+      },
+      "land_cover": null
     },
     "water": {
       "groundwater": "safe",
@@ -18252,7 +20944,8 @@
         "evidence": "simulated",
         "source_id": null,
         "scope": null
-      }
+      },
+      "land_cover": null
     },
     "water": {
       "groundwater": "over_exploited",
@@ -18352,6 +21045,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.017,
+          "grassland": 0.04,
+          "cropland": 0.94,
+          "built-up": 0.004
+        },
+        "radius_m": 500,
+        "flag": "94% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18452,6 +21158,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.102,
+          "shrubland": 0.066,
+          "grassland": 0.44,
+          "cropland": 0.345,
+          "built-up": 0.027,
+          "bare / sparse": 0.006,
+          "water": 0.014
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18552,6 +21274,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.009,
+          "shrubland": 0.004,
+          "grassland": 0.399,
+          "cropland": 0.372,
+          "built-up": 0.143,
+          "bare / sparse": 0.073
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18652,6 +21389,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.272,
+          "shrubland": 0.03,
+          "grassland": 0.107,
+          "cropland": 0.026,
+          "built-up": 0.465,
+          "bare / sparse": 0.1
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18752,6 +21504,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.025,
+          "grassland": 0.124,
+          "cropland": 0.256,
+          "built-up": 0.581,
+          "bare / sparse": 0.013
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18852,6 +21618,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.078,
+          "shrubland": 0.007,
+          "grassland": 0.179,
+          "cropland": 0.18,
+          "built-up": 0.515,
+          "bare / sparse": 0.041
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -18952,6 +21733,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.104,
+          "shrubland": 0.002,
+          "grassland": 0.027,
+          "cropland": 0.015,
+          "built-up": 0.844,
+          "bare / sparse": 0.008
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19052,6 +21848,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.043,
+          "grassland": 0.011,
+          "cropland": 0.002,
+          "built-up": 0.94,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19152,6 +21962,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.017,
+          "shrubland": 0.001,
+          "grassland": 0.013,
+          "built-up": 0.968,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19252,6 +22076,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.121,
+          "shrubland": 0.027,
+          "grassland": 0.206,
+          "cropland": 0.022,
+          "built-up": 0.559,
+          "bare / sparse": 0.065
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19352,6 +22191,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.166,
+          "shrubland": 0.199,
+          "grassland": 0.37,
+          "cropland": 0.002,
+          "built-up": 0.247,
+          "bare / sparse": 0.016
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19452,6 +22306,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.119,
+          "shrubland": 0.142,
+          "grassland": 0.288,
+          "cropland": 0.005,
+          "built-up": 0.395,
+          "bare / sparse": 0.051
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19552,6 +22421,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.164,
+          "shrubland": 0.188,
+          "grassland": 0.237,
+          "cropland": 0.011,
+          "built-up": 0.366,
+          "bare / sparse": 0.034
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19652,6 +22536,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.101,
+          "shrubland": 0.14,
+          "grassland": 0.303,
+          "cropland": 0.003,
+          "built-up": 0.38,
+          "bare / sparse": 0.073
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19752,6 +22651,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.089,
+          "shrubland": 0.171,
+          "grassland": 0.368,
+          "cropland": 0.003,
+          "built-up": 0.28,
+          "bare / sparse": 0.088
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19852,6 +22766,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.08,
+          "shrubland": 0.044,
+          "grassland": 0.19,
+          "cropland": 0.102,
+          "built-up": 0.578,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -19952,6 +22881,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.5,
+          "shrubland": 0.211,
+          "grassland": 0.177,
+          "cropland": 0.026,
+          "built-up": 0.067,
+          "bare / sparse": 0.02
+        },
+        "radius_m": 500,
+        "flag": "50% tree cover within 500 m: check forest / conservation status",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20052,6 +22996,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.103,
+          "shrubland": 0.008,
+          "grassland": 0.226,
+          "cropland": 0.446,
+          "built-up": 0.167,
+          "bare / sparse": 0.019,
+          "water": 0.03
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20152,6 +23112,19 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.034,
+          "grassland": 0.003,
+          "built-up": 0.959,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20252,6 +23225,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.091,
+          "shrubland": 0.084,
+          "grassland": 0.181,
+          "cropland": 0.487,
+          "built-up": 0.143,
+          "bare / sparse": 0.015
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20352,6 +23340,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.183,
+          "shrubland": 0.278,
+          "grassland": 0.223,
+          "cropland": 0.027,
+          "built-up": 0.285,
+          "bare / sparse": 0.005
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20452,6 +23455,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.127,
+          "shrubland": 0.024,
+          "grassland": 0.177,
+          "cropland": 0.29,
+          "built-up": 0.265,
+          "bare / sparse": 0.117
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20552,6 +23570,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.067,
+          "shrubland": 0.003,
+          "grassland": 0.293,
+          "cropland": 0.491,
+          "built-up": 0.138,
+          "bare / sparse": 0.008
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20652,6 +23685,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.0,
+          "shrubland": 0.0,
+          "grassland": 0.142,
+          "cropland": 0.457,
+          "bare / sparse": 0.393,
+          "water": 0.009
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20752,6 +23800,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.028,
+          "grassland": 0.076,
+          "cropland": 0.783,
+          "built-up": 0.079,
+          "bare / sparse": 0.033
+        },
+        "radius_m": 500,
+        "flag": "78% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20852,6 +23914,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.337,
+          "shrubland": 0.059,
+          "grassland": 0.268,
+          "cropland": 0.016,
+          "built-up": 0.192,
+          "bare / sparse": 0.127
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -20952,6 +24029,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.177,
+          "shrubland": 0.069,
+          "grassland": 0.386,
+          "cropland": 0.013,
+          "built-up": 0.193,
+          "bare / sparse": 0.162
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21052,6 +24144,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.009,
+          "shrubland": 0.012,
+          "grassland": 0.231,
+          "cropland": 0.015,
+          "built-up": 0.643,
+          "bare / sparse": 0.09
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21152,6 +24259,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.17,
+          "shrubland": 0.041,
+          "grassland": 0.579,
+          "cropland": 0.109,
+          "built-up": 0.042,
+          "bare / sparse": 0.017,
+          "water": 0.043
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21252,6 +24375,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.244,
+          "shrubland": 0.014,
+          "grassland": 0.129,
+          "cropland": 0.091,
+          "built-up": 0.482,
+          "bare / sparse": 0.039
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21352,6 +24490,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.362,
+          "shrubland": 0.043,
+          "grassland": 0.084,
+          "cropland": 0.049,
+          "built-up": 0.445,
+          "bare / sparse": 0.017
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21452,6 +24605,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.024,
+          "shrubland": 0.0,
+          "grassland": 0.102,
+          "cropland": 0.044,
+          "built-up": 0.819,
+          "bare / sparse": 0.011
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21552,6 +24720,22 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.072,
+          "shrubland": 0.0,
+          "grassland": 0.149,
+          "cropland": 0.081,
+          "built-up": 0.687,
+          "bare / sparse": 0.011,
+          "water": 0.0
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21652,6 +24836,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.046,
+          "shrubland": 0.003,
+          "grassland": 0.148,
+          "cropland": 0.093,
+          "built-up": 0.663,
+          "bare / sparse": 0.047
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21752,6 +24951,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.01,
+          "shrubland": 0.011,
+          "grassland": 0.205,
+          "cropland": 0.642,
+          "built-up": 0.031,
+          "bare / sparse": 0.101
+        },
+        "radius_m": 500,
+        "flag": "64% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21852,6 +25066,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.031,
+          "shrubland": 0.051,
+          "grassland": 0.52,
+          "cropland": 0.34,
+          "built-up": 0.057
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -21952,6 +25180,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.317,
+          "shrubland": 0.069,
+          "grassland": 0.056,
+          "cropland": 0.007,
+          "built-up": 0.548,
+          "bare / sparse": 0.003
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -22052,6 +25295,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.198,
+          "shrubland": 0.001,
+          "grassland": 0.037,
+          "cropland": 0.018,
+          "built-up": 0.739,
+          "bare / sparse": 0.006
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -22152,6 +25410,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.022,
+          "grassland": 0.041,
+          "cropland": 0.013,
+          "built-up": 0.902,
+          "bare / sparse": 0.021
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -22252,6 +25524,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.136,
+          "shrubland": 0.035,
+          "grassland": 0.08,
+          "cropland": 0.208,
+          "built-up": 0.515,
+          "bare / sparse": 0.026
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -22352,6 +25639,20 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.008,
+          "shrubland": 0.022,
+          "grassland": 0.089,
+          "cropland": 0.879,
+          "built-up": 0.003
+        },
+        "radius_m": 500,
+        "flag": "88% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {
@@ -22452,6 +25753,21 @@
         "evidence": "unknown",
         "source_id": null,
         "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.065,
+          "shrubland": 0.134,
+          "grassland": 0.226,
+          "cropland": 0.489,
+          "built-up": 0.074,
+          "bare / sparse": 0.012
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
       }
     },
     "water": {

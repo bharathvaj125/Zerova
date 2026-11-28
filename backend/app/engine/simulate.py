@@ -41,8 +41,10 @@ def checks_for(p: Proposal, region: dict, include_pending: bool = True) -> tuple
     return checks, fp
 
 
-def simulate(p: Proposal, include_pending: bool = False, land_route: Optional[str] = None) -> SimulateResult:
-    region = get_region(p.region_id)
+def simulate(p: Proposal, include_pending: bool = False, land_route: Optional[str] = None,
+             region_of=get_region) -> SimulateResult:
+    """region_of lets the API pass regions that already include approved applications."""
+    region = region_of(p.region_id)
     checks, fp = checks_for(p, region, include_pending)
     known = [c for c in checks if c.pressure_after is not None]
     binding = max(known, key=lambda c: c.pressure_after).resource if known else None
@@ -57,6 +59,9 @@ def simulate(p: Proposal, include_pending: bool = False, land_route: Optional[st
 
     jobs = region.get("jobs_per_project") or {}
     notes = []
+    committed = region.get("committed")
+    if committed:
+        notes.append(f"Baseline includes already-approved applications: {', '.join(committed['applications'])}.")
     if any(c.limit.evidence == "simulated" for c in checks):
         notes.append("Regional limits are simulated for the demo; confirm with the utility before any decision.")
     return SimulateResult(

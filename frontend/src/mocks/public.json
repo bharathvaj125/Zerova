@@ -519,6 +519,30 @@
     "evidence": "reported",
     "source_id": "WRI Aqueduct 4.0 baseline"
   },
+  "ledger": {
+    "operating": {
+      "listings": 15,
+      "campuses": 13,
+      "reported_it_mw": 60.3,
+      "campuses_without_mw": 7,
+      "reported_buildout_it_mw": 447.1
+    },
+    "under_construction": {
+      "listings": 11,
+      "campuses": 6,
+      "reported_it_mw": null,
+      "campuses_without_mw": 6,
+      "reported_buildout_it_mw": 27.0
+    },
+    "announced": {
+      "listings": 5,
+      "campuses": 5,
+      "reported_it_mw": null,
+      "campuses_without_mw": 5,
+      "reported_buildout_it_mw": 850.0
+    }
+  },
+  "committed": null,
   "jobs_disclosed": null,
   "litres_per_person_per_day": 135,
   "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."

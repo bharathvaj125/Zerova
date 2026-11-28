@@ -19,6 +19,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "ledger": {
+        "operating": {
+          "listings": 1,
+          "campuses": 1,
+          "reported_it_mw": null,
+          "campuses_without_mw": 1,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": 0.625,
       "freshwater_mld": 0.3,
       "reclaimed_mld": 0.2,
@@ -43,6 +66,29 @@
       "reported_buildout_it_mw": 1331.5,
       "jobs_disclosed": null,
       "applications": 3,
+      "ledger": {
+        "operating": {
+          "listings": 15,
+          "campuses": 13,
+          "reported_it_mw": 60.3,
+          "campuses_without_mw": 7,
+          "reported_buildout_it_mw": 447.1
+        },
+        "under_construction": {
+          "listings": 11,
+          "campuses": 6,
+          "reported_it_mw": null,
+          "campuses_without_mw": 6,
+          "reported_buildout_it_mw": 27.0
+        },
+        "announced": {
+          "listings": 5,
+          "campuses": 5,
+          "reported_it_mw": null,
+          "campuses_without_mw": 5,
+          "reported_buildout_it_mw": 850.0
+        }
+      },
       "grid_mw": 0.775,
       "freshwater_mld": 0.75,
       "reclaimed_mld": 0.1,
@@ -67,6 +113,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "ledger": {
+        "operating": {
+          "listings": 1,
+          "campuses": 1,
+          "reported_it_mw": null,
+          "campuses_without_mw": 1,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": 0.6666666666666666,
       "freshwater_mld": 0.7999999999999999,
       "reclaimed_mld": 0.0,
@@ -91,6 +160,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": 0.3333333333333333,
       "reclaimed_mld": null,
@@ -115,6 +207,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -139,6 +254,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -163,6 +301,29 @@
       "reported_buildout_it_mw": 500.0,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 5,
+          "campuses": 5,
+          "reported_it_mw": null,
+          "campuses_without_mw": 5,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 1,
+          "campuses": 1,
+          "reported_it_mw": null,
+          "campuses_without_mw": 1,
+          "reported_buildout_it_mw": 10.0
+        },
+        "announced": {
+          "listings": 3,
+          "campuses": 3,
+          "reported_it_mw": null,
+          "campuses_without_mw": 3,
+          "reported_buildout_it_mw": 490.0
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -187,6 +348,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -211,6 +395,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -235,6 +442,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -259,6 +489,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -283,6 +536,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -307,6 +583,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 1,
+          "campuses": 1,
+          "reported_it_mw": null,
+          "campuses_without_mw": 1,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -331,6 +630,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -355,6 +677,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -379,6 +724,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -403,6 +771,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -427,6 +818,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -451,6 +865,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -475,6 +912,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -499,6 +959,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -523,6 +1006,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -547,6 +1053,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -571,6 +1100,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -595,6 +1147,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -619,6 +1194,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -643,6 +1241,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -667,6 +1288,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -691,6 +1335,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -715,6 +1382,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -739,6 +1429,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -763,6 +1476,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -787,6 +1523,29 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "ledger": {
+        "operating": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "under_construction": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        },
+        "announced": {
+          "listings": 0,
+          "campuses": 0,
+          "reported_it_mw": null,
+          "campuses_without_mw": 0,
+          "reported_buildout_it_mw": null
+        }
+      },
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,

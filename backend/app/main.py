@@ -9,6 +9,7 @@ from . import store
 from .constants import COOLING_PRESETS, DC_TYPE_PRESETS, FACTORS, LITRES_PER_PERSON_PER_DAY
 from .data_loader import get_region, get_site, list_regions, list_sites, load
 from .engine.footprint import footprint
+from .engine.ledger import committed, committed_region, summarise
 from .engine.montecarlo import sensitivity
 from .engine.optimise import optimise
 from .engine.pressure import pressure, status
@@ -97,6 +98,18 @@ def get_verify(site_id: str):
             "land": land, "water": water, "power": power}
 
 
+def _region_lookup(proposal: Proposal | None = None, exclude_id: str | None = None):
+    """get_region that adds approved applications to the baseline (the ledger)."""
+    apps = store.list_applications()
+
+    def lookup(region_id: str) -> dict:
+        region = get_region(region_id)
+        mine = committed(apps, region["id"], lambda rid: get_region(rid)["id"], exclude_id, proposal)
+        return committed_region(region, mine)
+
+    return lookup
+
+
 def _check_region(p: Proposal):
     try:
         get_region(p.region_id)
@@ -107,28 +120,29 @@ def _check_region(p: Proposal):
 @app.post("/api/simulate", response_model=SimulateResult)
 def post_simulate(p: Proposal, include_pending: bool = False):
     _check_region(p)
-    return simulate(p, include_pending=include_pending)
+    return simulate(p, include_pending=include_pending, region_of=_region_lookup(p))
 
 
 @app.post("/api/optimise", response_model=list[FixOption])
 def post_optimise(p: Proposal):
     _check_region(p)
-    return optimise(p)
+    return optimise(p, region_of=_region_lookup(p))
 
 
 @app.post("/api/suggest")
 def post_suggest(p: Proposal):
     """Fix options plus AI-written advice for the authority (template text when AI is off)."""
     _check_region(p)
-    sim = simulate(p)
-    options = optimise(p)
+    lookup = _region_lookup(p)
+    sim = simulate(p, region_of=lookup)
+    options = optimise(p, region_of=lookup)
     return {"simulation": sim, "options": options, "advice": advise(sim, options)}
 
 
 @app.post("/api/projection")
 def post_projection(req: ProjectionRequest):
     _check_region(req.proposal)
-    return projection(req.proposal, req.growth)
+    return projection(req.proposal, req.growth, region_of=_region_lookup(req.proposal))
 
 
 @app.post("/api/sensitivity")
@@ -152,7 +166,8 @@ def get_application(app_id: str):
 @app.post("/api/applications", response_model=Application)
 def create_application(body: ApplicationCreate):
     _check_region(body.proposal)
-    sim = simulate(body.proposal, land_route=route_for_site(body.site_id or body.proposal.site_id))
+    sim = simulate(body.proposal, land_route=route_for_site(body.site_id or body.proposal.site_id),
+                   region_of=_region_lookup())
     a = Application(id=store.next_id(), company=body.company, site_id=body.site_id, proposal=body.proposal,
                     status="submitted", score=sim.score, verdict=sim.verdict,
                     submitted_at=datetime.now(timezone.utc).isoformat())
@@ -164,7 +179,7 @@ def decide_application(app_id: str, body: ApplicationDecision):
     a = store.get_application(app_id)
     if a is None:
         raise HTTPException(404, "Unknown application")
-    sim = simulate(a.proposal, land_route=route_for_site(a.site_id))
+    sim = simulate(a.proposal, land_route=route_for_site(a.site_id), region_of=_region_lookup(exclude_id=a.id))
     return store.save_application(a.model_copy(update={"status": body.status, "conditions": body.conditions,
                                                        "score": sim.score, "verdict": sim.verdict}))
 
@@ -202,6 +217,8 @@ def public_view(region_id: str):
             "pilot": region.get("pilot", False), "projects": projects, "resources": _resource_summary(region),
             "groundwater_stage_pct": region.get("groundwater_stage_pct"),
             "population": region.get("population"), "water_stress": region.get("water_stress"),
+            "ledger": summarise(load("facilities.json"), region["id"]),
+            "committed": _region_lookup()(region["id"]).get("committed"),
             "jobs_disclosed": sum(jobs_known) if jobs_known else None,
             "litres_per_person_per_day": LITRES_PER_PERSON_PER_DAY,
             "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."}
@@ -227,7 +244,8 @@ def analyst_summary():
                "facilities": len(mine), "facilities_by_status": by_status,
                "reported_it_mw": sum(mw) if mw else None, "reported_buildout_it_mw": sum(build) if build else None,
                "jobs_disclosed": sum(jobs) if jobs else None,
-               "applications": sum(1 for a in apps if a.proposal.region_id == r["id"])}
+               "applications": sum(1 for a in apps if a.proposal.region_id == r["id"]),
+               "ledger": summarise(facs, r["id"])}
         for key, res in r.get("resources", {}).items():
             row[key] = pressure((res.get("baseline") or {}).get("value"), (res.get("limit") or {}).get("value"))
         rows.append(row)

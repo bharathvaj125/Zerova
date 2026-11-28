@@ -46,6 +46,9 @@ def recommend(req: Requirements) -> list[SiteVerification]:
                                   or "unknown" in (water.groundwater, power.connection) or sim.verdict == "unconfirmed"):
             group = "to_confirm"
             reasons.append("Some evidence still needs confirmation with the authority or utility")
+        if land.land_cover and land.land_cover.flag and group != "excluded":
+            group = "to_confirm"
+            reasons.append(f"Satellite land cover (2021): {land.land_cover.flag}")
         if group == "viable":
             reasons.append("Meets all selected requirements")
         rank = None
