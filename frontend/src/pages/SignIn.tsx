@@ -5,6 +5,7 @@ import { api } from "../api/client";
 import { Emblem, JOURNEY, JourneyIcon, Sky, SUBLINE, TAGLINE, Wordmark } from "../components/brand/Brand";
 import { REPLAY_EVENT } from "../components/brand/IntroSplash";
 import { useAuth } from "../context/auth";
+import ThemeSwitch from "../components/ThemeSwitch";
 import { useApi } from "../hooks/useApi";
 import { ROLE_LABEL, ROLE_PROMISE } from "../lib/access";
 import type { DemoAccount, Role } from "../types";
@@ -78,7 +79,8 @@ export default function SignIn() {
       <section className="zv-night relative flex flex-col overflow-hidden px-6 pb-10 pt-6 sm:px-10 lg:min-h-screen lg:pb-56">
         <Sky />
         <img src="/brand/horizon.webp" alt="" className="zv-horizon hidden lg:block" />
-        <div className="relative z-10 flex justify-end">
+        <div className="relative z-10 flex items-center justify-end gap-2">
+          <ThemeSwitch id="signin-theme" />
           <button type="button" onClick={() => window.dispatchEvent(new Event(REPLAY_EVENT))} className="rounded-full border border-lime-300/40 bg-white/5 px-4 py-1.5 text-xs font-semibold text-lime-200 backdrop-blur transition hover:bg-white/10">
             ▶ Replay intro
           </button>

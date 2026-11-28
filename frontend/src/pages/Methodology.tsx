@@ -1,6 +1,11 @@
 // Owner: Lingesh — methodology and sources (work split page 8, task 7).
-import { Card, EvidenceBadge, StatusBadge, VerdictBadge } from "../components/ui";
-import type { Evidence } from "../types";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { api } from "../api/client";
+import { useApi } from "../hooks/useApi";
+import { EvidenceBadge, StatusBadge, VerdictBadge } from "../components/ui";
+import { CountUp, pressureColour } from "../components/viz";
+import type { Evidence, Footprint, Proposal, Status, Verdict } from "../types";
 
 interface SourceRow {
   name: string;
@@ -123,158 +128,240 @@ const SOURCES: SourceRow[] = [
   },
 ];
 
+const panel = "zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
+
+const TABS = [
+  { id: "footprint", label: "1. Footprint calculator" },
+  { id: "score", label: "2. Score and verdict" },
+  { id: "sources", label: "3. Data sources" },
+] as const;
+
 export default function Methodology() {
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("footprint");
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-ink">Methodology &amp; data sources</h1>
-        <p className="text-sm text-muted">
-          Calculations run in one deterministic backend engine; factors and thresholds are set in <code className="rounded bg-gray-100 px-1">constants.py</code>.
-          No UI component invents or overrides numbers.
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">Open method</p>
+        <h1 className="mt-1 text-2xl font-bold text-ink sm:text-3xl">Methodology &amp; data sources</h1>
+        <p className="mt-1 max-w-3xl text-sm text-muted">
+          Calculations run in one deterministic backend engine; factors and thresholds are set in <code className="rounded bg-slate-100 px-1">constants.py</code>.
+          Move the controls to see each rule at work.
         </p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card title="1. Footprint formulas (operational + upstream)">
-          <div className="space-y-2.5 text-xs leading-relaxed">
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>IT Energy (MWh/yr)</span>
-                <EvidenceBadge evidence="estimated" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">IT_MW × utilization × 8,760 h/yr</p>
-            </div>
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>Facility Energy &amp; Peak Power</span>
-                <EvidenceBadge evidence="assumed" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">
-                Facility_MWh = IT_MWh × annual_PUE · Peak_MW = IT_MW × peak_PUE
-              </p>
-            </div>
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>Grid Carbon Emissions (t CO₂/yr)</span>
-                <EvidenceBadge evidence="reported" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">
-                Facility_MWh × 0.675 t CO₂/MWh (CEA v22 FY2025–26 weighted average)
-              </p>
-            </div>
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>Direct Site Water &amp; Person-Equivalents</span>
-                <EvidenceBadge evidence="assumed" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">
-                Site_m3 = IT_MWh × WUE (L/kWh) · MLD = m³ ÷ 365 ÷ 1,000 · People/day = L/day ÷ 135
-              </p>
-            </div>
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>Upstream Generation Water &amp; Land (Proxies)</span>
-                <EvidenceBadge evidence="assumed" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">
-                Gen_water = Facility_MWh × 2.4 m³/MWh · Gen_land = Facility_MWh × 0.00153 ha-yr/MWh
-              </p>
-            </div>
-            <div className="rounded-lg bg-gray-50 p-2.5">
-              <div className="flex items-center justify-between font-semibold text-ink">
-                <span>Direct Campus Land (ha)</span>
-                <EvidenceBadge evidence="reported" />
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] text-muted">Acres × 0.404686</p>
-            </div>
-          </div>
-        </Card>
-
-        <Card title="2. Impact score, thresholds &amp; verdict rules">
-          <div className="space-y-4 text-xs">
-            <div>
-              <h3 className="font-semibold text-ink">Piecewise linear resource score (0–100)</h3>
-              <p className="mt-1 text-muted">
-                Each resource is scored from its post-proposal pressure ratio <code className="rounded bg-gray-100 px-1">p</code>:
-              </p>
-              <div className="mt-2 grid grid-cols-4 gap-2 text-center">
-                <div className="rounded bg-green-50 p-2"><strong className="block text-ok">p ≤ 50%</strong>100 pts</div>
-                <div className="rounded bg-amber-50 p-2"><strong className="block text-warning">p = 80%</strong>60 pts</div>
-                <div className="rounded bg-red-50 p-2"><strong className="block text-breach">p = 100%</strong>30 pts</div>
-                <div className="rounded bg-red-100 p-2"><strong className="block text-breach">p ≥ 120%</strong>0 pts</div>
-              </div>
-              <p className="mt-2 text-muted">
-                <strong>Binding-constraint rule:</strong> The overall impact score is the <strong>lowest</strong> individual
-                resource score, so a water or grid breach can never be masked by good scores elsewhere.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="mb-1.5 font-semibold text-ink">Pressure thresholds</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5"><StatusBadge status="ok" /> &lt; 80%</span>
-                <span className="inline-flex items-center gap-1.5"><StatusBadge status="warning" /> 80–&lt;100%</span>
-                <span className="inline-flex items-center gap-1.5"><StatusBadge status="breach" /> ≥ 100%</span>
-                <span className="inline-flex items-center gap-1.5"><StatusBadge status="unknown" /> Missing limit</span>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-1.5 font-semibold text-ink">Authority verdict rules</h3>
-              <ul className="space-y-1.5 text-muted">
-                <li className="flex items-center gap-2"><VerdictBadge verdict="approve" /> All pressures &lt;80%, no unknown resource limit, and the chosen site has nothing left to confirm for land, water or power.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="conditional" /> Any pressure 80–&lt;100%, or land, water or power still &ldquo;to confirm&rdquo; (including when no site is chosen yet).</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="reject" /> Any pressure ≥100%, or agricultural, residential or conservation zoning.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="unconfirmed" /> No breach, but at least one resource limit is unknown.</li>
-              </ul>
-            </div>
-
-            <div className="rounded-lg border border-black/10 bg-gray-50 p-2.5 text-[11px] text-muted">
-              <strong>Projection &amp; uncertainty:</strong> 2026–2055. Low / base / high are separate scenarios with assumed
-              yearly baseline growth of 2% / 5% / 8%. A seeded Monte Carlo (5,000 samples, seed 42) varies only the
-              facility&apos;s utilisation, PUE and WUE by ±10% to draw a P10–P90 band. It is a sensitivity check, not a forecast.
-            </div>
-          </div>
-        </Card>
+      <div role="tablist" aria-label="Methodology sections" className="zv-menu flex gap-1.5 overflow-x-auto">
+        {TABS.map((t) => (
+          <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className={`relative shrink-0 rounded-full border px-4 py-2 text-sm font-semibold ${tab === t.id ? "border-transparent text-white" : "border-slate-200 bg-white text-ink hover:border-brand"}`}>
+            {tab === t.id && <motion.span layoutId="method-tab" className="absolute inset-0 rounded-full bg-brand" />}
+            <span className="relative">{t.label}</span>
+          </button>
+        ))}
       </div>
 
-      <Card title="3. Data sources &amp; evidence registry">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs">
-            <thead>
-              <tr className="border-b border-black/10 text-muted">
-                <th className="py-2 pr-3">Dataset / Source</th>
-                <th className="py-2 pr-3">Date / Version</th>
-                <th className="py-2 pr-3">Licence</th>
-                <th className="py-2 pr-3">Evidence</th>
-                <th className="py-2 pr-3">Used for</th>
-                <th className="py-2 text-right">Link</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SOURCES.map((s) => (
-                <tr key={s.name} className="border-b border-black/5">
-                  <td className="py-2.5 pr-3 font-medium text-ink">{s.name}</td>
-                  <td className="py-2.5 pr-3 text-muted">{s.date}</td>
-                  <td className="py-2.5 pr-3 text-muted">{s.licence}</td>
-                  <td className="py-2.5 pr-3"><EvidenceBadge evidence={s.evidence} /></td>
-                  <td className="py-2.5 pr-3 text-muted">{s.usage}</td>
-                  <td className="py-2.5 text-right">
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-semibold text-brand hover:underline"
-                    >
-                      {s.domain} ↗
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
+          {tab === "footprint" && <Calculator />}
+          {tab === "score" && <ScoreRules />}
+          {tab === "sources" && <Sources />}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Same assumed presets as backend/app/constants.py. */
+const COOLING = {
+  air: { label: "Air", pue_annual: 1.5, pue_peak: 1.6, wue: 0.2 },
+  evaporative: { label: "Evaporative", pue_annual: 1.3, pue_peak: 1.4, wue: 1.8 },
+  hybrid: { label: "Hybrid", pue_annual: 1.35, pue_peak: 1.45, wue: 0.8 },
+  liquid: { label: "Liquid", pue_annual: 1.15, pue_peak: 1.25, wue: 0.1 },
+} as const;
+
+function Slider({ label, value, min, max, step = 1, suffix, onChange }: {
+  label: string; value: number; min: number; max: number; step?: number; suffix: string; onChange: (v: number) => void;
+}) {
+  return (
+    <label className="block">
+      <span className="flex items-baseline justify-between text-sm"><span className="font-semibold text-ink">{label}</span><span className="font-bold tabular-nums text-brand">{value}{suffix}</span></span>
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full accent-[#1fa866]" />
+    </label>
+  );
+}
+
+/** The footprint formulas with the visitor's own numbers, worked out by the same engine as the rest of the app. */
+function Calculator() {
+  const [itMw, setItMw] = useState(50);
+  const [use, setUse] = useState(70);
+  const [acres, setAcres] = useState(25);
+  const [cooling, setCooling] = useState<keyof typeof COOLING>("hybrid");
+  const preset = COOLING[cooling];
+  const key = `${itMw}|${use}|${acres}|${cooling}`;
+  const [settled, setSettled] = useState(key);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSettled(key), 250);
+    return () => window.clearTimeout(timer);
+  }, [key]);
+  const proposal: Proposal = {
+    region_id: "tg-rangareddy", dc_type: "ai", it_mw: itMw, utilization: use / 100, cooling,
+    pue_annual: preset.pue_annual, pue_peak: preset.pue_peak, wue: preset.wue, reclaimed_share: 0,
+    campus_acres: acres, start_year: 2028, phases: 1,
+  };
+  const request = useApi<Footprint>(() => api.footprint(proposal), [settled]);
+  const [last, setLast] = useState<Footprint | null>(null);
+  useEffect(() => { if (request.data) setLast(request.data); }, [request.data]);
+  const f = request.data ?? last;
+  const n = (v: number, digits = 0) => v.toLocaleString(undefined, { maximumFractionDigits: digits });
+
+  const steps: { title: string; value: number; unit: string; digits?: number; formula: string; working: string; evidence: Evidence }[] = f ? [
+    { title: "IT energy", value: f.it_mwh, unit: "MWh a year", formula: "IT_MW × utilization × 8,760 h/yr", working: `${itMw} × ${use / 100} × 8,760`, evidence: "estimated" },
+    { title: "Facility energy", value: f.facility_mwh, unit: "MWh a year", formula: "IT_MWh × annual PUE", working: `${n(f.it_mwh)} × ${preset.pue_annual}`, evidence: "assumed" },
+    { title: "Peak power", value: f.peak_mw, unit: "MW", digits: 1, formula: "IT_MW × peak PUE", working: `${itMw} × ${preset.pue_peak}`, evidence: "assumed" },
+    { title: "Grid carbon", value: f.carbon_t, unit: "t CO₂ a year", formula: "Facility_MWh × 0.675 (CEA v22, FY 2025–26 weighted average)", working: `${n(f.facility_mwh)} × 0.675`, evidence: "reported" },
+    { title: "Water on site", value: f.site_water_mld, unit: "MLD", digits: 3, formula: "IT_MWh × WUE (L/kWh) → m³ ÷ 365 ÷ 1,000", working: `${n(f.it_mwh)} × ${preset.wue} = ${n(f.site_water_m3)} m³ a year`, evidence: "assumed" },
+    { title: "People with the same daily water use", value: (f.site_water_mld * 1_000_000) / 135, unit: "people", formula: "Litres a day ÷ 135", working: `${n(f.site_water_mld * 1_000_000)} ÷ 135`, evidence: "assumed" },
+    { title: "Water used to make the power", value: f.generation_water_m3, unit: "m³ a year", formula: "Facility_MWh × 2.4 m³/MWh", working: `${n(f.facility_mwh)} × 2.4`, evidence: "assumed" },
+    { title: "Campus land", value: f.campus_ha, unit: "ha", digits: 1, formula: "Acres × 0.404686", working: `${acres} × 0.404686`, evidence: "reported" },
+    { title: "Land used to make the power", value: f.generation_land_ha_year, unit: "ha-yr", digits: 1, formula: "Facility_MWh × 0.00153 ha-yr/MWh", working: `${n(f.facility_mwh)} × 0.00153`, evidence: "assumed" },
+  ] : [];
+
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[19rem_1fr]">
+      <div className={`${panel} space-y-4 lg:sticky lg:top-32`}>
+        <h2 className="text-base font-semibold text-ink">Your facility</h2>
+        <Slider label="IT capacity" value={itMw} min={5} max={200} step={5} suffix=" MW" onChange={setItMw} />
+        <Slider label="Utilisation" value={use} min={30} max={100} step={5} suffix="%" onChange={setUse} />
+        <Slider label="Campus land" value={acres} min={5} max={200} step={5} suffix=" acres" onChange={setAcres} />
+        <div role="group" aria-label="Cooling" className="grid grid-cols-2 gap-1.5">
+          {(Object.keys(COOLING) as (keyof typeof COOLING)[]).map((id) => (
+            <button key={id} type="button" aria-pressed={cooling === id} onClick={() => setCooling(id)} className={`rounded-lg border px-2 py-1.5 text-sm font-medium ${cooling === id ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}>{COOLING[id].label}</button>
+          ))}
         </div>
-      </Card>
+        <p className="text-xs text-muted">Assumed for {preset.label.toLowerCase()} cooling: PUE {preset.pue_annual} a year, {preset.pue_peak} at peak; WUE {preset.wue} L/kWh.</p>
+      </div>
+      <div>
+        {request.error && <p className="mb-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700" role="alert">Could not calculate: {request.error}</p>}
+        {!f && !request.error && <p className="animate-pulse text-sm text-muted">Calculating…</p>}
+        <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {steps.map((step, i) => (
+            <motion.li key={step.title} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className={panel} data-step={step.title}>
+              <div className="flex items-start justify-between gap-2"><h3 className="text-sm font-semibold text-ink">{step.title}</h3><EvidenceBadge evidence={step.evidence} /></div>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-brand"><CountUp value={step.value} digits={step.digits} /> <span className="text-sm font-medium text-muted">{step.unit}</span></p>
+              <p className="mt-1 text-xs text-ink">{step.working}</p>
+              <p className="mt-1 rounded bg-slate-50 px-2 py-1 font-mono text-[11px] leading-4 text-muted">{step.formula}</p>
+            </motion.li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+const CURVE: [number, number][] = [[0, 100], [50, 100], [80, 60], [100, 30], [120, 0], [130, 0]];
+
+function scoreAt(pressure: number): number {
+  for (let i = 1; i < CURVE.length; i += 1) {
+    const [x0, y0] = CURVE[i - 1];
+    const [x1, y1] = CURVE[i];
+    if (pressure <= x1) return y0 + ((pressure - x0) / (x1 - x0)) * (y1 - y0);
+  }
+  return 0;
+}
+
+const statusOf = (pressure: number): Status => (pressure >= 100 ? "breach" : pressure >= 80 ? "warning" : "ok");
+
+/** Move the four pressures and watch the score, the binding limit and the verdict follow. */
+function ScoreRules() {
+  const [values, setValues] = useState({ "Grid power": 62, Freshwater: 88, "Treated water": 45, "Industrial land": 55 });
+  const entries = Object.entries(values);
+  const [binding, worst] = entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const overall = Math.round(scoreAt(worst));
+  const verdict: Verdict = worst >= 100 ? "reject" : worst >= 80 ? "conditional" : "approve";
+  const x = (v: number) => 34 + (v / 130) * 300;
+  const y = (v: number) => 164 - (v / 100) * 144;
+
+  return (
+    <div className="space-y-4">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className={`${panel} space-y-4`}>
+          <h2 className="text-base font-semibold text-ink">Try it: pressure after the project, as a share of each limit</h2>
+          {entries.map(([name, value]) => (
+            <div key={name}>
+              <Slider label={name} value={value} min={0} max={130} suffix="%" onChange={(v) => setValues({ ...values, [name]: v })} />
+              <div className="mt-1 flex items-center justify-between text-xs text-muted"><StatusBadge status={statusOf(value)} /><span>{Math.round(scoreAt(value))} points{name === binding ? " · sets the score" : ""}</span></div>
+            </div>
+          ))}
+        </div>
+        <div className={panel}>
+          <div className="flex flex-wrap items-center justify-between gap-2" aria-live="polite">
+            <p className="text-4xl font-bold tabular-nums" style={{ color: pressureColour(worst / 100) }}><CountUp value={overall} /><span className="text-base text-muted"> / 100</span></p>
+            <VerdictBadge verdict={verdict} />
+          </div>
+          <p className="mt-1 text-sm text-ink"><strong>Binding-constraint rule:</strong> the overall score is the lowest resource score, here <strong>{binding.toLowerCase()}</strong>, so a breach can never be hidden by good scores elsewhere.</p>
+          <svg viewBox="0 0 348 190" className="mt-3 w-full text-ink" role="img" aria-label="Score against pressure: 100 points up to 50%, 60 at 80%, 30 at 100%, 0 from 120%">
+            {[0, 30, 60, 100].map((v) => <g key={v}><line x1={34} x2={334} y1={y(v)} y2={y(v)} stroke="currentColor" opacity="0.15" /><text x={28} y={y(v) + 3} textAnchor="end" fontSize="9" fill="currentColor">{v}</text></g>)}
+            {[0, 50, 80, 100, 120].map((v) => <text key={v} x={x(v)} y={178} textAnchor="middle" fontSize="9" fill="currentColor">{v}%</text>)}
+            <motion.polyline points={CURVE.map(([a, b]) => `${x(a)},${y(b)}`).join(" ")} fill="none" stroke="#1fa866" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
+            {entries.map(([name, value]) => (
+              <motion.circle key={name} initial={false} animate={{ cx: x(value), cy: y(scoreAt(value)) }} r={name === binding ? 7 : 4} fill={pressureColour(value / 100)} stroke="#fff" strokeWidth="2"><title>{`${name}: ${value}%`}</title></motion.circle>
+            ))}
+          </svg>
+          <p className="text-center text-xs text-muted">Points fall in straight lines between 100 (up to 50%), 60 (80%), 30 (100%) and 0 (120% or more).</p>
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {([
+          ["approve", "All pressures below 80%, no unknown resource limit, and the chosen site has nothing left to confirm for land, water or power."],
+          ["conditional", "Any pressure from 80% to under 100%, or land, water or power still “to confirm” (including when no site is chosen yet)."],
+          ["reject", "Any pressure at or over 100%, or agricultural, residential or conservation zoning."],
+          ["unconfirmed", "No breach, but at least one resource limit is unknown."],
+        ] as [Verdict, string][]).map(([id, text]) => (
+          <div key={id} className={`${panel} transition ${verdict === id ? "ring-2 ring-brand" : ""}`}>
+            <VerdictBadge verdict={id} />
+            <p className="mt-2 text-sm leading-6 text-ink">{text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className={`${panel} text-sm leading-6 text-muted`}>
+        <strong className="text-ink">Projection and uncertainty, 2026–2055.</strong> Low, base and high are separate scenarios with assumed yearly baseline growth of 2%, 5% and 8%. A seeded Monte Carlo (5,000 samples, seed 42) varies only the facility&apos;s utilisation, PUE and WUE by ±10% to draw a P10–P90 band. It is a sensitivity check, not a forecast.
+      </div>
+    </div>
+  );
+}
+
+/** Every source, searchable and filtered by how far it can be trusted. */
+function Sources() {
+  const [kind, setKind] = useState<Evidence | "all">("all");
+  const [text, setText] = useState("");
+  const kinds = [...new Set(SOURCES.map((s) => s.evidence))];
+  const shown = SOURCES.filter((s) => (kind === "all" || s.evidence === kind) && `${s.name} ${s.usage} ${s.domain}`.toLowerCase().includes(text.trim().toLowerCase()));
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Filter by evidence" className="flex flex-wrap gap-1.5">
+          {(["all", ...kinds] as const).map((id) => (
+            <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)} className={`rounded-full border px-3 py-1.5 text-sm font-medium capitalize ${kind === id ? "border-brand bg-brand text-white" : "border-slate-200 bg-white text-ink hover:border-brand"}`}>
+              {id} <span className="opacity-70">{id === "all" ? SOURCES.length : SOURCES.filter((s) => s.evidence === id).length}</span>
+            </button>
+          ))}
+        </div>
+        <input type="search" aria-label="Search sources" placeholder="Search, for example groundwater" value={text} onChange={(e) => setText(e.target.value)} className="min-h-10 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm text-ink" />
+      </div>
+      {shown.length === 0 && <p className={`${panel} text-sm text-muted`}>No source matches that search.</p>}
+      <motion.ul layout className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {shown.map((s) => (
+            <motion.li key={s.name} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className={`${panel} flex flex-col`}>
+              <div className="flex items-start justify-between gap-2"><h3 className="text-sm font-semibold leading-5 text-ink">{s.name}</h3><EvidenceBadge evidence={s.evidence} /></div>
+              <p className="mt-2 flex-1 text-sm leading-6 text-muted">{s.usage}</p>
+              <p className="mt-2 text-xs text-muted">{s.date} · {s.licence}</p>
+              <a href={s.url} target="_blank" rel="noreferrer" className="mt-1 break-all text-sm font-semibold text-brand hover:underline">{s.domain} ↗</a>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
     </div>
   );
 }

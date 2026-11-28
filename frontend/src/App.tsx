@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import type { ReactElement } from "react";
 import IntroSplash from "./components/brand/IntroSplash";
 import { useAuth } from "./context/auth";
+import { useTheme } from "./lib/theme";
 import AppShell from "./layouts/AppShell";
 import { canOpen } from "./lib/access";
 import Home from "./pages/Home";
@@ -45,6 +46,7 @@ const PAGES: [string, ReactElement][] = [
 
 export default function App() {
   const { user } = useAuth();
+  useTheme(); // keeps the page in step with the chosen theme and the device, including on the sign-in screen
   return (
     <>
       <IntroSplash />

@@ -1,12 +1,13 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { useLanguage } from "../lib/i18n";
 import { useUser } from "../context/auth";
-import { Card, Chip, EvidenceBadge, Skeleton, StatTile, StatusBadge } from "../components/ui";
-import type { Evidence, Num, PublicView, Resource, Status } from "../types";
+import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge } from "../components/ui";
+import { CountUp, Meter, Ring, groundwaterClass } from "../components/viz";
+import type { PublicView, Resource } from "../types";
 
 interface DistrictOption {
   id: string;
@@ -56,28 +57,6 @@ function displayStatus(status: string) {
     label: status.replaceAll("_", " "),
     explanation: "This status was supplied by the source. A plain-language explanation is not available.",
   };
-}
-
-function EvidenceValue({
-  value,
-  evidence,
-  unit = "",
-  missingLabel = "Not disclosed",
-}: {
-  value: number | null | undefined;
-  evidence: Evidence;
-  unit?: string;
-  missingLabel?: string;
-}) {
-  const hasValue = typeof value === "number" && Number.isFinite(value);
-  return (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
-      <span className="font-semibold tabular-nums text-ink">
-        {hasValue ? `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ""}` : missingLabel}
-      </span>
-      {hasValue && <EvidenceBadge evidence={evidence} />}
-    </span>
-  );
 }
 
 function getSources(data: PublicView) {
@@ -186,118 +165,9 @@ export default function PublicDash() {
             {data.note && <p className="text-sm leading-6 text-muted">{data.note}</p>}
           </div>
 
-          <section aria-labelledby="district-overview-title">
-            <div className="mb-4">
-              <h2 id="district-overview-title" className="text-lg font-semibold text-ink">{t("public.overview")}</h2>
-              <p className="mt-1 text-sm text-muted">Figures are shown with the evidence label supplied by the data.</p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <StatTile
-                label={t("public.jobs")}
-                value={<EvidenceValue value={data.jobs_disclosed} evidence="unknown" missingLabel={t("public.notDisclosed")} />}
-                supportingText={data.jobs_disclosed === null ? "No public job total is available for this district." : "District total from disclosed project records. Evidence metadata is not provided."}
-              />
-              <ResourceTile resource="freshwater_mld" data={data} />
-              <ResourceTile resource="grid_mw" data={data} />
-              <ResourceTile resource="land_ha" data={data} />
-            </div>
-            {data.committed && data.committed.applications.length > 0 && (
-              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                {t("public.includes", {
-                  count: data.committed.applications.length,
-                  grid: Number(data.committed.grid_mw.toFixed(1)),
-                  land: Number(data.committed.land_ha.toFixed(1)),
-                })}
-              </p>
-            )}
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <ResourceTile resource="reclaimed_mld" data={data} />
-              <StatTile
-                label={t("public.groundwater")}
-                value={<EvidenceValue value={data.groundwater_stage_pct?.value} evidence={data.groundwater_stage_pct?.evidence ?? "unknown"} unit="%" missingLabel={t("status.unknown")} />}
-                supportingText="CGWB stage of extraction for the district"
-                className="h-full"
-              />
-              <StatTile
-                label={t("public.waterStress")}
-                value={<span className="inline-flex flex-wrap items-center gap-1.5"><span className="font-semibold text-ink">{data.water_stress?.label ?? t("status.unknown")}</span>{data.water_stress?.label && <EvidenceBadge evidence={data.water_stress.evidence} />}</span>}
-                supportingText="WRI Aqueduct baseline water stress"
-                className="h-full"
-              />
-              <StatTile
-                label={t("public.population")}
-                value={<EvidenceValue value={data.population?.value == null ? data.population?.value : Math.round(data.population.value)} evidence={data.population?.evidence ?? "unknown"} missingLabel={t("status.unknown")} />}
-                supportingText={data.population?.year ? `WorldPop estimate, ${data.population.year}` : "WorldPop estimate"}
-                className="h-full"
-              />
-            </div>
-          </section>
-
-          <section aria-labelledby="projects-title">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 id="projects-title" className="text-lg font-semibold text-ink">{t("public.projects")}</h2>
-                <p className="mt-1 text-sm text-muted">Only projects returned by the public data source are listed.</p>
-              </div>
-            </div>
-            {data.projects.length === 0 ? (
-              <Card>
-                <p className="text-sm font-medium text-ink">No project updates are available for this district.</p>
-                <p className="mt-1 text-sm text-muted">This does not confirm that no projects exist; the current public data contains no project records here.</p>
-              </Card>
-            ) : (
-              <div className="grid gap-4 lg:grid-cols-2">
-                {data.projects.map((project, index) => {
-                  const status = displayStatus(project.status);
-                  return (
-                    <motion.div key={`${project.name}-${project.operator ?? ""}-${index}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, delay: Math.min(index * 0.04, 0.2) }}>
-                      <Card className="h-full" title={project.name || "Project name not disclosed"} actions={<Chip>{STATUS_KEYS[status.label] ? t(STATUS_KEYS[status.label]) : status.label}</Chip>}>
-                        {project.operator && <p className="-mt-2 mb-4 text-sm text-muted">{project.operator}</p>}
-                        <div className="grid gap-3 sm:grid-cols-2">
-                          <ProjectValue label={t("public.power")} value={project.it_mw} unit="MW" evidence={project.evidence} missingLabel={t("public.notDisclosed")} />
-                          <ProjectValue label={t("public.jobs")} value={project.jobs} evidence={project.evidence} missingLabel={t("public.notDisclosed")} />
-                          <ProjectValue label={t("public.investment")} value={project.investment_cr} unit="INR crore" evidence={project.evidence} missingLabel={project.investment_note ?? t("public.notDisclosed")} />
-                          <ProjectValue label={t("public.waterUse")} value={project.site_water_mld} unit="MLD" evidence={project.site_water_mld == null ? "unknown" : "simulated"} missingLabel={t("public.notDisclosed")} />
-                          <ProjectValue label={t("public.landUse")} value={project.campus_ha} unit="ha" evidence={project.campus_ha == null ? "unknown" : "simulated"} missingLabel={t("public.notDisclosed")} />
-                        </div>
-                        {project.conditions && project.conditions.length > 0 && (
-                          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3">
-                            <h3 className="text-sm font-semibold text-ink">{t("public.conditions")}</h3>
-                            <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink">
-                              {project.conditions.map((condition) => <li key={condition}>{condition}</li>)}
-                            </ul>
-                          </div>
-                        )}
-                        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                          <h3 className="text-sm font-semibold text-ink">Status timeline</h3>
-                          <ol aria-label={`Status timeline for ${project.name || "project"}`} className="mt-3">
-                            <li className="relative flex gap-3">
-                              <span aria-hidden="true" className="relative mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-light ring-1 ring-brand/30"><span className="h-2 w-2 rounded-full bg-brand" /></span>
-                              <div>
-                                <p className="text-xs font-medium text-muted">Current status · {status.label}</p>
-                                <p className="mt-1 text-sm leading-5 text-ink">{status.explanation}</p>
-                              </div>
-                            </li>
-                          </ol>
-                          <p className="mt-3 text-xs text-muted">Status history and dates are not included in the available data.</p>
-                        </div>
-                        {typeof project.people_equivalent === "number" && Number.isFinite(project.people_equivalent) && (
-                          <p className="mt-3 text-sm leading-6 text-ink">
-                            {t("public.waterEquivalent", { people: project.people_equivalent.toLocaleString() })}{" "}
-                            <EvidenceBadge evidence={project.evidence} />
-                          </p>
-                        )}
-                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                          <span className="text-xs text-muted">Project data evidence</span>
-                          <EvidenceBadge evidence={project.evidence ?? "unknown"} />
-                        </div>
-                      </Card>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+          <DistrictLimits data={data} districts={districts} onPick={setDistrictId} />
+          <DistrictContext data={data} />
+          <DataCentres key={`projects-${districtId}`} data={data} />
 
           <section aria-labelledby="sources-title">
             <Card title={<span id="sources-title">{t("public.sources")}</span>}>
@@ -374,47 +244,221 @@ function FeedbackForm({ district }: { district: string }) {
   );
 }
 
-function ResourceTile({ resource, data }: { resource: Resource; data: PublicView }) {
+const heading = "text-lg font-semibold text-ink";
+const panel = "zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
+const number = (v: number, digits = 1) => v.toLocaleString(undefined, { maximumFractionDigits: digits });
+
+/** How full each published district limit is, with a switch to see the effect of approvals made here. */
+function DistrictLimits({ data, districts, onPick }: { data: PublicView; districts: DistrictOption[]; onPick: (id: string) => void }) {
   const { t } = useLanguage();
-  const item = data.resources[resource];
-  const status: Status = item?.status ?? "unknown";
-  const supportingText = item?.limit == null ? (
-    "Limit not disclosed"
-  ) : (
-    <span className="inline-flex flex-wrap items-center gap-1.5">
-      {t("public.limit")}: {item.limit.toLocaleString(undefined, { maximumFractionDigits: 2 })} {RESOURCE_UNITS[resource]}
-      <EvidenceBadge evidence={item.evidence ?? "unknown"} />
-    </span>
-  );
+  const [without, setWithout] = useState(false);
+  const resources = without && data.resources_before_approvals ? data.resources_before_approvals : data.resources;
+  const keys = (Object.keys(RESOURCE_UNITS) as Resource[]).filter((key) => {
+    const item = resources[key];
+    return item && item.used !== null && item.limit !== null && item.limit > 0;
+  });
+  const approved = data.committed?.applications.length ?? 0;
+
   return (
-    <StatTile
-      label={t(`resource.${resource}`)}
-      value={<EvidenceValue value={item?.used} evidence={item?.evidence ?? "unknown"} unit={RESOURCE_UNITS[resource]} missingLabel="Unknown" />}
-      supportingText={supportingText}
-      className="h-full"
-      icon={<StatusBadge status={status} />}
-    />
+    <section aria-labelledby="district-overview-title">
+      <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <h2 id="district-overview-title" className={heading}>{t("public.overview")}</h2>
+        {approved > 0 && data.resources_before_approvals && (
+          <div role="group" aria-label="Compare before and after approvals" className="inline-flex rounded-full bg-slate-100 p-1 text-sm font-medium">
+            {([[false, "With approvals"], [true, "Before approvals"]] as const).map(([value, label]) => (
+              <button key={label} type="button" aria-pressed={without === value} onClick={() => setWithout(value)} className={`rounded-full px-3 py-1 ${without === value ? "bg-brand text-white" : "text-slate-600"}`}>{label}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {keys.length === 0 ? (
+        <div className={panel}>
+          <p className="text-sm text-ink">No power, water or land limits are available for this district yet. The pilot districts have them:</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {districts.filter((d) => d.pilot).map((d) => (
+              <button key={d.id} type="button" onClick={() => onPick(d.id)} className="rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand hover:bg-brand-light">{d.district} →</button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {keys.map((key, i) => {
+            const item = resources[key];
+            const ratio = (item.used as number) / (item.limit as number);
+            return (
+              <motion.div key={key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className={`${panel} flex flex-col items-center text-center`} data-limit={key}>
+                <p className="text-sm font-semibold text-ink">{t(`resource.${key}`)}</p>
+                <div className="my-2"><Ring ratio={ratio} label={t(`resource.${key}`)} /></div>
+                <p className="text-sm text-ink"><strong>{number(item.used as number)}</strong> / {number(item.limit as number)} {RESOURCE_UNITS[key]}</p>
+                <div className="mt-2 flex items-center gap-1.5"><StatusBadge status={item.status} /><EvidenceBadge evidence={item.evidence} /></div>
+              </motion.div>
+            );
+          })}
+        </div>
+      )}
+      {approved > 0 && data.committed && (
+        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {t("public.includes", { count: approved, grid: Number(data.committed.grid_mw.toFixed(1)), land: Number(data.committed.land_ha.toFixed(1)) })}
+        </p>
+      )}
+    </section>
   );
 }
 
-function ProjectValue({
-  label,
-  value,
-  unit,
-  evidence,
-  missingLabel,
-}: {
-  label: string;
-  value: number | null | undefined;
-  unit?: string;
-  evidence: Evidence;
-  missingLabel?: string;
-}) {
+/** Water and people. A figure that does not exist for the district is left out. */
+function DistrictContext({ data }: { data: PublicView }) {
+  const { t } = useLanguage();
+  const stage = data.groundwater_stage_pct?.value ?? null;
+  const people = data.population?.value ?? null;
+  const stress = data.water_stress;
+  if (stage === null && people === null && !stress?.label) return null;
+  const groundwater = stage === null ? null : groundwaterClass(stage);
+
   return (
-    <div className="min-w-0 rounded-lg bg-slate-50 p-3">
-      <p className="text-xs text-muted">{label}</p>
-      <div className="mt-1"><EvidenceValue value={value} unit={unit} evidence={evidence} missingLabel={missingLabel} /></div>
-    </div>
+    <section aria-label="Water and people" className="grid gap-3 md:grid-cols-3">
+      {stage !== null && groundwater && (
+        <div className={panel}>
+          <p className="text-sm font-semibold text-ink">{t("public.groundwater")}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-ink"><CountUp value={stage} digits={1} />%</p>
+          <p className="mb-2 text-sm font-semibold" style={{ color: groundwater.colour }}>{groundwater.label}</p>
+          <Meter value={stage} max={Math.max(120, stage)} colour={groundwater.colour} marks={[70, 90, 100]} />
+          <p className="mt-2 text-xs text-muted">Share of the yearly recharge that is pumped out. CGWB: safe up to 70%, over-exploited above 100%. <EvidenceBadge evidence={data.groundwater_stage_pct!.evidence} /></p>
+        </div>
+      )}
+      {stress?.label && (
+        <div className={panel}>
+          <p className="text-sm font-semibold text-ink">{t("public.waterStress")}</p>
+          <p className="mt-1 text-xl font-bold text-ink">{stress.label}</p>
+          {typeof stress.category === "number" && stress.category >= 0 && (
+            <div className="mt-3 flex gap-1" aria-hidden="true">
+              {["#1fa866", "#9ccc3c", "#e8c20c", "#f2873d", "#e5484d"].map((colour, i) => (
+                <motion.div key={colour} className="h-3 flex-1 rounded-full" style={{ background: colour }} initial={{ opacity: 0.15 }} animate={{ opacity: i <= stress.category! ? 1 : 0.18 }} transition={{ delay: i * 0.12 }} />
+              ))}
+            </div>
+          )}
+          <p className="mt-2 text-xs text-muted">WRI Aqueduct: how much of the available water is already taken. <EvidenceBadge evidence={stress.evidence} /></p>
+        </div>
+      )}
+      {people !== null && (
+        <div className={panel}>
+          <p className="text-sm font-semibold text-ink">{t("public.population")}</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums text-ink"><CountUp value={Math.round(people)} /></p>
+          <p className="mt-2 text-xs text-muted">WorldPop estimate{data.population?.year ? `, ${data.population.year}` : ""}. <EvidenceBadge evidence={data.population!.evidence} /></p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+const STAGES = ["Announced", "Under review", "Approved", "Under construction", "Operational"];
+const stageOf = (label: string) => (label === "Proposed" ? "Under review" : label === "Approved with conditions" ? "Approved" : label);
+
+/** The district's data centres: filter by stage, open one for what is published about it. */
+function DataCentres({ data }: { data: PublicView }) {
+  const { t } = useLanguage();
+  const [stage, setStage] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const projects = data.projects.map((project, index) => ({ project, id: `${project.name}-${index}`, status: displayStatus(project.status) }));
+  const counts = STAGES.map((name) => ({ name, count: projects.filter((p) => stageOf(p.status.label) === name).length }));
+  const shown = projects.filter((p) => stage === null || stageOf(p.status.label) === stage);
+  const stageName = (name: string) => (STATUS_KEYS[name] ? t(STATUS_KEYS[name]) : name);
+
+  return (
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title" className={heading}>{t("public.projects")}</h2>
+      {projects.length === 0 ? (
+        <div className={`${panel} mt-3`}>
+          <p className="text-sm font-medium text-ink">No project updates are available for this district.</p>
+          <p className="mt-1 text-sm text-muted">This does not confirm that no projects exist; the current public data contains no project records here.</p>
+        </div>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-muted">Tap a stage to filter, and a project to see what is published about it.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Filter by stage">
+            {[{ name: null as string | null, count: projects.length }, ...counts].map((item) => (
+              <button key={item.name ?? "all"} type="button" aria-pressed={stage === item.name} disabled={item.count === 0} onClick={() => setStage(item.name)} className={`rounded-xl border px-3 py-2 text-left transition ${stage === item.name ? "border-brand bg-brand text-white shadow-md" : "border-slate-200 bg-white text-ink hover:border-brand disabled:opacity-45"}`}>
+                <span className="block text-2xl font-bold tabular-nums">{item.count}</span>
+                <span className="block text-xs font-medium">{item.name ? stageName(item.name) : "All"}</span>
+              </button>
+            ))}
+          </div>
+          <motion.ul layout className="mt-3 grid items-start gap-3 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {shown.map(({ project, id, status }) => (
+                <ProjectCard key={id} project={project} status={status} open={open === id} onToggle={() => setOpen(open === id ? null : id)} />
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+function ProjectCard({ project, status, open, onToggle }: {
+  project: PublicView["projects"][number];
+  status: { label: string; explanation: string };
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const { t } = useLanguage();
+  // only what has actually been published or calculated is shown
+  const facts = ([
+    [t("public.power"), project.it_mw, "MW"],
+    [t("public.jobs"), project.jobs, ""],
+    [t("public.investment"), project.investment_cr, "INR crore"],
+    [t("public.waterUse"), project.site_water_mld, "MLD"],
+    [t("public.landUse"), project.campus_ha, "ha"],
+  ] as const).filter((fact) => typeof fact[1] === "number");
+  const current = STAGES.indexOf(stageOf(status.label));
+
+  return (
+    <motion.li layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} className={`${panel} list-none`}>
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start justify-between gap-3 text-left">
+        <span className="min-w-0">
+          <span className="block font-semibold text-ink">{project.name || "Unnamed project"}</span>
+          {project.operator && <span className="block text-sm text-muted">{project.operator}</span>}
+        </span>
+        <span className="flex shrink-0 items-center gap-2"><Chip>{STATUS_KEYS[status.label] ? t(STATUS_KEYS[status.label]) : status.label}</Chip><span aria-hidden="true" className={`text-brand transition-transform ${open ? "rotate-180" : ""}`}>▾</span></span>
+      </button>
+      {current >= 0 && (
+        <div className="mt-3 flex gap-1" aria-label={`Stage ${current + 1} of ${STAGES.length}`}>
+          {STAGES.map((name, i) => <motion.div key={name} title={name} className={`h-1.5 flex-1 rounded-full ${i <= current ? "bg-brand" : "bg-slate-200"}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} style={{ originX: 0 }} transition={{ delay: i * 0.08 }} />)}
+        </div>
+      )}
+      {facts.length > 0 && (
+        <dl className="mt-3 flex flex-wrap gap-2">
+          {facts.map(([label, value, unit]) => (
+            <div key={label} className="rounded-lg bg-slate-50 px-3 py-1.5">
+              <dt className="text-xs text-muted">{label}</dt>
+              <dd className="text-sm font-semibold tabular-nums text-ink">{number(value as number, 2)} {unit}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {typeof project.people_equivalent === "number" && (
+        <p className="mt-2 text-sm text-ink">{t("public.waterEquivalent", { people: project.people_equivalent.toLocaleString() })}</p>
+      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+            <p className="mt-3 text-sm leading-6 text-ink">{status.explanation}</p>
+            {project.investment_note && <p className="mt-2 text-sm text-ink">{project.investment_note}</p>}
+            {project.conditions && project.conditions.length > 0 && (
+              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                <h3 className="text-sm font-semibold text-ink">{t("public.conditions")}</h3>
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink">{project.conditions.map((c) => <li key={c}>{c}</li>)}</ul>
+              </div>
+            )}
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span>Record evidence</span><EvidenceBadge evidence={project.evidence ?? "unknown"} />
+              {project.source_url && <a href={project.source_url} target="_blank" rel="noreferrer" className="font-semibold text-brand underline">Source ↗</a>}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.li>
   );
 }
 

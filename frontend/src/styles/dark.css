@@ -1,0 +1,52 @@
+/* Dark theme. Most pages are written with light utility classes, so the palette behind those classes
+   is swapped here. Screen only: printed reports stay light. */
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --color-brand: #138a5a;
+    --color-brand-dark: #0f7049;
+    --color-brand-light: #10332a;
+    --color-ink: #e9f6ef;
+    --color-muted: #9fbbae;
+
+    --color-slate-50: #0f261e; --color-slate-100: #163229; --color-slate-200: #224436; --color-slate-300: #315a49;
+    --color-slate-400: #6e9183; --color-slate-500: #93b0a3; --color-slate-600: #b5ccc1; --color-slate-700: #d0e2d9;
+    --color-slate-800: #e3f0e9; --color-slate-900: #f1f9f5;
+    --color-gray-50: #0f261e; --color-gray-100: #163229; --color-gray-200: #224436; --color-gray-300: #315a49;
+    --color-gray-400: #7d9c8f; --color-gray-500: #93b0a3; --color-gray-600: #b5ccc1; --color-gray-700: #d0e2d9;
+    --color-gray-800: #e3f0e9; --color-gray-900: #f1f9f5;
+
+    --color-amber-50: #2f2508; --color-amber-100: #3d300a; --color-amber-200: #5a4712;
+    --color-emerald-50: #0b2e20; --color-emerald-100: #0f3b29; --color-emerald-200: #17543a;
+    --color-green-50: #0c2e19; --color-green-100: #103d21; --color-green-200: #185730;
+    --color-teal-50: #0c2f22; --color-teal-100: #103d2d; --color-teal-200: #185840;
+    --color-rose-50: #351219; --color-rose-100: #46171f; --color-rose-200: #66222e;
+    --color-red-50: #361314; --color-red-100: #471819; --color-red-200: #682324;
+    --color-sky-50: #0b2838; --color-sky-100: #0e3449; --color-sky-200: #154c69;
+    --color-blue-50: #101f3d; --color-blue-100: #142850; --color-blue-200: #1d3a73;
+    --color-purple-50: #241338; --color-purple-100: #2f1949; --color-violet-50: #1d1640;
+    --color-orange-50: #34200a; --color-orange-100: #44290d;
+  }
+
+  html.dark body, html.dark [class*="bg-[#f3f9f5]"], html.dark [class*="bg-[#f5faf7]"] { background-color: #06150f; }
+  html.dark .bg-white { background-color: #0b2019; }
+  html.dark [class*="bg-white/9"] { background-color: rgb(11 32 25 / 0.95); }
+  html.dark .bg-ink { background-color: #1d4a3a; }
+  html.dark :is(input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), select, textarea) {
+    background-color: #08190f; color: var(--color-ink);
+  }
+
+  /* coloured text written for pale backgrounds */
+  html.dark :is(.text-brand, .text-teal-600, .text-teal-700, .text-teal-800, .text-teal-900) { color: #63e0a8; }
+  html.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-amber-950, .text-orange-800) { color: #fcd34d; }
+  html.dark :is(.text-emerald-800, .text-emerald-900, .text-green-600, .text-green-700, .text-green-800) { color: #86efac; }
+  html.dark :is(.text-rose-600, .text-rose-700, .text-rose-800, .text-rose-900, .text-red-600, .text-red-700, .text-red-800) { color: #fda4af; }
+  html.dark :is(.text-sky-700, .text-sky-800, .text-blue-700, .text-blue-800) { color: #7dd3fc; }
+  html.dark :is(.text-purple-700, .text-purple-800, .text-violet-800) { color: #d8b4fe; }
+
+  /* the logo panels are dark in both themes, so their pale text colours keep their light values */
+  html.dark .zv-night {
+    --color-emerald-50: #ecfdf5; --color-emerald-100: #d1fae5; --color-emerald-200: #a7f3d0;
+    --color-teal-50: #f0fdfa; --color-teal-100: #ccfbf1; --color-teal-200: #99f6e4;
+  }
+}

@@ -1,5 +1,6 @@
 // Owner: Keerthana — 3D interactive map (work split page 6, section A).
 // One map, five questions: where could it go, water, power, land, and how full each district is.
+import { useTheme } from "../lib/theme";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import DeckGL from "@deck.gl/react";
@@ -24,6 +25,7 @@ import {
 
 // A pale street map, so the coloured data on top is easy to read.
 const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
+const DARK_BASEMAP = "https://tiles.openfreemap.org/styles/dark";
 const STATE_VIEW: MapViewState = { longitude: 79.1, latitude: 17.85, zoom: 6.4, pitch: 0, bearing: 0 };
 // Used for the site list until the company has run the wizard.
 const EXAMPLE_REQUIREMENTS: Requirements = {
@@ -78,6 +80,7 @@ function keep(fc: FeatureCollection | null, everything: boolean, wanted: (p: Rec
 }
 
 export default function MapExplore() {
+  const { dark } = useTheme();
   const role = useUser().role;
   const planner = canPlan(role); // candidate sites and their checks are for companies and the authority
   const modes = planner ? MODES : [...MODES].filter((m) => m.id === "impact" || m.id === "water" || m.id === "power").sort((a, b) => Number(b.id === "impact") - Number(a.id === "impact"));
@@ -440,7 +443,7 @@ export default function MapExplore() {
             getCursor={({ isDragging, isHovering }) => (isDragging ? "grabbing" : isHovering ? "pointer" : "grab")}
             pickingRadius={6}
           >
-            <Map mapStyle={BASEMAP} />
+            <Map mapStyle={dark ? DARK_BASEMAP : BASEMAP} />
           </DeckGL>
 
           {(recs.loading || !districts) && !failed && (

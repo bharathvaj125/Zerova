@@ -1,7 +1,10 @@
-import { lazy, Suspense, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
-import { Card, Chip, PageHeader, Skeleton } from "../components/ui";
+import { Card, Chip, Skeleton } from "../components/ui";
+import { CountUp, Ring, groundwaterClass, pressureColour } from "../components/viz";
 
 interface RegionSummary {
   region_id: string;
@@ -30,15 +33,6 @@ interface AnalystSummary {
 }
 
 type DistrictFilter = "all" | "pilot";
-
-interface ChartDatum {
-  district: string;
-  gridPressure: number | null;
-  freshwaterPressure: number | null;
-  reclaimedPressure: number | null;
-  landPressure: number | null;
-  facilities: number | null;
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -81,14 +75,6 @@ function readSummary(value: Record<string, unknown> | null): AnalystSummary {
   };
 }
 
-function asPercent(value: number | null) {
-  return value === null ? null : value * 100;
-}
-
-function displayValue(value: number | null, unit = "") {
-  return value === null ? "Not disclosed" : `${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}${unit ? ` ${unit}` : ""}`;
-}
-
 function csvCell(value: string | number | boolean | null) {
   if (value === null) return "";
   return `"${String(value).replaceAll('"', '""')}"`;
@@ -124,215 +110,271 @@ function downloadCsv(regions: RegionSummary[]) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+type MetricKey = "grid_mw" | "freshwater_mld" | "reclaimed_mld" | "land_ha" | "groundwater" | "facilities" | "reported_it_mw";
+
+const METRICS: { key: MetricKey; label: string; unit: string; limit: boolean; help: string; value: (r: RegionSummary) => number | null }[] = [
+  { key: "grid_mw", label: "Grid power", unit: "%", limit: true, help: "Share of the district's grid limit already used.", value: (r) => percent(r.grid_mw) },
+  { key: "freshwater_mld", label: "Freshwater", unit: "%", limit: true, help: "Share of the drinking-grade water limit already used.", value: (r) => percent(r.freshwater_mld) },
+  { key: "reclaimed_mld", label: "Treated water", unit: "%", limit: true, help: "Share of the treated wastewater supply already used.", value: (r) => percent(r.reclaimed_mld) },
+  { key: "land_ha", label: "Industrial land", unit: "%", limit: true, help: "Share of the industrial land limit already used.", value: (r) => percent(r.land_ha) },
+  { key: "groundwater", label: "Groundwater", unit: "%", limit: false, help: "CGWB stage of extraction. Above 100% more is pumped out than is recharged.", value: (r) => r.groundwater_stage_pct },
+  { key: "facilities", label: "Data centres", unit: "", limit: false, help: "Data centres listed in the district.", value: (r) => (r.facilities ? r.facilities : null) },
+  { key: "reported_it_mw", label: "Reported capacity", unit: " MW", limit: false, help: "IT capacity that operators or reports have published.", value: (r) => (r.reported_it_mw ? r.reported_it_mw : null) },
+];
+
+function percent(value: number | null) {
+  return value === null ? null : Math.round(value * 1000) / 10;
+}
+
+const nameOf = (r: RegionSummary) => r.district ?? r.name;
+const barColour = (metric: (typeof METRICS)[number], value: number) =>
+  metric.limit ? pressureColour(value / 100) : metric.key === "groundwater" ? groundwaterClass(value).colour : "#1fa866";
+const panel = "zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
+const PICK_COLOURS = ["#0ea5e9", "#a855f7", "#f59e0b"];
+
 export default function AnalystDash() {
   const { data: rawData, loading, error } = useApi(() => api.analystSummary());
-  const [districtFilter, setDistrictFilter] = useState<DistrictFilter>("all");
+  const [districtFilter, setDistrictFilter] = useState<DistrictFilter>("pilot");
+  const [metricKey, setMetricKey] = useState<MetricKey>("freshwater_mld");
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const summary = readSummary(rawData);
   const regions = summary.regions.filter((region) => districtFilter === "all" || region.pilot);
-  const chartData: ChartDatum[] = regions.map((region) => ({
-    district: region.district ?? region.name,
-    gridPressure: asPercent(region.grid_mw),
-    freshwaterPressure: asPercent(region.freshwater_mld),
-    reclaimedPressure: asPercent(region.reclaimed_mld),
-    landPressure: asPercent(region.land_ha),
-    facilities: region.facilities,
-  }));
-  const chartHeight = Math.max(360, chartData.length * 34);
+  // a metric that only pilot districts have, or that nobody has, is never offered as an empty chart
+  const available = METRICS.filter((m) => regions.some((r) => m.value(r) !== null));
+  const metric = available.find((m) => m.key === metricKey) ?? available[0] ?? METRICS[0];
+  const ranked = regions
+    .flatMap((region) => {
+      const value = metric.value(region);
+      return value === null ? [] : [{ region, value }];
+    })
+    .sort((x, y) => y.value - x.value);
+  const visible = showAll ? ranked : ranked.slice(0, 12);
+  const top = Math.max(metric.limit ? 100 : 1, ...ranked.map((row) => row.value));
+  const chosen = picked ?? summary.regions.filter((r) => r.pilot).slice(0, 2).map((r) => r.region_id);
+  const compared = chosen.flatMap((id) => summary.regions.filter((r) => r.region_id === id));
+  const toggle = (id: string) => setPicked(chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id].slice(-3));
+  const total = (value: (r: RegionSummary) => number | null) => regions.reduce((sum, r) => sum + (value(r) ?? 0), 0);
+  const over = regions.filter((r) => [r.grid_mw, r.freshwater_mld, r.land_ha].some((v) => v !== null && v >= 0.8)).length;
+  const kpis = [
+    { label: "Districts in view", value: regions.length },
+    { label: "Data centres listed", value: total((r) => r.facilities) },
+    { label: "Reported IT capacity (MW)", value: total((r) => r.reported_it_mw) },
+    { label: "Approved here so far", value: total((r) => r.approved_count) },
+    { label: "Districts at 80% of a limit or more", value: over },
+  ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6 pb-8 sm:space-y-8">
+    <div className="mx-auto w-full max-w-7xl space-y-5 pb-8">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">Analyst workspace</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Regional comparison</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Compare reported district indicators and resource-pressure ratios.</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">District comparison</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Where is the room, and where is the strain?</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Pick a measure to rank the districts, then tap up to three to set them side by side.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {USE_MOCK && <Chip>Demo data</Chip>}
-          {summary.evidence && <Chip>Evidence: {summary.evidence}</Chip>}
+          <div role="group" aria-label="Districts to compare" className="inline-flex rounded-full bg-slate-100 p-1 text-sm font-medium">
+            {([["pilot", "Pilot districts"], ["all", "All districts"]] as const).map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={districtFilter === id} onClick={() => { setDistrictFilter(id); setShowAll(false); }} className={`rounded-full px-3.5 py-1.5 ${districtFilter === id ? "bg-brand text-white" : "text-slate-600"}`}>{label}</button>
+            ))}
+          </div>
+          <button type="button" onClick={() => downloadCsv(regions)} disabled={!regions.length} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-light disabled:opacity-50">
+            <DownloadIcon />
+            Download CSV
+          </button>
         </div>
       </header>
 
       {loading && <AnalystLoading />}
 
       {!loading && error && (
-        <Card title="Analyst summary unavailable" className="border-rose-200">
+        <Card title="District comparison unavailable" className="border-rose-200">
           <p className="text-sm text-rose-800">{error}</p>
         </Card>
       )}
 
       {!loading && !error && rawData && regions.length === 0 && (
         <Card title="No regional data available">
-          <p className="text-sm text-muted">The analyst summary did not return any district rows.</p>
+          <p className="text-sm text-muted">The summary did not return any district rows.</p>
         </Card>
       )}
 
       {!loading && !error && rawData && regions.length > 0 && (
         <>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="w-full sm:max-w-xs">
-              <label htmlFor="district-filter" className="mb-1.5 block text-sm font-semibold text-ink">Districts to compare</label>
-              <select
-                id="district-filter"
-                value={districtFilter}
-                onChange={(event) => setDistrictFilter(event.target.value as DistrictFilter)}
-                className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink shadow-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
-              >
-                <option value="all">All districts</option>
-                <option value="pilot">Pilot areas only</option>
-              </select>
-            </div>
-            <button
-              type="button"
-              onClick={() => downloadCsv(regions)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              <DownloadIcon />
-              Download CSV
-            </button>
+          <section aria-label="At a glance" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+            {kpis.map((kpi, i) => (
+              <motion.div key={kpi.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className={panel}>
+                <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={kpi.value} digits={1} /></p>
+                <p className="mt-1 text-xs leading-4 text-muted">{kpi.label}</p>
+              </motion.div>
+            ))}
+          </section>
+
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1.15fr_1fr]">
+            <section aria-label="Ranking" className={panel}>
+              <div className="zv-menu -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Measure">
+                {available.map((m) => (
+                  <button key={m.key} type="button" aria-pressed={metric.key === m.key} onClick={() => { setMetricKey(m.key); setShowAll(false); }} className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${metric.key === m.key ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}>{m.label}</button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-muted">{metric.help}{metric.limit ? " Limits are simulated for the pilot." : ""}</p>
+              <ul className="mt-3 space-y-1.5">
+                <AnimatePresence initial={false} mode="popLayout">
+                  {visible.map(({ region, value }, i) => {
+                    const slot = chosen.indexOf(region.region_id);
+                    return (
+                      <motion.li key={region.region_id} layout initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
+                        <button type="button" onClick={() => toggle(region.region_id)} aria-pressed={slot >= 0} className={`block w-full rounded-xl border px-3 py-2 text-left transition ${slot >= 0 ? "border-brand bg-brand-light" : "border-transparent hover:bg-slate-50"}`}>
+                          <span className="flex items-center justify-between gap-2 text-sm">
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ background: slot >= 0 ? PICK_COLOURS[slot] : "#64857a" }}>{i + 1}</span>
+                              <span className="truncate font-medium text-ink">{nameOf(region)}</span>
+                            </span>
+                            <span className="shrink-0 font-bold tabular-nums text-ink">{value.toLocaleString()}{metric.unit}</span>
+                          </span>
+                          <span className="relative mt-1.5 block h-2 overflow-hidden rounded-full bg-slate-100">
+                            <motion.span className="absolute inset-y-0 left-0 rounded-full" initial={{ width: 0 }} animate={{ width: `${(value / top) * 100}%`, backgroundColor: barColour(metric, value) }} transition={{ duration: 0.7 }} />
+                          </span>
+                        </button>
+                      </motion.li>
+                    );
+                  })}
+                </AnimatePresence>
+              </ul>
+              {ranked.length > 12 && <button type="button" onClick={() => setShowAll(!showAll)} className="mt-2 text-sm font-semibold text-brand hover:underline">{showAll ? "Show the top 12" : `Show all ${ranked.length}`}</button>}
+              {ranked.length < regions.length && <p className="mt-2 text-xs text-muted">{regions.length - ranked.length} other districts have no figure for this measure and are left out.</p>}
+            </section>
+
+            <section aria-label="Side by side" className="space-y-3 lg:sticky lg:top-32">
+              <h2 className="text-lg font-semibold text-ink">Side by side</h2>
+              {compared.length === 0 && <p className={`${panel} text-sm text-muted`}>Tap a district in the ranking to compare it.</p>}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <AnimatePresence mode="popLayout">
+                  {compared.map((region, i) => <CompareCard key={region.region_id} region={region} colour={PICK_COLOURS[i]} onRemove={() => toggle(region.region_id)} />)}
+                </AnimatePresence>
+              </div>
+              {compared.length >= 2 && <Verdicts regions={compared} />}
+            </section>
           </div>
 
-          {summary.note && <p className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-muted">{summary.note}</p>}
-          <p className="text-xs leading-5 text-muted">Resource indicators are pressure ratios supplied by the summary API and shown as percentages for chart readability. Missing values remain blank in charts and exports. Evidence coverage: {summary.evidence ?? "not specified"}.</p>
+          <HeatGrid regions={summary.regions.filter((r) => r.pilot)} chosen={chosen} onPick={toggle} />
 
-          <div className="grid gap-4 xl:grid-cols-2">
-            <Suspense fallback={<Skeleton variant="rectangular" height={420} />}>
-              <AnalystCharts chartData={chartData} chartHeight={chartHeight} />
-            </Suspense>
-          </div>
-
-          <BurdenBenefit regions={regions} />
-
-          <Card title="District data table" className="p-0 sm:p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[780px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase text-muted">
-                  <tr>
-                    <th scope="col" className="px-4 py-3">District</th>
-                    <th scope="col" className="px-4 py-3">Facilities</th>
-                    <th scope="col" className="px-4 py-3">Applications</th>
-                    <th scope="col" className="px-4 py-3">Reported IT MW</th>
-                    <th scope="col" className="px-4 py-3">Jobs disclosed</th>
-                    <th scope="col" className="px-4 py-3">Grid pressure</th>
-                    <th scope="col" className="px-4 py-3">Water pressure</th>
-                    <th scope="col" className="px-4 py-3">Land pressure</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {regions.map((region) => (
-                    <tr key={region.region_id} className="border-t border-slate-100 even:bg-slate-50/50">
-                      <th scope="row" className="whitespace-nowrap px-4 py-3 font-medium text-ink">{region.district ?? region.name}</th>
-                      <td className="px-4 py-3 tabular-nums">{displayValue(region.facilities)}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayValue(region.applications)}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayValue(region.reported_it_mw, "MW")}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayValue(region.jobs_disclosed)}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayPercent(region.grid_mw)}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayPercent(region.freshwater_mld)}</td>
-                      <td className="px-4 py-3 tabular-nums">{displayPercent(region.land_ha)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
+          {summary.note && <p className="text-xs leading-5 text-muted">{summary.note} Evidence coverage: {summary.evidence ?? "not specified"}.</p>}
         </>
       )}
     </div>
   );
 }
 
-/** What a district gives (power, water, land) against what has been publicly promised back. */
-function BurdenBenefit({ regions }: { regions: RegionSummary[] }) {
-  const rows = regions.filter((r) => r.pilot || (r.facilities ?? 0) > 0 || (r.applications ?? 0) > 0);
-  const cell = "px-4 py-3 align-top";
+/** One district's burden, water background and whatever has been published in return. */
+function CompareCard({ region, colour, onRemove }: { region: RegionSummary; colour: string; onRemove: () => void }) {
+  const rings = ([["Grid", region.grid_mw], ["Freshwater", region.freshwater_mld], ["Treated", region.reclaimed_mld], ["Land", region.land_ha]] as const).filter((r) => r[1] !== null);
+  const facts = [
+    region.groundwater_stage_pct !== null ? ["Groundwater", `${region.groundwater_stage_pct}% · ${groundwaterClass(region.groundwater_stage_pct).label}`] : null,
+    region.water_stress_label ? ["Water stress", region.water_stress_label] : null,
+    region.facilities ? ["Data centres", String(region.facilities)] : null,
+    region.reported_it_mw ? ["Reported capacity", `${region.reported_it_mw} MW`] : null,
+    region.approved_count ? ["Approved here", `${region.approved_count} · ${Number((region.approved_mw ?? 0).toFixed(1))} MW peak`] : null,
+    region.jobs_disclosed !== null ? ["Published jobs", region.jobs_disclosed.toLocaleString()] : null,
+    region.investment_notes.length ? ["Published investment", region.investment_notes.join("; ")] : null,
+  ].filter((fact): fact is string[] => fact !== null);
+
   return (
-    <Card title="Burden against benefit" className="p-0 sm:p-0">
-      <p className="px-4 pb-3 text-xs leading-5 text-muted">
-        Districts with listed data centres, applications or pilot limits. Pressures include applications approved here and use
-        simulated pilot limits. A benefit that nobody has published shows as “Not disclosed”, never as zero.
-      </p>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[860px] text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase text-muted">
-            <tr>
-              <th scope="col" rowSpan={2} className="px-4 py-2 align-bottom">District</th>
-              <th scope="colgroup" colSpan={5} className="border-l border-slate-200 px-4 py-2">Burden</th>
-              <th scope="colgroup" colSpan={2} className="border-l border-slate-200 px-4 py-2">Benefit</th>
-            </tr>
-            <tr>
-              <th scope="col" className="border-l border-slate-200 px-4 py-2">Grid used</th>
-              <th scope="col" className="px-4 py-2">Freshwater used</th>
-              <th scope="col" className="px-4 py-2">Groundwater</th>
-              <th scope="col" className="px-4 py-2">Water stress</th>
-              <th scope="col" className="px-4 py-2">Approved here</th>
-              <th scope="col" className="border-l border-slate-200 px-4 py-2">Jobs</th>
-              <th scope="col" className="px-4 py-2">Investment</th>
+    <motion.article layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className={`${panel} border-t-4`} style={{ borderTopColor: colour }} data-compare={region.region_id}>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="font-semibold text-ink">{nameOf(region)}</h3>
+        <button type="button" onClick={onRemove} aria-label={`Remove ${nameOf(region)} from the comparison`} className="rounded px-1.5 text-muted hover:bg-slate-100">✕</button>
+      </div>
+      {rings.length > 0 ? (
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          {rings.map(([label, value]) => (
+            <div key={label} className="flex flex-col items-center">
+              <Ring ratio={value as number} size={72} label={`${nameOf(region)} ${label}`} />
+              <span className="mt-1 text-xs text-muted">{label}</span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-2 text-xs text-muted">No resource limits for this district yet.</p>
+      )}
+      <dl className="mt-3 space-y-1 text-sm">
+        {facts.map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-2 border-t border-slate-100 pt-1">
+            <dt className="text-muted">{label}</dt>
+            <dd className="text-right font-medium text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-2 flex gap-3 text-xs font-semibold">
+        <Link to={`/public?district=${region.region_id}`} className="text-brand hover:underline">District view →</Link>
+        <Link to="/map" className="text-brand hover:underline">3D map →</Link>
+      </div>
+    </motion.article>
+  );
+}
+
+/** Which of the chosen districts has the most room left on each limit. */
+function Verdicts({ regions }: { regions: RegionSummary[] }) {
+  const lines = METRICS.filter((m) => m.limit || m.key === "groundwater").flatMap((metric) => {
+    const rows = regions.flatMap((r) => (metric.value(r) === null ? [] : [{ name: nameOf(r), value: metric.value(r) as number }]));
+    if (rows.length < 2) return [];
+    rows.sort((x, y) => x.value - y.value);
+    const gap = Math.round((rows[rows.length - 1].value - rows[0].value) * 10) / 10;
+    return gap === 0 ? [] : [{ label: metric.label, text: `${rows[0].name} is ${gap} points lower than ${rows[rows.length - 1].name}` }];
+  });
+  if (!lines.length) return null;
+  return (
+    <div className={panel}>
+      <h3 className="text-sm font-semibold text-ink">Where the difference lies</h3>
+      <ul className="mt-2 space-y-1.5 text-sm text-ink">
+        {lines.map((line, i) => (
+          <motion.li key={line.label} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.07 }}>
+            <strong>{line.label}:</strong> {line.text}.
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Pilot districts against every limit, coloured by how close each is to it. */
+function HeatGrid({ regions, chosen, onPick }: { regions: RegionSummary[]; chosen: string[]; onPick: (id: string) => void }) {
+  const columns = METRICS.filter((m) => (m.limit || m.key === "groundwater") && regions.some((r) => m.value(r) !== null));
+  if (!regions.length || !columns.length) return null;
+  return (
+    <section aria-label="Pilot districts at a glance" className={panel}>
+      <h2 className="text-base font-semibold text-ink">Pilot districts at a glance</h2>
+      <p className="mt-0.5 text-xs text-muted">Green has room, amber is close to the limit, red is at or over it.</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[560px] border-separate border-spacing-1.5 text-sm">
+          <thead>
+            <tr className="text-xs text-muted">
+              <th scope="col" className="text-left font-semibold">District</th>
+              {columns.map((m) => <th key={m.key} scope="col" className="font-semibold">{m.label}</th>)}
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.region_id} className="border-t border-slate-100 even:bg-slate-50/50">
-                <th scope="row" className="whitespace-nowrap px-4 py-3 align-top font-medium text-ink">{r.district ?? r.name}</th>
-                <td className={`${cell} border-l border-slate-100 tabular-nums`}>{displayPercent(r.grid_mw)}</td>
-                <td className={`${cell} tabular-nums`}>{displayPercent(r.freshwater_mld)}</td>
-                <td className={`${cell} tabular-nums`}>{r.groundwater_stage_pct == null ? "Unknown" : `${r.groundwater_stage_pct}%`}</td>
-                <td className={cell}>{r.water_stress_label ?? "Unknown"}</td>
-                <td className={`${cell} tabular-nums`}>{r.approved_count ? `${r.approved_count} · ${Number((r.approved_mw ?? 0).toFixed(1))} MW peak` : "None"}</td>
-                <td className={`${cell} border-l border-slate-100 tabular-nums`}>{r.jobs_disclosed ?? "Not disclosed"}</td>
-                <td className={`${cell} max-w-56`}>{r.investment_notes.length ? r.investment_notes.join("; ") : "Not disclosed"}</td>
+            {regions.map((region, row) => (
+              <tr key={region.region_id}>
+                <th scope="row" className="text-left">
+                  <button type="button" onClick={() => onPick(region.region_id)} className={`rounded px-2 py-1 font-medium ${chosen.includes(region.region_id) ? "bg-brand-light text-brand" : "text-ink hover:underline"}`}>{nameOf(region)}</button>
+                </th>
+                {columns.map((m, col) => {
+                  const value = m.value(region);
+                  return value === null ? <td key={m.key} aria-label="No figure" /> : (
+                    <motion.td key={m.key} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: (row + col) * 0.05 }} whileHover={{ scale: 1.08 }} className="rounded-lg px-2 py-2.5 text-center font-bold tabular-nums text-white" style={{ background: barColour(m, value), textShadow: "0 1px 2px rgba(0,0,0,.35)" }}>
+                      {value}%
+                    </motion.td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </Card>
+    </section>
   );
-}
-
-const AnalystCharts = lazy(() => import("recharts").then((charts) => ({
-  default: function AnalystCharts({ chartData, chartHeight }: { chartData: ChartDatum[]; chartHeight: number }) {
-    return (
-      <>
-        <Card title="Resource pressure by district">
-          <p className="mb-3 text-xs text-muted">Share of the supplied district limit used. Missing ratios are not plotted.</p>
-          <div className="max-h-[38rem] overflow-y-auto overflow-x-hidden">
-            <charts.ResponsiveContainer width="100%" height={chartHeight}>
-              <charts.BarChart data={chartData} layout="vertical" margin={{ top: 8, right: 20, bottom: 8, left: 4 }} barCategoryGap={8}>
-                <charts.CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <charts.XAxis type="number" domain={[0, 100]} unit="%" tick={{ fill: "#5b6b73", fontSize: 11 }} />
-                <charts.YAxis type="category" dataKey="district" width={130} tick={{ fill: "#17262e", fontSize: 11 }} />
-                <charts.Tooltip formatter={(value) => [typeof value === "number" ? `${value.toFixed(1)}%` : "Unknown", "Pressure"]} />
-                <charts.Legend />
-                <charts.Bar dataKey="gridPressure" name="Grid" fill="#0f7a4f" />
-                <charts.Bar dataKey="freshwaterPressure" name="Freshwater" fill="#22b573" />
-                <charts.Bar dataKey="reclaimedPressure" name="Reclaimed water" fill="#9bdc7a" />
-                <charts.Bar dataKey="landPressure" name="Land" fill="#D48806" />
-              </charts.BarChart>
-            </charts.ResponsiveContainer>
-          </div>
-        </Card>
-
-        <Card title="Recorded facilities by district">
-          <p className="mb-3 text-xs text-muted">Facility counts from the returned regional summary. This is not a forecast.</p>
-          <div className="max-h-[38rem] overflow-y-auto overflow-x-hidden">
-            <charts.ResponsiveContainer width="100%" height={chartHeight}>
-              <charts.BarChart data={chartData} layout="vertical" margin={{ top: 8, right: 20, bottom: 8, left: 4 }}>
-                <charts.CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <charts.XAxis type="number" allowDecimals={false} tick={{ fill: "#5b6b73", fontSize: 11 }} />
-                <charts.YAxis type="category" dataKey="district" width={130} tick={{ fill: "#17262e", fontSize: 11 }} />
-                <charts.Tooltip formatter={(value) => [typeof value === "number" ? value : "Unknown", "Recorded facilities"]} />
-                <charts.Bar dataKey="facilities" name="Recorded facilities" fill="#0f7a4f" />
-              </charts.BarChart>
-            </charts.ResponsiveContainer>
-          </div>
-        </Card>
-      </>
-    );
-  },
-})));
-
-function displayPercent(value: number | null) {
-  return value === null ? "Unknown" : `${(value * 100).toLocaleString(undefined, { maximumFractionDigits: 1 })}%`;
 }
 
 function DownloadIcon() {
@@ -345,11 +387,11 @@ function DownloadIcon() {
 
 function AnalystLoading() {
   return (
-    <div className="space-y-4" aria-label="Loading analyst summary" aria-busy="true">
-      <div className="grid gap-4 xl:grid-cols-2">
+    <div className="space-y-4" aria-label="Loading district comparison" aria-busy="true">
+      <Skeleton variant="rectangular" height={90} />
+      <div className="grid gap-4 lg:grid-cols-2">
         {[0, 1].map((item) => <Skeleton key={item} variant="rectangular" height={420} />)}
       </div>
-      <Skeleton variant="rectangular" height={300} />
     </div>
   );
 }

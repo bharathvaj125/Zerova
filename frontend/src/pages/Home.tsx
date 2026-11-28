@@ -120,11 +120,11 @@ export default function Home() {
       </section>
 
       <section aria-label="At a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {(stats.data ?? Array.from({ length: 4 }, () => null)).map((stat, i) => (
+        {(stats.data?.filter((item) => item.value !== null) ?? Array.from({ length: 4 }, () => null)).map((stat, i) => (
           <motion.div key={stat?.label ?? i} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }} whileHover={{ y: -4 }} className="zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             {stat ? (
               <>
-                <p className="text-3xl font-bold tabular-nums text-brand">{stat.value === null ? <span className="text-lg">Not disclosed</span> : <><CountUp value={stat.value} />{stat.suffix}</>}</p>
+                <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={stat.value ?? 0} />{stat.suffix}</p>
                 <p className="mt-1 text-sm leading-5 text-muted">{stat.label}</p>
                 {stat.note && <p className="mt-1 text-[11px] text-slate-500">{stat.note}</p>}
               </>

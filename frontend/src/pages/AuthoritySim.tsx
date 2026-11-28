@@ -1211,7 +1211,7 @@ export default function AuthoritySim() {
                 )}
               </div>
               <p className="mt-1.5 text-xs leading-5 text-gray-600">
-                {mapMode === "campus" && `The campus outline is to scale (${activeProposal.campus_acres} acres). Buildings are illustrative: halls follow the IT load, cooling follows the water use. Rings show water (blue) and power (amber) draw.`}
+                {mapMode === "campus" && `The campus area is to scale (${activeProposal.campus_acres} acres): change the acres or megawatts and the drawing changes with them. Rings show water (blue) and power (amber) draw.`}
                 {mapMode === "connections" && (connectionsFor(activeTab, connections).length
                   ? "Lines run to the nearest mapped sources, straight-line. Nearby does not mean capacity is allocated."
                   : "Nearest sources are not available for this location.")}
@@ -1316,6 +1316,8 @@ export default function AuthoritySim() {
           proposal={activeProposal}
           sim={r}
           place={`${regionName} district`}
+          onSite={previewSite}
+          onFix={applyFix}
           onUse={(choice) => applyFix({
             label: choice.label, changes: [choice.label], proposal: choice.proposal, checks: choice.checks,
             score: choice.score ?? 0, verdict: choice.verdict, change_cost: 1, ai_explanation: "",

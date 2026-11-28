@@ -2,6 +2,7 @@
  * LocationPicker.tsx
  * Lets the authority click any spot in Telangana to preview a data centre there.
  */
+import { useTheme } from "../../lib/theme";
 import { useState } from "react";
 import DeckGL from "@deck.gl/react";
 import type { MapViewState, PickingInfo } from "@deck.gl/core";
@@ -10,6 +11,7 @@ import Map from "react-map-gl/maplibre";
 import type { FeatureCollection } from "../../types";
 
 const BASEMAP = "https://tiles.openfreemap.org/styles/liberty";
+const DARK_BASEMAP = "https://tiles.openfreemap.org/styles/dark";
 const START: MapViewState = { longitude: 78.9, latitude: 17.7, zoom: 7, pitch: 0, bearing: 0 };
 
 type Feature = { geometry: { coordinates: [number, number] }; properties: Record<string, unknown> };
@@ -19,6 +21,7 @@ export default function LocationPicker({ districts, sites, onPick }: {
   sites: FeatureCollection | null;
   onPick: (lon: number, lat: number) => void;
 }) {
+  const { dark } = useTheme();
   const [viewState, setViewState] = useState<MapViewState>(START);
   const layers = [
     districts && new GeoJsonLayer({
@@ -56,7 +59,7 @@ export default function LocationPicker({ districts, sites, onPick }: {
         object?.properties?.name ? { text: `${String(object.properties.name)} district\nClick to place a data centre here` } : null
       }
     >
-      <Map mapStyle={BASEMAP} />
+      <Map mapStyle={dark ? DARK_BASEMAP : BASEMAP} />
     </DeckGL>
   );
 }

@@ -6,13 +6,14 @@
  *   district    - what it does to the district's tightest limit
  * All data is passed in as props: no API calls here.
  */
+import { useTheme } from "../../lib/theme";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { FlyToInterpolator, WebMercatorViewport, type Layer, type MapViewState } from "@deck.gl/core";
 import { PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import Map from "react-map-gl/maplibre";
 import type { FeatureCollection, Footprint, NearbyFeature, Proposal, Verdict } from "../../types";
-import { campusLayers, campusSide } from "./campus";
+import { campusAngle, campusFacts, campusLayers, campusSide } from "./campus";
 import { CONNECTION_STYLE } from "./explore/config";
 import { C, districtPressureLayer, drawRingLayers } from "./ImpactLayers";
 
@@ -20,6 +21,7 @@ export type ImpactTab = "overview" | "water" | "electricity" | "land" | "environ
 export type ViewMode = "campus" | "connections" | "district";
 
 const BASEMAP = "https://tiles.openfreemap.org/styles/liberty";
+const DARK_BASEMAP = "https://tiles.openfreemap.org/styles/dark";
 /** Features further than this are named in the list but left out of the camera framing. */
 const FRAME_WITHIN_KM = 40;
 
@@ -63,10 +65,14 @@ function useClock(running: boolean): number {
 }
 
 export default function ImpactOverlay(props: ImpactOverlayProps) {
+  const { dark } = useTheme();
   const { coord, proposal, footprint, verdict, projPressure, mode, activeTab, regionId } = props;
   const box = useRef<HTMLDivElement>(null);
   const side = campusSide(footprint);
   const shown = useMemo(() => connectionsFor(activeTab, props.connections), [activeTab, props.connections]);
+  const substation = props.connections.find((f) => f.kind === "substation") ?? null;
+  const angle = campusAngle(coord, substation ? [substation.lon, substation.lat] : null);
+  const facts = campusFacts(footprint, proposal.it_mw);
 
   // --- camera ---
   const homeView = useCallback((): Partial<MapViewState> => {
@@ -90,10 +96,11 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
       }
       return { longitude: coord[0], latitude: coord[1], zoom: 12, pitch: 35, bearing: 0 };
     }
-    // campus: choose the zoom at which the campus fills about half of the smaller side of the map
-    const metresPerPixel = side / (Math.min(width, height) * 0.5);
+    // campus: small and large campuses share one scale, so their sizes can be compared. The view only
+    // pulls back for a campus too big to fit.
+    const metresPerPixel = Math.max(side * 1.25, 620) / (Math.min(width, height) * 0.65);
     const zoom = Math.log2((156_543.03 * Math.cos((coord[1] * Math.PI) / 180)) / metresPerPixel) - 1;
-    return { longitude: coord[0], latitude: coord[1], zoom: Math.min(Math.max(zoom, 13), 17.5), pitch: 55, bearing: -25 };
+    return { longitude: coord[0], latitude: coord[1], zoom: Math.min(Math.max(zoom, 12.5), 17.5), pitch: 52, bearing: -18 };
   }, [mode, coord, shown, side]);
 
   const [viewState, setViewState] = useState<MapViewState>(() => ({ longitude: coord[0], latitude: coord[1], zoom: 15.5, pitch: 55, bearing: -25 }));
@@ -125,8 +132,8 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
 
   // Rebuilt only when their own inputs change: the clock ticks many times a second.
   const campus = useMemo<Layer[]>(
-    () => (mode === "campus" ? campusLayers({ coord, footprint, proposal, colour: [colour[0], colour[1], colour[2], 255] }) : []),
-    [mode, coord[0], coord[1], footprint, proposal, colour], // eslint-disable-line react-hooks/exhaustive-deps
+    () => (mode === "campus" ? campusLayers({ coord, footprint, proposal, angle, colour: [colour[0], colour[1], colour[2], 255] }) : []),
+    [mode, coord[0], coord[1], footprint, proposal, colour, angle], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const district = useMemo<Layer[]>(
     () => (mode !== "district" ? [] : [
@@ -210,8 +217,16 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
             ? { text: `${object.name ?? CONNECTION_STYLE[object.kind].label}\n${object.km} km, straight line`, style: { fontSize: "12px", whiteSpace: "pre-line", borderRadius: "8px" } }
             : null}
       >
-        <Map mapStyle={BASEMAP} />
+        <Map mapStyle={dark ? DARK_BASEMAP : BASEMAP} />
       </DeckGL>
+      {mode === "campus" && footprint && (
+        <div className="pointer-events-none absolute bottom-3 left-3 max-w-[min(20rem,calc(100%-1.5rem))] rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[11px] leading-4 text-ink shadow-md" data-campus-facts>
+          <p className="text-sm font-bold">{proposal.campus_acres} acres · {proposal.it_mw} MW</p>
+          <p>About {facts.length} m × {facts.width} m, or {facts.pitches.toFixed(1)} football pitches (the green one is drawn for scale).</p>
+          <p>Buildings about {facts.hallM2.toLocaleString()} m²{facts.floors > 1 ? <strong className="text-amber-700">, needing about {facts.floors} storeys: the land is tight for this load</strong> : ", on one storey"}.</p>
+          <p className="hidden text-muted sm:block">{substation ? `Substation yard faces the nearest mapped substation, ${substation.km} km away.` : "No mapped substation here, so it is drawn north-up."} Shape and buildings are illustrative.</p>
+        </div>
+      )}
       {/* camera controls */}
       <div className="absolute right-3 top-3 flex gap-1.5">
         <button type="button" aria-label="Zoom in" onClick={() => setViewState((v) => ({ ...v, zoom: Math.min(v.zoom + 1, 19) }))} className={`${button} w-8`}>+</button>

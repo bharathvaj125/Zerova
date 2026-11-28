@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
-import { Chip, Tooltip } from "../components/ui";
+import { Chip } from "../components/ui";
+import ThemeSwitch from "../components/ThemeSwitch";
 import { Emblem, Wordmark } from "../components/brand/Brand";
 import { REPLAY_EVENT } from "../components/brand/IntroSplash";
 import { useAuth, useUser } from "../context/auth";
@@ -11,7 +12,7 @@ import { useApi } from "../hooks/useApi";
 import { useLanguage } from "../lib/i18n";
 import { canOpen, ROLE_LABEL } from "../lib/access";
 
-type IconName = "home" | "building" | "chart" | "map" | "file" | "pin" | "book" | "compass" | "cube" | "menu" | "bell" | "close";
+type IconName = "home" | "building" | "chart" | "map" | "file" | "pin" | "book" | "compass" | "cube" | "logout" | "bell";
 
 const NAV: Record<Role, { to: string; label: string; icon: IconName }[]> = {
   company: [
@@ -61,9 +62,8 @@ const ICON_PATHS: Record<IconName, string[]> = {
   book: ["M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z", "M4 17.5A2.5 2.5 0 0 1 6.5 15H20", "M8 6h7"],
   compass: ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "m15.5 8.5-2 5-5 2 2-5z"],
   cube: ["m12 3 8 4.5v9L12 21l-8-4.5v-9z", "m4 7.5 8 4.5 8-4.5", "M12 12v9"],
-  menu: ["M4 6h16", "M4 12h16", "M4 18h16"],
+  logout: ["M15 17l5-5-5-5", "M20 12H9", "M11 4H5v16h6"],
   bell: ["M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9", "M10 21h4"],
-  close: ["m6 6 12 12", "M18 6 6 18"],
 };
 
 function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
@@ -74,60 +74,43 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
   );
 }
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+/** The menu, laid out across the top. On narrow screens it scrolls sideways and keeps the current page in view. */
+function TopMenu() {
   const user = useUser();
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const bar = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const nav = bar.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (nav && active) nav.scrollTo({ left: active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
+  }, [pathname]);
+
   return (
-    <div className="zv-night flex h-full flex-col">
-      <NavLink to="/" onClick={onNavigate} className="flex h-[76px] shrink-0 items-center gap-2 border-b border-white/10 px-4" aria-label="Zerova home">
-        <Emblem className="w-12 shrink-0" />
-        <span className="min-w-0">
-          <Wordmark className="w-32" />
-          <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.2em] text-lime-200/70">Site intelligence</span>
-        </span>
-      </NavLink>
-
-      <div className="px-4 pt-4">
-        <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-lime-300">{ROLE_LABEL[user.role]}</p>
-          <p className="truncate text-sm font-semibold text-white">{user.organisation ?? user.name}</p>
-        </div>
-      </div>
-
-      <nav aria-label={`${ROLE_LABEL[user.role]} navigation`} className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+    <nav ref={bar} aria-label={`${ROLE_LABEL[user.role]} navigation`} className="zv-menu relative flex gap-1 overflow-x-auto px-2 pb-2 sm:px-4">
+      <div className="mx-auto flex w-max gap-1">
         {NAV[user.role].map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.to === "/"} onClick={onNavigate} className="relative block">
+          <NavLink key={item.to} to={item.to} end={item.to === "/"} className="relative block shrink-0 rounded-full">
             {({ isActive }) => (
-              <span className={`relative flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all ${isActive ? "text-[#04210f]" : "text-emerald-50/80 hover:translate-x-1 hover:bg-white/10 hover:text-white"}`}>
-                {isActive && <motion.span layoutId="nav-glow" className="absolute inset-0 rounded-lg bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_22px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-                <Icon name={item.icon} className="relative h-[18px] w-[18px] shrink-0" />
+              <span className={`relative flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors ${isActive ? "text-[#04210f]" : "text-[#ecfdf5]/80 hover:bg-white/10 hover:text-white"}`}>
+                {isActive && <motion.span layoutId="menu-glow" className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_20px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                <Icon name={item.icon} className="relative h-[17px] w-[17px] shrink-0" />
                 <span className="relative">{user.role === "public" && PUBLIC_NAV_KEYS[item.to] ? t(PUBLIC_NAV_KEYS[item.to]) : item.label}</span>
               </span>
             )}
           </NavLink>
         ))}
-      </nav>
-
-      <div className="border-t border-white/10 px-5 py-4 text-xs text-emerald-100/60">For sustainable data centres</div>
-    </div>
+      </div>
+    </nav>
   );
-}
-
-const TITLES: Record<string, string> = {
-  "/": "Home", "/company": "Requirements", "/recommendations": "Recommendations", "/compare": "Compare sites",
-  "/map": "3D map", "/land-route": "Land route", "/public": "District view", "/analyst": "District comparison",
-  "/methodology": "Methodology", "/glossary": "Help & glossary",
-};
-
-function pageTitle(pathname: string, role: Role) {
-  if (pathname.startsWith("/report/")) return "Decision report";
-  const own = NAV[role].find((item) => item.to === pathname);
-  return own?.label ?? TITLES[pathname] ?? "Zerova";
 }
 
 const NOTICE_STATUSES: Partial<Record<Role, Application["status"][]>> = {
   authority: ["submitted", "under_review"],
 };
+
+const BAR_BUTTON = "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#ecfdf5] transition-colors hover:bg-white/10";
 
 /** What is waiting for the authority. */
 function Notifications({ role }: { role: Role }) {
@@ -138,13 +121,11 @@ function Notifications({ role }: { role: Role }) {
 
   return (
     <div className="relative">
-      <Tooltip content="Notifications">
-        <button type="button" aria-label="Notifications" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="relative rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-          <Icon name="bell" />
-        </button>
-      </Tooltip>
+      <button type="button" title="Notifications" aria-label="Notifications" aria-expanded={open} onClick={() => setOpen((value) => !value)} className={BAR_BUTTON}>
+        <Icon name="bell" />
+      </button>
       {open && (
-        <div className="fixed right-3 top-[68px] z-50 w-[min(20rem,calc(100vw-1.5rem))] rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
+        <div className="fixed right-3 top-[68px] z-50 max-h-[calc(100dvh-84px)] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 text-ink shadow-xl">
           <p className="text-sm font-semibold text-ink">Waiting for a decision</p>
           {loading && <p className="mt-2 text-sm text-muted">Loading…</p>}
           {error && <p className="mt-2 text-sm text-rose-700">Could not load requests.</p>}
@@ -172,20 +153,30 @@ function AccountMenu() {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const demos = useApi<DemoAccount[]>(() => (open ? api.demoAccounts() : Promise.resolve([])), [open]);
-  const initials = (user.organisation ?? user.name).split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const initials = user.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("pointerdown", outside);
+    window.addEventListener("keydown", escape);
+    return () => { window.removeEventListener("pointerdown", outside); window.removeEventListener("keydown", escape); };
+  }, [open]);
 
   return (
-    <div className="relative">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Account menu" className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 transition hover:bg-slate-100 sm:pr-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-emerald-600 text-xs font-bold text-[#04210f]" aria-hidden="true">{initials}</span>
-        <span className="hidden min-w-0 text-left sm:block">
-          <span className="block max-w-40 truncate text-sm font-semibold text-ink">{user.name}</span>
-          <span className="block text-xs text-muted">{ROLE_LABEL[user.role]}</span>
+    <div ref={box} className="relative">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label="Account menu" className="flex h-11 items-center gap-2 rounded-full pl-1 pr-2 transition hover:bg-white/10">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lime-300 to-emerald-500 text-xs font-bold text-[#04210f]" aria-hidden="true">{initials}</span>
+        <span className="hidden min-w-0 text-left md:block">
+          <span className="block max-w-40 truncate text-sm font-semibold leading-tight text-white">{user.name}</span>
+          <span className="block max-w-40 truncate text-xs leading-tight text-[#d1fae5]/70">{user.organisation ?? ROLE_LABEL[user.role]}</span>
         </span>
+        <span aria-hidden="true" className={`text-xs text-lime-300 transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.97 }} transition={{ duration: 0.16 }} className="fixed right-3 top-[68px] z-50 w-[min(19rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
+          <motion.div initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.97 }} transition={{ duration: 0.16 }} className="fixed right-3 top-[68px] z-50 max-h-[calc(100dvh-84px)] w-[min(19rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 text-ink shadow-2xl">
             <p className="text-sm font-semibold text-ink">{user.name}</p>
             <p className="text-xs text-muted">{ROLE_LABEL[user.role]}{user.organisation ? ` · ${user.organisation}` : ""} · @{user.username}</p>
             {(demos.data?.length ?? 0) > 0 && (
@@ -221,67 +212,49 @@ export default function AppShell() {
   const outlet = useOutlet();
   const { pathname, state } = useLocation();
   const user = useUser();
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
   const refused = (state as { refused?: string } | null)?.refused;
 
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
   return (
-    <div className="min-h-screen bg-[#f3f9f5] text-ink lg:flex">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block print:hidden">
-        <SidebarContent />
-      </aside>
-
-      <AnimatePresence>
-        {mobileNavOpen && (
-          <motion.div className="fixed inset-0 z-40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button type="button" className="absolute inset-0 bg-slate-950/50" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />
-            <motion.aside role="dialog" aria-modal="true" aria-label="Main navigation" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 360, damping: 36 }} className="relative h-full w-[min(18rem,88vw)] shadow-2xl">
-              <SidebarContent onNavigate={() => setMobileNavOpen(false)} />
-              <button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation menu" className="absolute right-2 top-5 rounded-lg p-2 text-white/80 hover:bg-white/10">
-                <Icon name="close" />
-              </button>
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between gap-3 border-b border-emerald-900/10 bg-white px-4 shadow-sm sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <button type="button" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation menu" className="rounded-lg p-2 text-muted hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden">
-              <Icon name="menu" />
-            </button>
-            <div className="min-w-0">
-              <motion.p key={pathname} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="truncate text-base font-semibold text-ink sm:text-lg">{pageTitle(pathname, user.role)}</motion.p>
-              <p className="hidden text-xs text-muted sm:block">{ROLE_LABEL[user.role]} workspace</p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-            {USE_MOCK && <Chip className="hidden sm:inline-flex">Mock data</Chip>}
+    <div className="flex min-h-screen flex-col bg-[#f3f9f5] text-ink">
+      {/* no overflow, filter or transform here: any of them would trap the pop-up menus inside the bar */}
+      <header className="zv-bar sticky top-0 z-40 shadow-lg shadow-emerald-950/20 print:hidden">
+        <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-5">
+          <Link to="/" aria-label="Zerova home" className="flex min-w-0 items-center gap-2">
+            <Emblem className="w-12 shrink-0" />
+            <Wordmark className="w-24 shrink-0 sm:w-32" />
+            <span className="ml-2 hidden rounded-full border border-lime-300/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-lime-200 lg:inline">{ROLE_LABEL[user.role]}</span>
+          </Link>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            {USE_MOCK && <Chip className="hidden md:inline-flex">Mock data</Chip>}
+            <ThemeSwitch />
             {canOpen(user.role, "/glossary") && (
-              <Tooltip content="Help and glossary">
-                <Link to="/glossary" aria-label="Help and glossary" className="flex h-9 w-9 items-center justify-center rounded-lg text-base font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink">?</Link>
-              </Tooltip>
+              <Link to="/glossary" title="Help and glossary" aria-label="Help and glossary" className={`${BAR_BUTTON} hidden text-base font-bold sm:flex`}>?</Link>
             )}
             {NOTICE_STATUSES[user.role] && <Notifications key={pathname} role={user.role} />}
-            <span className="h-8 w-px bg-slate-200" aria-hidden="true" />
             <AccountMenu key={`menu-${pathname}`} />
+            <button type="button" onClick={() => { navigate("/"); signOut(); }} aria-label="Sign out" title="Sign out" className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-rose-300/40 px-2.5 text-sm font-semibold text-[#ffe4e6] transition hover:bg-rose-500/25">
+              <Icon name="logout" className="h-4 w-4" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
           </div>
-        </header>
+        </div>
+        <TopMenu />
+      </header>
 
-        <main className="zv-aurora w-full flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
-          <div className="mx-auto w-full max-w-7xl">
-            {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={pathname} className="zv-page" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
-                {outlet}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </main>
-      </div>
+      <main className="zv-aurora w-full flex-1 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl">
+          {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={pathname} className="zv-page" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
+              {outlet}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </main>
     </div>
   );
 }

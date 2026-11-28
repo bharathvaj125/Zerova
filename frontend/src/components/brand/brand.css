@@ -109,3 +109,8 @@ main button:not(:disabled):active, main a[class*="rounded"]:active { transform: 
   .zv-aurora::before { display: none; }
   .zv-page > * > * { animation: none !important; }
 }
+
+/* top bar */
+.zv-bar { background: radial-gradient(60% 180% at 10% 0%, rgba(40, 190, 120, 0.28), transparent 60%), linear-gradient(90deg, #03130d, #06261a 55%, #04201f); color: #f2fbf6; }
+.zv-menu { scrollbar-width: none; }
+.zv-menu::-webkit-scrollbar { display: none; }

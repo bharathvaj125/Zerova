@@ -8,6 +8,13 @@
     <link rel="icon" type="image/png" href="/brand/icon.png" />
   </head>
   <body>
+    <script>
+      // set the theme before anything is drawn, so a dark page never flashes white
+      try {
+        var t = localStorage.getItem("zerova.theme");
+        if (t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
