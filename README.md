@@ -8,6 +8,14 @@ water and power data and recommends the most sustainable ones. The government au
 impact on a 3D map, gets an impact score and verdict, and receives AI-assisted fixes when a site fails. The public
 and sustainability analysts see what is coming to their district.
 
+## Live
+
+- **App:** https://zerova-orcin.vercel.app
+- **API:** https://zerova-api.onrender.com/api/health (docs: https://zerova-api.onrender.com/docs)
+
+The API runs on Render's free plan and sleeps when idle: open it once a minute before a demo.
+Pushes to `main` redeploy the API automatically. To redeploy the frontend: `cd frontend && vercel deploy --prod`.
+
 ## Run it
 
 **Frontend** (works on its own with mock data):
