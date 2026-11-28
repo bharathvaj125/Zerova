@@ -6,7 +6,7 @@ import { useApi } from "../hooks/useApi";
 import { Card, DevJson, Gauge, PageHeader } from "../components/ui";
 
 export default function PublicDash() {
-  const { data, loading } = useApi(() => api.publicView("hyd-south"));
+  const { data, loading } = useApi(() => api.publicView("tg-rangareddy"));
   if (loading || !data) return <p>Loading…</p>;
   return (
     <div>

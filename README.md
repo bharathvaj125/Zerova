@@ -39,6 +39,20 @@ cd backend
 python scripts/export_mocks.py
 ```
 
+**AI advice** (authority simulator → "Find fixes"): set `ANTHROPIC_API_KEY` before starting the backend.
+The engine computes every fix option; Claude only explains them in plain language, using the engine's numbers.
+Without a key the same panel shows template text. Turn it off with `ZEROVA_AI=off`.
+
+**Data:** real Telangana district boundaries and OpenStreetMap infrastructure are in `data/frozen/`. See
+[data/README.md](data/README.md) for sources, licences and how to refresh.
+
+## Deploy
+
+- **Backend → Render:** New → Blueprint → this repo (uses `render.yaml`). Add `ANTHROPIC_API_KEY` in the Render
+  dashboard if you want AI advice, and set `ZEROVA_CORS_ORIGINS` to the Vercel URL.
+- **Frontend → Vercel:** import the repo, root directory `frontend`, then set environment variables
+  `VITE_USE_MOCK=false` and `VITE_API_BASE=https://<your-render-app>.onrender.com/api`.
+
 ## Who owns what
 
 | Folder / file | Owner |

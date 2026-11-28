@@ -3,7 +3,7 @@
   "company": "Demo Company C",
   "site_id": "demo-site-a",
   "proposal": {
-    "region_id": "hyd-south",
+    "region_id": "tg-rangareddy",
     "site_id": "demo-site-a",
     "dc_type": "ai",
     "it_mw": 50.0,
@@ -21,6 +21,6 @@
   "score": 9.9,
   "verdict": "reject",
   "conditions": [],
-  "submitted_at": "2026-11-28T13:29:50.650273+00:00",
+  "submitted_at": "2026-11-28T13:55:21.204006+00:00",
   "evidence": "simulated"
 }

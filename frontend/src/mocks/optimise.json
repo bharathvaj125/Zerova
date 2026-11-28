@@ -5,7 +5,7 @@
       "Switch cooling to Liquid (closed loop)"
     ],
     "proposal": {
-      "region_id": "hyd-south",
+      "region_id": "tg-rangareddy",
       "site_id": "demo-site-a",
       "dc_type": "ai",
       "it_mw": 50.0,
@@ -132,7 +132,7 @@
       "Build in 2 phases (half the capacity first)"
     ],
     "proposal": {
-      "region_id": "hyd-south",
+      "region_id": "tg-rangareddy",
       "site_id": "demo-site-a",
       "dc_type": "ai",
       "it_mw": 50.0,
@@ -259,7 +259,7 @@
       "Use 100% treated wastewater for cooling"
     ],
     "proposal": {
-      "region_id": "hyd-south",
+      "region_id": "tg-rangareddy",
       "site_id": "demo-site-a",
       "dc_type": "ai",
       "it_mw": 50.0,

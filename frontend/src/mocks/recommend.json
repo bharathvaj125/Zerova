@@ -2,10 +2,10 @@
   {
     "site_id": "demo-site-b",
     "name": "Demo Site B",
-    "region_id": "hyd-north",
-    "district": "Demo District North",
-    "lat": 17.5,
-    "lon": 78.48,
+    "region_id": "tg-medchal",
+    "district": "Medchal",
+    "lat": 17.53603,
+    "lon": 78.54041,
     "land": {
       "zoning": "industrial",
       "ownership": "private",
@@ -38,12 +38,14 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "reservoir_name": "Demo Reservoir 1",
       "stp_km": {
         "value": 9.0,
         "unit": "km",
         "evidence": "simulated",
         "source_id": null
       },
+      "stp_name": "Demo STP 2",
       "treated_surplus_mld": {
         "value": 0.4,
         "unit": "MLD",
@@ -65,11 +67,12 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "substation_name": null,
       "district_generation_mw": {
-        "value": null,
+        "value": 15.0,
         "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null
+        "evidence": "reported",
+        "source_id": "osm"
       },
       "connection": "likely",
       "grid_factor": {
@@ -89,10 +92,10 @@
   {
     "site_id": "demo-site-a",
     "name": "Demo Site A",
-    "region_id": "hyd-south",
-    "district": "Demo District South",
-    "lat": 17.25,
-    "lon": 78.47,
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.14027,
+    "lon": 78.40924,
     "land": {
       "zoning": "industrial",
       "ownership": "government",
@@ -125,12 +128,14 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "reservoir_name": "Demo Reservoir 1",
       "stp_km": {
         "value": 6.0,
         "unit": "km",
         "evidence": "simulated",
         "source_id": null
       },
+      "stp_name": "Demo STP 1",
       "treated_surplus_mld": {
         "value": 1.2,
         "unit": "MLD",
@@ -152,6 +157,7 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "substation_name": null,
       "district_generation_mw": {
         "value": null,
         "unit": "MW",
@@ -175,10 +181,10 @@
   {
     "site_id": "demo-site-c",
     "name": "Demo Site C",
-    "region_id": "west-cluster",
-    "district": "Demo District West",
-    "lat": 17.58,
-    "lon": 78.12,
+    "region_id": "tg-sangareddy",
+    "district": "Sangareddy",
+    "lat": 17.87006,
+    "lon": 77.83898,
     "land": {
       "zoning": "it_ites",
       "ownership": "government",
@@ -211,12 +217,14 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "reservoir_name": "Demo Reservoir 2",
       "stp_km": {
         "value": null,
         "unit": "km",
         "evidence": "unknown",
         "source_id": null
       },
+      "stp_name": "Demo STP 2",
       "treated_surplus_mld": {
         "value": null,
         "unit": "MLD",
@@ -238,11 +246,12 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "substation_name": null,
       "district_generation_mw": {
-        "value": null,
+        "value": 123.2,
         "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null
+        "evidence": "reported",
+        "source_id": "osm"
       },
       "connection": "to_confirm",
       "grid_factor": {
@@ -261,10 +270,10 @@
   {
     "site_id": "demo-site-d",
     "name": "Demo Site D",
-    "region_id": "east-cluster",
-    "district": "Demo District East",
-    "lat": 17.28,
-    "lon": 78.76,
+    "region_id": "tg-yadadri-bhongiri",
+    "district": "Yadadri Bhongiri",
+    "lat": 17.43002,
+    "lon": 79.10549,
     "land": {
       "zoning": "agricultural",
       "ownership": "private",
@@ -297,12 +306,14 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "reservoir_name": "Demo Reservoir 3",
       "stp_km": {
         "value": null,
         "unit": "km",
         "evidence": "unknown",
         "source_id": null
       },
+      "stp_name": "Demo STP 2",
       "treated_surplus_mld": {
         "value": null,
         "unit": "MLD",
@@ -324,11 +335,12 @@
         "evidence": "simulated",
         "source_id": null
       },
+      "substation_name": null,
       "district_generation_mw": {
-        "value": null,
+        "value": 245.0,
         "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null
+        "evidence": "reported",
+        "source_id": "osm"
       },
       "connection": "likely",
       "grid_factor": {

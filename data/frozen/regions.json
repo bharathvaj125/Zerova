@@ -1,0 +1,2019 @@
+[
+ {
+  "id": "tg-medchal",
+  "name": "Medchal pilot service area",
+  "district": "Medchal",
+  "centroid": [
+   78.53241,
+   17.53003
+  ],
+  "pilot": true,
+  "evidence": "simulated",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": 400,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 250,
+     "evidence": "simulated"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": 2.0,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 0.6,
+     "evidence": "simulated"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": 0.5,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 0.1,
+     "evidence": "simulated"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": 400,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 200,
+     "evidence": "simulated"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-rangareddy",
+  "name": "Rangareddy pilot service area",
+  "district": "Rangareddy",
+  "centroid": [
+   78.40524,
+   17.13727
+  ],
+  "pilot": true,
+  "evidence": "simulated",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": 400,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 310,
+     "evidence": "simulated"
+    },
+    "pending": {
+     "value": 30,
+     "evidence": "simulated"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": 2.0,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 1.5,
+     "evidence": "simulated"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": 1.0,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 0.1,
+     "evidence": "simulated"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": 500,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 300,
+     "evidence": "simulated"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-sangareddy",
+  "name": "Sangareddy pilot service area",
+  "district": "Sangareddy",
+  "centroid": [
+   77.82698,
+   17.86106
+  ],
+  "pilot": true,
+  "evidence": "simulated",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": 300,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 200,
+     "evidence": "simulated"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": 1.5,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 1.2,
+     "evidence": "simulated"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": 0.3,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 0.0,
+     "evidence": "simulated"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": 600,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 250,
+     "evidence": "simulated"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-yadadri-bhongiri",
+  "name": "Yadadri Bhongiri pilot service area",
+  "district": "Yadadri Bhongiri",
+  "centroid": [
+   79.08949,
+   17.41802
+  ],
+  "pilot": true,
+  "evidence": "simulated",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": 180,
+     "evidence": "simulated"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": 3.0,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 1.0,
+     "evidence": "simulated"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": 800,
+     "evidence": "simulated"
+    },
+    "baseline": {
+     "value": 300,
+     "evidence": "simulated"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-adilabad",
+  "name": "Adilabad",
+  "district": "Adilabad",
+  "centroid": [
+   78.62488,
+   19.53591
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-bhadradri",
+  "name": "Bhadradri",
+  "district": "Bhadradri",
+  "centroid": [
+   80.64313,
+   17.91266
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-hyderabad",
+  "name": "Hyderabad",
+  "district": "Hyderabad",
+  "centroid": [
+   78.4673,
+   17.41437
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-jagtial",
+  "name": "Jagtial",
+  "district": "Jagtial",
+  "centroid": [
+   78.93431,
+   18.80723
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-jangaon",
+  "name": "Jangaon",
+  "district": "Jangaon",
+  "centroid": [
+   79.20874,
+   17.82022
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-jayashankar",
+  "name": "Jayashankar",
+  "district": "Jayashankar",
+  "centroid": [
+   79.96432,
+   18.51805
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-jogulamba",
+  "name": "Jogulamba",
+  "district": "Jogulamba",
+  "centroid": [
+   77.73178,
+   16.08733
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-kamareddy",
+  "name": "Kamareddy",
+  "district": "Kamareddy",
+  "centroid": [
+   78.05816,
+   18.31442
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-karimnagar",
+  "name": "Karimnagar",
+  "district": "Karimnagar",
+  "centroid": [
+   79.21344,
+   18.40662
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-khammam",
+  "name": "Khammam",
+  "district": "Khammam",
+  "centroid": [
+   80.39659,
+   17.19011
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-komaram-bheem",
+  "name": "Komaram Bheem",
+  "district": "Komaram Bheem",
+  "centroid": [
+   79.42185,
+   19.3332
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-mahabubabad",
+  "name": "Mahabubabad",
+  "district": "Mahabubabad",
+  "centroid": [
+   80.05945,
+   17.72899
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-mahabubnagar",
+  "name": "Mahabubnagar",
+  "district": "Mahabubnagar",
+  "centroid": [
+   78.05883,
+   16.72514
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-mancherial",
+  "name": "Mancherial",
+  "district": "Mancherial",
+  "centroid": [
+   79.52042,
+   18.98456
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-medak",
+  "name": "Medak",
+  "district": "Medak",
+  "centroid": [
+   78.16075,
+   17.94955
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-mulugu",
+  "name": "Mulugu",
+  "district": "Mulugu",
+  "centroid": [
+   80.2034,
+   18.30448
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-nagarkurnool",
+  "name": "Nagarkurnool",
+  "district": "Nagarkurnool",
+  "centroid": [
+   78.68455,
+   16.41502
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-nalgonda",
+  "name": "Nalgonda",
+  "district": "Nalgonda",
+  "centroid": [
+   79.22572,
+   16.86401
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-narayanpet",
+  "name": "Narayanpet",
+  "district": "Narayanpet",
+  "centroid": [
+   77.61635,
+   16.68905
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-nirmal",
+  "name": "Nirmal",
+  "district": "Nirmal",
+  "centroid": [
+   78.37365,
+   19.09307
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-nizamabad",
+  "name": "Nizamabad",
+  "district": "Nizamabad",
+  "centroid": [
+   78.22423,
+   18.71545
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-peddapalli",
+  "name": "Peddapalli",
+  "district": "Peddapalli",
+  "centroid": [
+   79.49834,
+   18.62737
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-rajanna-sircilla",
+  "name": "Rajanna Sircilla",
+  "district": "Rajanna Sircilla",
+  "centroid": [
+   78.76743,
+   18.43504
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-siddipet",
+  "name": "Siddipet",
+  "district": "Siddipet",
+  "centroid": [
+   78.90633,
+   18.037
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-suryapet",
+  "name": "Suryapet",
+  "district": "Suryapet",
+  "centroid": [
+   79.79876,
+   17.0816
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-vikarabad",
+  "name": "Vikarabad",
+  "district": "Vikarabad",
+  "centroid": [
+   77.73855,
+   17.26886
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-wanaparthy",
+  "name": "Wanaparthy",
+  "district": "Wanaparthy",
+  "centroid": [
+   78.00272,
+   16.27371
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-warangal-r",
+  "name": "Warangal (R)",
+  "district": "Warangal (R)",
+  "centroid": [
+   79.82233,
+   17.92744
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ },
+ {
+  "id": "tg-warangal-u",
+  "name": "Warangal (U)",
+  "district": "Warangal (U)",
+  "centroid": [
+   79.53323,
+   18.02908
+  ],
+  "pilot": false,
+  "evidence": "unknown",
+  "groundwater_stage_pct": {
+   "value": null,
+   "evidence": "unknown"
+  },
+  "resources": {
+   "grid_mw": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "freshwater_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "reclaimed_mld": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   },
+   "land_ha": {
+    "limit": {
+     "value": null,
+     "evidence": "unknown"
+    },
+    "baseline": {
+     "value": null,
+     "evidence": "unknown"
+    }
+   }
+  },
+  "jobs_per_project": {
+   "value": null,
+   "evidence": "unknown"
+  }
+ }
+]

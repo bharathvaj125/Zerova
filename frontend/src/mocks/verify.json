@@ -1,6 +1,7 @@
 {
   "site_id": "demo-site-a",
   "name": "Demo Site A",
+  "district": "Rangareddy",
   "land": {
     "zoning": "industrial",
     "ownership": "government",
@@ -33,12 +34,14 @@
       "evidence": "simulated",
       "source_id": null
     },
+    "reservoir_name": "Demo Reservoir 1",
     "stp_km": {
       "value": 6.0,
       "unit": "km",
       "evidence": "simulated",
       "source_id": null
     },
+    "stp_name": "Demo STP 1",
     "treated_surplus_mld": {
       "value": 1.2,
       "unit": "MLD",
@@ -60,6 +63,7 @@
       "evidence": "simulated",
       "source_id": null
     },
+    "substation_name": null,
     "district_generation_mw": {
       "value": null,
       "unit": "MW",

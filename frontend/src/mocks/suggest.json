@@ -1,0 +1,542 @@
+{
+  "simulation": {
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "demo-site-a",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "custom",
+      "pue_annual": 1.4,
+      "pue_peak": 1.4,
+      "wue": 0.8,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 490559.99999999994,
+      "peak_mw": 70.0,
+      "carbon_t": 331128.0,
+      "site_water_m3": 280320.0,
+      "site_water_mld": 0.768,
+      "freshwater_mld": 0.768,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 1177343.9999999998,
+      "generation_water_mld": 3.2255999999999996,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 750.5567999999998
+    },
+    "checks": [
+      {
+        "resource": "grid_mw",
+        "limit": {
+          "value": 400.0,
+          "unit": "MW",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "baseline": {
+          "value": 310.0,
+          "unit": "MW",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "after": {
+          "value": 380.0,
+          "unit": "MW",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "pressure_before": 0.775,
+        "pressure_after": 0.95,
+        "status": "warning",
+        "score": 37.50000000000001
+      },
+      {
+        "resource": "freshwater_mld",
+        "limit": {
+          "value": 2.0,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "baseline": {
+          "value": 1.5,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "after": {
+          "value": 2.268,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "pressure_before": 0.75,
+        "pressure_after": 1.134,
+        "status": "breach",
+        "score": 9.90000000000001
+      },
+      {
+        "resource": "reclaimed_mld",
+        "limit": {
+          "value": 1.0,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "baseline": {
+          "value": 0.1,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "after": {
+          "value": 0.1,
+          "unit": "MLD",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "pressure_before": 0.1,
+        "pressure_after": 0.1,
+        "status": "ok",
+        "score": 100.0
+      },
+      {
+        "resource": "land_ha",
+        "limit": {
+          "value": 500.0,
+          "unit": "ha",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "baseline": {
+          "value": 300.0,
+          "unit": "ha",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "after": {
+          "value": 310.11715,
+          "unit": "ha",
+          "evidence": "simulated",
+          "source_id": null
+        },
+        "pressure_before": 0.6,
+        "pressure_after": 0.6202343,
+        "status": "ok",
+        "score": 83.96876
+      }
+    ],
+    "binding": "freshwater_mld",
+    "score": 9.9,
+    "verdict": "reject",
+    "headroom_mw": {
+      "value": 64.29,
+      "unit": "MW IT",
+      "evidence": "simulated",
+      "source_id": null
+    },
+    "jobs": {
+      "value": null,
+      "unit": "jobs",
+      "evidence": "unknown",
+      "source_id": null
+    },
+    "people_equivalent": 5689,
+    "notes": [
+      "Regional limits are simulated for the demo; confirm with the utility before any decision."
+    ]
+  },
+  "options": [
+    {
+      "label": "Switch cooling to Liquid (closed loop)",
+      "changes": [
+        "Switch cooling to Liquid (closed loop)"
+      ],
+      "proposal": {
+        "region_id": "tg-rangareddy",
+        "site_id": "demo-site-a",
+        "dc_type": "ai",
+        "it_mw": 50.0,
+        "utilization": 0.8,
+        "cooling": "liquid",
+        "pue_annual": 1.15,
+        "pue_peak": 1.25,
+        "wue": 0.1,
+        "reclaimed_share": 0.0,
+        "campus_acres": 25.0,
+        "start_year": 2027,
+        "phases": 1
+      },
+      "checks": [
+        {
+          "resource": "grid_mw",
+          "limit": {
+            "value": 400.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 310.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 372.5,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.775,
+          "pressure_after": 0.93125,
+          "status": "warning",
+          "score": 40.3125
+        },
+        {
+          "resource": "freshwater_mld",
+          "limit": {
+            "value": 2.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 1.5,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 1.596,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.75,
+          "pressure_after": 0.798,
+          "status": "ok",
+          "score": 60.266666666666666
+        },
+        {
+          "resource": "reclaimed_mld",
+          "limit": {
+            "value": 1.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 0.1,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 0.1,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.1,
+          "pressure_after": 0.1,
+          "status": "ok",
+          "score": 100.0
+        },
+        {
+          "resource": "land_ha",
+          "limit": {
+            "value": 500.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 300.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 310.11715,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.6,
+          "pressure_after": 0.6202343,
+          "status": "ok",
+          "score": 83.96876
+        }
+      ],
+      "score": 40.3,
+      "verdict": "conditional",
+      "change_cost": 1,
+      "ai_explanation": "Switch cooling to Liquid (closed loop). With this change the proposal can be approved with conditions (score 40/100): grid power at 93.1% of its limit, freshwater at 79.8% of its limit, treated water at 10.0% of its limit, land at 62.0% of its limit."
+    },
+    {
+      "label": "Build in 2 phases (half the capacity first)",
+      "changes": [
+        "Build in 2 phases (half the capacity first)"
+      ],
+      "proposal": {
+        "region_id": "tg-rangareddy",
+        "site_id": "demo-site-a",
+        "dc_type": "ai",
+        "it_mw": 50.0,
+        "utilization": 0.8,
+        "cooling": "custom",
+        "pue_annual": 1.4,
+        "pue_peak": 1.4,
+        "wue": 0.8,
+        "reclaimed_share": 0.0,
+        "campus_acres": 25.0,
+        "start_year": 2027,
+        "phases": 2
+      },
+      "checks": [
+        {
+          "resource": "grid_mw",
+          "limit": {
+            "value": 400.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 310.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 345.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.775,
+          "pressure_after": 0.8625,
+          "status": "warning",
+          "score": 50.625
+        },
+        {
+          "resource": "freshwater_mld",
+          "limit": {
+            "value": 2.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 1.5,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 1.884,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.75,
+          "pressure_after": 0.942,
+          "status": "warning",
+          "score": 38.70000000000001
+        },
+        {
+          "resource": "reclaimed_mld",
+          "limit": {
+            "value": 1.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 0.1,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 0.1,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.1,
+          "pressure_after": 0.1,
+          "status": "ok",
+          "score": 100.0
+        },
+        {
+          "resource": "land_ha",
+          "limit": {
+            "value": 500.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 300.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 310.11715,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.6,
+          "pressure_after": 0.6202343,
+          "status": "ok",
+          "score": 83.96876
+        }
+      ],
+      "score": 38.7,
+      "verdict": "conditional",
+      "change_cost": 1,
+      "ai_explanation": "Build in 2 phases (half the capacity first). With this change the proposal can be approved with conditions (score 39/100): grid power at 86.2% of its limit, freshwater at 94.2% of its limit, treated water at 10.0% of its limit, land at 62.0% of its limit."
+    },
+    {
+      "label": "Use 100% treated wastewater for cooling",
+      "changes": [
+        "Use 100% treated wastewater for cooling"
+      ],
+      "proposal": {
+        "region_id": "tg-rangareddy",
+        "site_id": "demo-site-a",
+        "dc_type": "ai",
+        "it_mw": 50.0,
+        "utilization": 0.8,
+        "cooling": "custom",
+        "pue_annual": 1.4,
+        "pue_peak": 1.4,
+        "wue": 0.8,
+        "reclaimed_share": 1.0,
+        "campus_acres": 25.0,
+        "start_year": 2027,
+        "phases": 1
+      },
+      "checks": [
+        {
+          "resource": "grid_mw",
+          "limit": {
+            "value": 400.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 310.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 380.0,
+            "unit": "MW",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.775,
+          "pressure_after": 0.95,
+          "status": "warning",
+          "score": 37.50000000000001
+        },
+        {
+          "resource": "freshwater_mld",
+          "limit": {
+            "value": 2.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 1.5,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 1.5,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.75,
+          "pressure_after": 0.75,
+          "status": "ok",
+          "score": 66.66666666666667
+        },
+        {
+          "resource": "reclaimed_mld",
+          "limit": {
+            "value": 1.0,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 0.1,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 0.868,
+            "unit": "MLD",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.1,
+          "pressure_after": 0.868,
+          "status": "warning",
+          "score": 49.800000000000004
+        },
+        {
+          "resource": "land_ha",
+          "limit": {
+            "value": 500.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "baseline": {
+            "value": 300.0,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "after": {
+            "value": 310.11715,
+            "unit": "ha",
+            "evidence": "simulated",
+            "source_id": null
+          },
+          "pressure_before": 0.6,
+          "pressure_after": 0.6202343,
+          "status": "ok",
+          "score": 83.96876
+        }
+      ],
+      "score": 37.5,
+      "verdict": "conditional",
+      "change_cost": 1,
+      "ai_explanation": "Use 100% treated wastewater for cooling. With this change the proposal can be approved with conditions (score 38/100): grid power at 95.0% of its limit, freshwater at 75.0% of its limit, treated water at 86.8% of its limit, land at 62.0% of its limit."
+    }
+  ],
+  "advice": {
+    "text": "The proposal would push freshwater past its limit (score 10/100, reject). Best option: switch cooling to liquid (closed loop), which brings the score to 40/100 (conditional). Limits shown are simulated for the demo; confirm grid and water allocations with TSTRANSCO and HMWSSB before approval.",
+    "source": "template",
+    "model": null
+  }
+}

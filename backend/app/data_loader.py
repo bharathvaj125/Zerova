@@ -20,9 +20,20 @@ def list_regions() -> list[dict]:
     return load("regions.json")
 
 
+# Old demo service-area ids -> the real districts they are attached to
+ALIASES = {"hyd-south": "tg-rangareddy", "hyd-north": "tg-medchal",
+           "west-cluster": "tg-sangareddy", "east-cluster": "tg-yadadri-bhongiri"}
+
+
 def get_region(region_id: str) -> dict:
-    for r in list_regions():
-        if r["id"] == region_id:
+    regions = list_regions()
+    for rid in (region_id, ALIASES.get(region_id)):
+        for r in regions:
+            if r["id"] == rid:
+                return r
+    reverse = {v: k for k, v in ALIASES.items()}
+    for r in regions:  # demo mode: real id requested but only demo regions loaded
+        if r["id"] == reverse.get(region_id):
             return r
     raise KeyError(f"Unknown region_id: {region_id}")
 

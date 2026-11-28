@@ -97,7 +97,9 @@ class WaterCheck(BaseModel):
     groundwater: Literal["safe", "semi_critical", "critical", "over_exploited", "unknown"]
     groundwater_stage_pct: Num
     reservoir_km: Num
+    reservoir_name: Optional[str] = None
     stp_km: Num
+    stp_name: Optional[str] = None
     treated_surplus_mld: Num
     bulk_supply: Literal["available", "to_confirm", "unknown"]
 
@@ -105,6 +107,7 @@ class WaterCheck(BaseModel):
 class PowerCheck(BaseModel):
     substation_km: Num
     substation_kv: Num
+    substation_name: Optional[str] = None
     district_generation_mw: Num
     connection: Literal["likely", "to_confirm", "unknown"]
     grid_factor: Num

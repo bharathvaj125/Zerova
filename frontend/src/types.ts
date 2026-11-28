@@ -94,7 +94,9 @@ export interface WaterCheck {
   groundwater: "safe" | "semi_critical" | "critical" | "over_exploited" | "unknown";
   groundwater_stage_pct: Num;
   reservoir_km: Num;
+  reservoir_name?: string | null;
   stp_km: Num;
+  stp_name?: string | null;
   treated_surplus_mld: Num;
   bulk_supply: "available" | "to_confirm" | "unknown";
 }
@@ -102,6 +104,7 @@ export interface WaterCheck {
 export interface PowerCheck {
   substation_km: Num;
   substation_kv: Num;
+  substation_name?: string | null;
   district_generation_mw: Num;
   connection: "likely" | "to_confirm" | "unknown";
   grid_factor: Num;
@@ -138,6 +141,8 @@ export interface Projection {
   years: number[];
   growth: "low" | "base" | "high";
   series: Record<Resource, (number | null)[]>;
+  p10: Record<Resource, (number | null)[]>;
+  p90: Record<Resource, (number | null)[]>;
   first: Record<Resource, { warning: number | null; breach: number | null; unknown: boolean }>;
   evidence: Evidence;
   note: string;
@@ -160,11 +165,27 @@ export interface PublicView {
   region_id: string;
   name: string;
   district: string | null;
-  projects: { name: string; status: string; it_mw: number | null; jobs: number | null; evidence: Evidence; people_equivalent?: number }[];
+  pilot: boolean;
+  jobs_disclosed: number | null;
+  groundwater_stage_pct: Num | null;
+  projects: {
+    name: string; operator?: string | null; status: string; it_mw: number | null; jobs: number | null;
+    investment_cr?: number | null; evidence: Evidence; source_url?: string | null; people_equivalent?: number;
+  }[];
   resources: Record<Resource, { used: number | null; limit: number | null; pressure: number | null; status: Status; evidence: Evidence }>;
   litres_per_person_per_day: number;
   note: string;
 }
+
+export interface Suggestion {
+  simulation: SimulateResult;
+  options: FixOption[];
+  advice: { text: string; source: "ai" | "template"; model: string | null };
+}
+
+export type LayerName =
+  | "districts" | "telangana" | "sites" | "datacentres" | "substations" | "power_plants"
+  | "power_lines" | "reservoirs" | "stp" | "industrial_areas";
 
 export type FeatureCollection = {
   type: "FeatureCollection";

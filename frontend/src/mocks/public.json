@@ -1,23 +1,9 @@
 {
-  "region_id": "hyd-south",
-  "name": "Hyderabad South service area",
-  "district": "Demo District South",
-  "projects": [
-    {
-      "name": "Demo Facility 1",
-      "status": "operating",
-      "it_mw": 60,
-      "jobs": null,
-      "evidence": "simulated"
-    },
-    {
-      "name": "Demo Facility 2",
-      "status": "under_construction",
-      "it_mw": 100,
-      "jobs": null,
-      "evidence": "simulated"
-    }
-  ],
+  "region_id": "tg-rangareddy",
+  "name": "Rangareddy pilot service area",
+  "district": "Rangareddy",
+  "pilot": true,
+  "projects": [],
   "resources": {
     "grid_mw": {
       "used": 310,
@@ -48,6 +34,11 @@
       "evidence": "simulated"
     }
   },
+  "groundwater_stage_pct": {
+    "value": null,
+    "evidence": "unknown"
+  },
+  "jobs_disclosed": null,
   "litres_per_person_per_day": 135,
-  "note": "Demo limits are simulated. Jobs shown only where disclosed."
+  "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."
 }

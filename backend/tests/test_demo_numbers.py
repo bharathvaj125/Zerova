@@ -7,7 +7,7 @@ from app.engine.pressure import resource_score, status
 from app.engine.simulate import simulate
 from app.schemas import Proposal
 
-DEMO = Proposal(region_id="hyd-south", it_mw=50, utilization=0.8, cooling="custom", pue_annual=1.4,
+DEMO = Proposal(region_id="tg-rangareddy", it_mw=50, utilization=0.8, cooling="custom", pue_annual=1.4,
                 pue_peak=1.4, wue=0.8, campus_acres=25)
 
 
@@ -71,11 +71,11 @@ def test_score_points():
 
 def test_negative_input_rejected():
     with pytest.raises(ValueError):
-        Proposal(region_id="hyd-south", it_mw=-5, utilization=0.8, pue_annual=1.4, pue_peak=1.4, wue=0.8, campus_acres=25)
+        Proposal(region_id="tg-rangareddy", it_mw=-5, utilization=0.8, pue_annual=1.4, pue_peak=1.4, wue=0.8, campus_acres=25)
 
 
 def test_unknown_limit_stays_unknown():
-    r = simulate(DEMO.model_copy(update={"region_id": "east-cluster"}))
+    r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")
     assert grid.status == "unknown" and grid.score is None
     assert r.verdict in ("reject", "unconfirmed")
