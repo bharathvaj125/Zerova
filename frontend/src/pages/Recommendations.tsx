@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
+import { useUser } from "../context/auth";
 import { useLocation, Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
@@ -87,7 +88,7 @@ export default function Recommendations() {
         <Card title="Recommendations could not be loaded" className="border-rose-200">
           <p className="text-sm text-rose-800">{error}</p>
           <p className="mt-2 text-sm text-muted">Check the connection and return to your requirements before trying again.</p>
-          <Link to="/company" className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-[#0f5859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Edit requirements</Link>
+          <Link to="/company" className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Edit requirements</Link>
         </Card>
       )}
 
@@ -353,24 +354,19 @@ function FitBreakdown({ site }: { site: SiteVerification }) {
 
 function SendToAuthority({ site }: { site: SiteVerification }) {
   const [open, setOpen] = useState(false);
-  const [company, setCompany] = useState("");
+  const user = useUser();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Application | null>(null);
   const [error, setError] = useState<string | null>(null);
   const canSend = site.group !== "excluded" && site.proposal !== null;
-  const inputId = `company-${site.site_id}`;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!site.proposal) return;
-    if (company.trim().length < 2) {
-      setError("Enter your company name.");
-      return;
-    }
     setSending(true);
     setError(null);
     try {
-      setSent(await api.submitApplication(company.trim(), site.proposal, site.site_id));
+      setSent(await api.submitApplication(site.proposal, site.site_id));
     } catch (err) {
       setError(`The application was not sent. ${err instanceof Error ? err.message : "Try again."}`);
     } finally {
@@ -392,7 +388,7 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
             type="button"
             disabled={!canSend}
             onClick={() => setOpen(true)}
-            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f5859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             Send to Authority
           </button>
@@ -409,18 +405,9 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
 
       {!sent && open && (
         <form onSubmit={submit} noValidate className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <label htmlFor={inputId} className="block text-sm font-semibold text-ink">Company name</label>
-          <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
-            <input
-              id={inputId}
-              type="text"
-              maxLength={120}
-              autoFocus
-              value={company}
-              onChange={(event) => { setCompany(event.target.value); setError(null); }}
-              className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-            />
-            <button type="submit" disabled={sending} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-[#0f5859] disabled:opacity-60">
+          <p className="text-sm text-ink">Send this site and design as <strong>{user.organisation}</strong>? The authority will see it. Other companies and the public will not, unless the authority takes it up.</p>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+            <button type="submit" disabled={sending} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
               {sending ? "Sending…" : "Submit application"}
             </button>
             <button type="button" onClick={() => { setOpen(false); setError(null); }} className="min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-ink">
@@ -434,7 +421,7 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
       {sent && (
         <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900" role="status">
           {USE_MOCK ? "Mock mode: nothing was saved. " : `Sent to the authority as ${sent.id}. `}
-          <Link to="/applications" className="font-semibold underline">View applications</Link>
+          <Link to="/applications" className="font-semibold underline">Follow it in My requests</Link>
         </p>
       )}
 

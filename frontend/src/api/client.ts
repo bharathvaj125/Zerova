@@ -1,7 +1,9 @@
 // The ONLY place the frontend talks to the backend.
 // Mock mode (default) serves src/mocks/*.json so every page works before the backend is running.
 // Real API: create frontend/.env.local with  VITE_USE_MOCK=false  and run the backend on :8000.
+import { getSession, setSession } from "../lib/session";
 import type {
+  DemoAccount, Session, SignUpRequest, User,
   Application, FeatureCollection, FixOption, Footprint, LayerName, Nearby, PointCheck, Projection, Proposal, PublicView,
   Requirements, SimulateResult, SiteVerification, Suggestion,
 } from "../types";
@@ -21,13 +23,26 @@ async function mock<T>(name: string): Promise<T> {
   return structuredClone(data) as T;
 }
 
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 async function http<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!res.ok) throw new Error(`${method} ${path} failed: ${res.status}`);
+  const token = getSession()?.token;
+  const headers: Record<string, string> = {};
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(`${BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  if (!res.ok) {
+    const detail = await res.json().then((d: { detail?: unknown }) => d.detail).catch(() => null);
+    // an expired or unknown session signs the visitor out; a wrong password on the sign-in form does not
+    if (res.status === 401 && token && path !== "/auth/signin") setSession(null, "expired");
+    throw new ApiError(typeof detail === "string" ? detail : `${method} ${path} failed: ${res.status}`, res.status);
+  }
   return res.json() as Promise<T>;
 }
 
@@ -35,6 +50,10 @@ const call = <T,>(mockName: string, method: string, path: string, body?: unknown
   USE_MOCK ? mock<T>(mockName) : http<T>(method, path, body);
 
 export const api = {
+  signIn: (username: string, password: string) => http<Session>("POST", "/auth/signin", { username, password }),
+  signUp: (body: SignUpRequest) => http<Session>("POST", "/auth/signup", body),
+  me: () => http<User>("GET", "/auth/me"),
+  demoAccounts: () => http<DemoAccount[]>("GET", "/auth/demo-accounts"),
   presets: () => call<Record<string, unknown>>("presets", "GET", "/presets"),
   regions: () => call<Record<string, unknown>[]>("regions", "GET", "/regions"),
   facilities: () => call<Record<string, unknown>[]>("facilities", "GET", "/facilities"),
@@ -54,8 +73,9 @@ export const api = {
     call<Projection>("projection", "POST", "/projection", { proposal: p, growth }),
   applications: () => call<Application[]>("applications", "GET", "/applications"),
   application: (id: string) => call<Application>("application", "GET", `/applications/${id}`),
-  submitApplication: (company: string, proposal: Proposal, siteId?: string) =>
-    call<Application>("application", "POST", "/applications", { company, proposal, site_id: siteId }),
+  /** The company name comes from the signed-in account. */
+  submitApplication: (proposal: Proposal, siteId?: string) =>
+    call<Application>("application", "POST", "/applications", { proposal, site_id: siteId }),
   /** Pass `proposal` when approving a modified design (an applied fix); it replaces the submitted one. */
   decideApplication: (id: string, status: Application["status"], conditions: string[] = [], proposal?: Proposal) =>
     call<Application>("application", "PATCH", `/applications/${id}`, { status, conditions, proposal }),

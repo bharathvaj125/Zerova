@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import { api, DEMO_PROPOSAL, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
+import { useUser } from "../context/auth";
 import {
   Card, EvidenceBadge, Gauge, PageHeader, StatusBadge, VerdictBadge,
 } from "../components/ui";
@@ -711,8 +712,8 @@ function TimelinePanel({
 // ---------------------------------------------------------------------------
 
 function AppSelector({
-  apps, selectedId, onSelect,
-}: { apps: Application[]; selectedId: string | null; onSelect: (id: string) => void }) {
+  apps, selectedId, onSelect, title,
+}: { apps: Application[]; selectedId: string | null; onSelect: (id: string) => void; title: string }) {
   const STATUS_COLOUR: Record<Application["status"], string> = {
     submitted:    "bg-blue-100 text-blue-800",
     under_review: "bg-purple-100 text-purple-800",
@@ -721,7 +722,8 @@ function AppSelector({
     rejected:     "bg-red-100 text-red-800",
   };
   return (
-    <Card title="Applications">
+    <Card title={title}>
+      {apps.length === 0 && <p className="text-sm text-gray-500">No requests yet. You can still test any location.</p>}
       <ul className="divide-y divide-black/5">
         {apps.map((a) => (
           <li key={a.id}>
@@ -831,6 +833,9 @@ function DecisionButtons({
 // ---------------------------------------------------------------------------
 
 export default function AuthoritySim() {
+  const isAuthority = useUser().role === "authority";
+  const pageName = isAuthority ? "Authority impact simulator" : "3D impact preview";
+
   // ── Application list ──────────────────────────────────────────────────────
   const appList = useApi<Application[]>(() => api.applications(), []);
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
@@ -1040,7 +1045,7 @@ export default function AuthoritySim() {
   if (appList.loading) {
     return (
       <div>
-        <PageHeader title="Authority impact simulator" />
+        <PageHeader title={pageName} />
         <p className="text-sm text-gray-400">Loading applications…</p>
       </div>
     );
@@ -1048,7 +1053,7 @@ export default function AuthoritySim() {
   if (appList.error) {
     return (
       <div>
-        <PageHeader title="Authority impact simulator" />
+        <PageHeader title={pageName} />
         <p className="text-sm text-red-500">Could not load applications: {appList.error}</p>
       </div>
     );
@@ -1068,9 +1073,11 @@ export default function AuthoritySim() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Authority impact simulator">
+      <PageHeader title={pageName}>
         <p className="text-sm text-muted">
-          Select an application, or click any location, to see the impact of a data centre there.
+          {isAuthority
+            ? "Select a request, or click any location, to see the impact of a data centre there."
+            : "See your own request, or click any location, to preview the impact. Only the authority can decide."}
         </p>
       </PageHeader>
 
@@ -1086,7 +1093,7 @@ export default function AuthoritySim() {
             {picking ? "Cancel location picking" : "📍 Test any location"}
           </button>
           {pickError && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">{pickError}</p>}
-          <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} />
+          <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} title={isAuthority ? "Requests" : "Your requests"} />
         </div>
 
         {/* Map: view buttons and explanation sit above it, so nothing covers the picture */}
@@ -1317,7 +1324,14 @@ export default function AuthoritySim() {
               </Card>
 
               <Card title="Authority decision">
-                {!whatIf && selectedApp ? (
+                {!whatIf && selectedApp && !isAuthority ? (
+                  <div className="text-sm text-gray-600">
+                    <p>Status: <strong className="capitalize">{selectedApp.status.replace("_", " ")}</strong>. Only the authority can decide.</p>
+                    {selectedApp.conditions.length > 0 && (
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">{selectedApp.conditions.map((c) => <li key={c}>{c}</li>)}</ul>
+                    )}
+                  </div>
+                ) : !whatIf && selectedApp ? (
                   <DecisionButtons
                     key={selectedApp.id}
                     appId={selectedApp.id}
@@ -1330,8 +1344,8 @@ export default function AuthoritySim() {
                   />
                 ) : (
                   <p className="text-xs text-gray-500">
-                    This is a preview, not an application, so there is nothing to approve.{" "}
-                    <Link to="/recommendations" className="font-semibold text-teal-700 underline">A company applies from its recommendations.</Link>
+                    This is a preview, not a request, so there is nothing to approve.{" "}
+                    {isAuthority ? "A request appears here when a company sends one." : <Link to="/recommendations" className="font-semibold text-teal-700 underline">Send a site from your recommendations.</Link>}
                   </p>
                 )}
                 {r.verdict !== "approve" && (

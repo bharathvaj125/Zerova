@@ -2,6 +2,7 @@
   {
     "id": "APP-001",
     "company": "Demo Company A",
+    "owner": "democo-a",
     "site_id": "demo-site-a",
     "proposal": {
       "region_id": "tg-rangareddy",
@@ -29,6 +30,7 @@
   {
     "id": "APP-006",
     "company": "Demo Company F",
+    "owner": null,
     "site_id": "tg-maheshwaram",
     "proposal": {
       "region_id": "tg-rangareddy",
@@ -56,6 +58,7 @@
   {
     "id": "APP-003",
     "company": "Demo Company C",
+    "owner": "democo-c",
     "site_id": "tg-chandanvelly",
     "proposal": {
       "region_id": "tg-rangareddy",
@@ -83,6 +86,7 @@
   {
     "id": "APP-002",
     "company": "Demo Company B",
+    "owner": null,
     "site_id": "demo-site-b",
     "proposal": {
       "region_id": "tg-medchal",
@@ -112,6 +116,7 @@
   {
     "id": "APP-004",
     "company": "Demo Company D",
+    "owner": null,
     "site_id": "demo-site-c",
     "proposal": {
       "region_id": "tg-sangareddy",
@@ -142,6 +147,7 @@
   {
     "id": "APP-005",
     "company": "Demo Company E",
+    "owner": null,
     "site_id": "demo-site-d",
     "proposal": {
       "region_id": "tg-yadadri-bhongiri",

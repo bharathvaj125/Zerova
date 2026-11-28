@@ -112,8 +112,7 @@ export default function Glossary() {
       setFbSent(true);
       setFbMsg("");
     } catch {
-      // Fallback local acknowledgement if offline
-      setFbSent(true);
+      window.alert("Your note could not be sent. Please try again.");
     } finally {
       setFbSending(false);
     }

@@ -2,10 +2,10 @@
 import os
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import store
+from . import auth, store
 from .constants import COOLING_PRESETS, DC_TYPE_PRESETS, FACTORS, LITRES_PER_PERSON_PER_DAY
 from .data_loader import get_region, get_site, list_regions, list_sites, load
 from .engine.footprint import footprint
@@ -19,13 +19,19 @@ from .engine.simulate import simulate
 from .engine.suggest_ai import advise, ai_enabled
 from .engine.verify import groundwater_category, nearby, region_at, route_for_site, verify_point, verify_site
 from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
-                      ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
+                      ProjectionRequest, Proposal, Requirements, Session, SignIn, SignUp, SimulateResult,
+                      SiteVerification, User)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.11.0")
+app = FastAPI(title="Zerova API", version="1.0.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
+auth.seed()
+
+# who may call what (see auth.py)
+PLANNERS = Depends(auth.require("company", "authority"))
+PUBLIC_STATUSES = ("under_review", "approved", "conditional")
 
 LAYERS = {"districts", "telangana", "substations", "power_plants", "power_lines", "reservoirs", "stp",
           "industrial_areas"}
@@ -34,6 +40,33 @@ LAYERS = {"districts", "telangana", "substations", "power_plants", "power_lines"
 @app.get("/api/health")
 def health():
     return {"ok": True, "ai": ai_enabled()}
+
+
+@app.post("/api/auth/signin", response_model=Session)
+def post_signin(body: SignIn):
+    user = auth.sign_in(body.username, body.password)
+    return {"token": auth.issue_token(user), "user": user}
+
+
+@app.post("/api/auth/signup", response_model=Session)
+def post_signup(body: SignUp):
+    if body.district_id:
+        try:
+            get_region(body.district_id)
+        except KeyError:
+            raise HTTPException(422, "Unknown district")
+    user = auth.sign_up(body)
+    return {"token": auth.issue_token(user), "user": user}
+
+
+@app.get("/api/auth/me", response_model=User)
+def get_me(user: User = Depends(auth.current_user)):
+    return user
+
+
+@app.get("/api/auth/demo-accounts")
+def get_demo_accounts():
+    return auth.demo_accounts()
 
 
 @app.get("/api/presets")
@@ -92,12 +125,12 @@ def post_footprint(p: Proposal):
     return footprint(p)
 
 
-@app.post("/api/recommend", response_model=list[SiteVerification])
+@app.post("/api/recommend", response_model=list[SiteVerification], dependencies=[PLANNERS])
 def post_recommend(req: Requirements):
     return recommend(req, region_of=_region_lookup())
 
 
-@app.get("/api/sites/{site_id}/verify")
+@app.get("/api/sites/{site_id}/verify", dependencies=[PLANNERS])
 def get_verify(site_id: str):
     try:
         site = get_site(site_id)
@@ -108,7 +141,7 @@ def get_verify(site_id: str):
             "land": land, "water": water, "power": power}
 
 
-@app.get("/api/verify-point")
+@app.get("/api/verify-point", dependencies=[PLANNERS])
 def get_verify_point(lat: float, lon: float):
     """Water and power screening for any clicked point. The land there is not verified."""
     region_id = region_at(lon, lat)
@@ -121,7 +154,7 @@ def get_verify_point(lat: float, lon: float):
             "land": land, "water": water, "power": power, "nearby": nearby(lon, lat)}
 
 
-@app.get("/api/sites/{site_id}/nearby")
+@app.get("/api/sites/{site_id}/nearby", dependencies=[PLANNERS])
 def get_site_nearby(site_id: str):
     try:
         site = get_site(site_id)
@@ -153,20 +186,20 @@ def _check_region(p: Proposal):
         raise HTTPException(404, f"Unknown region_id '{p.region_id}'")
 
 
-@app.post("/api/simulate", response_model=SimulateResult)
+@app.post("/api/simulate", response_model=SimulateResult, dependencies=[PLANNERS])
 def post_simulate(p: Proposal, include_pending: bool = False):
     _check_region(p)
     return simulate(p, include_pending=include_pending, land_route=route_for_site(p.site_id),
                     region_of=_region_lookup(p))
 
 
-@app.post("/api/optimise", response_model=list[FixOption])
+@app.post("/api/optimise", response_model=list[FixOption], dependencies=[PLANNERS])
 def post_optimise(p: Proposal):
     _check_region(p)
     return optimise(p, region_of=_region_lookup(p), land_route=route_for_site(p.site_id))
 
 
-@app.post("/api/suggest")
+@app.post("/api/suggest", dependencies=[PLANNERS])
 def post_suggest(p: Proposal):
     """Fix options plus AI-written advice for the authority (template text when AI is off)."""
     _check_region(p)
@@ -177,43 +210,49 @@ def post_suggest(p: Proposal):
     return {"simulation": sim, "options": options, "advice": advise(sim, options)}
 
 
-@app.post("/api/projection")
+@app.post("/api/projection", dependencies=[PLANNERS])
 def post_projection(req: ProjectionRequest):
     _check_region(req.proposal)
     return projection(req.proposal, req.growth, region_of=_region_lookup(req.proposal))
 
 
-@app.post("/api/sensitivity")
+@app.post("/api/sensitivity", dependencies=[PLANNERS])
 def post_sensitivity(p: Proposal):
     return sensitivity(p)
 
 
+def _may_see(a: Application, user: User) -> bool:
+    return user.role == "authority" or (user.role == "company" and a.owner == user.username)
+
+
 @app.get("/api/applications", response_model=list[Application])
-def list_applications():
-    return store.list_applications()
+def list_applications(user: User = Depends(auth.require("company", "authority"))):
+    return [a for a in store.list_applications() if _may_see(a, user)]
 
 
 @app.get("/api/applications/{app_id}", response_model=Application)
-def get_application(app_id: str):
+def get_application(app_id: str, user: User = Depends(auth.require("company", "authority"))):
     a = store.get_application(app_id)
-    if a is None:
+    # another company's request looks the same as one that does not exist
+    if a is None or not _may_see(a, user):
         raise HTTPException(404, "Unknown application")
     return a
 
 
 @app.post("/api/applications", response_model=Application)
-def create_application(body: ApplicationCreate):
+def create_application(body: ApplicationCreate, user: User = Depends(auth.require("company"))):
     _check_region(body.proposal)
     sim = simulate(body.proposal, land_route=route_for_site(body.site_id or body.proposal.site_id),
                    region_of=_region_lookup())
-    a = Application(id=store.next_id(), company=body.company, site_id=body.site_id, proposal=body.proposal,
-                    status="submitted", score=sim.score, verdict=sim.verdict,
+    a = Application(id=store.next_id(), company=user.organisation, owner=user.username, site_id=body.site_id,
+                    proposal=body.proposal, status="submitted", score=sim.score, verdict=sim.verdict,
                     submitted_at=datetime.now(timezone.utc).isoformat())
     return store.save_application(a)
 
 
 @app.patch("/api/applications/{app_id}", response_model=Application)
-def decide_application(app_id: str, body: ApplicationDecision):
+def decide_application(app_id: str, body: ApplicationDecision,
+                       user: User = Depends(auth.require("authority"))):
     a = store.get_application(app_id)
     if a is None:
         raise HTTPException(404, "Unknown application")
@@ -279,9 +318,10 @@ def public_view(region_id: str):
 
 
 @app.get("/api/analyst/summary")
-def analyst_summary():
+def analyst_summary(user: User = Depends(auth.current_user)):
     facs = load("facilities.json")
-    apps = store.list_applications()
+    # only the authority may know about requests it has not yet taken up
+    apps = [a for a in store.list_applications() if user.role == "authority" or a.status in PUBLIC_STATUSES]
     lookup = _region_lookup()
     rows = []
     for r in list_regions():

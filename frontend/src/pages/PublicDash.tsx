@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { useLanguage } from "../lib/i18n";
+import { useUser } from "../context/auth";
 import { Card, Chip, EvidenceBadge, Skeleton, StatTile, StatusBadge } from "../components/ui";
 import type { Evidence, Num, PublicView, Resource, Status } from "../types";
 
@@ -96,7 +97,8 @@ function getSources(data: PublicView) {
 
 export default function PublicDash() {
   const [params, setParams] = useSearchParams();
-  const districtId = params.get("district") ?? "tg-rangareddy";
+  const user = useUser();
+  const districtId = params.get("district") ?? user.district_id ?? "tg-rangareddy";
   const setDistrictId = (id: string) => setParams({ district: id }, { replace: true });
   const { language, setLanguage, t } = useLanguage();
   const { data: rawDistricts, loading: districtsLoading, error: districtsError } = useApi(() => api.regions());
@@ -357,7 +359,7 @@ function FeedbackForm({ district }: { district: string }) {
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
           />
           <div className="flex flex-wrap items-center gap-3">
-            <button type="submit" disabled={state === "sending" || !message.trim()} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-[#0f5859] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={state === "sending" || !message.trim()} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60">
               {t("public.send")}
             </button>
             <Link to="/glossary" className="text-sm text-brand hover:underline">{t("nav.help")}</Link>

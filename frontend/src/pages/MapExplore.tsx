@@ -7,6 +7,8 @@ import { FlyToInterpolator, WebMercatorViewport, type MapViewState, type Picking
 import Map from "react-map-gl/maplibre";
 import { api, DEMO_PROPOSAL, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
+import { useUser } from "../context/auth";
+import { canPlan } from "../lib/access";
 import { useElementWidth } from "../hooks/useElementWidth";
 import { describeRequirements, loadRequirements } from "../lib/requirements";
 import { PageHeader } from "../components/ui";
@@ -76,16 +78,19 @@ function keep(fc: FeatureCollection | null, everything: boolean, wanted: (p: Rec
 }
 
 export default function MapExplore() {
+  const role = useUser().role;
+  const planner = canPlan(role); // candidate sites and their checks are for companies and the authority
+  const modes = planner ? MODES : [...MODES].filter((m) => m.id === "impact" || m.id === "water" || m.id === "power").sort((a, b) => Number(b.id === "impact") - Number(a.id === "impact"));
   const [params] = useSearchParams();
-  const wantedSite = params.get("site");
+  const wantedSite = planner ? params.get("site") : null;
   // /map?view=water|power|land|impact opens that view directly
-  const wantedView = MODES.find((m) => m.id === params.get("view"))?.id;
-  const [mode, setMode] = useState<Mode>(wantedView ?? "sites");
+  const wantedView = modes.find((m) => m.id === params.get("view"))?.id;
+  const [mode, setMode] = useState<Mode>(wantedView ?? modes[0].id);
   const [selection, setSelection] = useState<Selection>(wantedSite ? { kind: "site", id: wantedSite } : null);
   const [viewState, setViewState] = useState<MapViewState>(STATE_VIEW);
   const [impactResource, setImpactResource] = useState<"worst" | Resource>("worst");
   const [show, setShow] = useState({
-    unsuitable: true, datacentres: false, reservoirs: true, stp: true,
+    unsuitable: true, datacentres: !planner, reservoirs: true, stp: true,
     lines: true, substations: true, plants: true, small: false, industrial: false,
   });
   const flip = (key: keyof typeof show) => setShow((s) => ({ ...s, [key]: !s[key] }));
@@ -96,7 +101,7 @@ export default function MapExplore() {
 
   // ---- data ----
   const [saved] = useState(loadRequirements);
-  const recs = useApi<SiteVerification[]>(() => api.recommend(saved ?? EXAMPLE_REQUIREMENTS), []);
+  const recs = useApi<SiteVerification[]>(() => (planner ? api.recommend(saved ?? EXAMPLE_REQUIREMENTS) : Promise.resolve([])), []);
   const summary = useApi(() => api.analystSummary(), []);
   const regions = useApi(() => api.regions(), []);
   const districts = useLayer("districts", true);
@@ -183,7 +188,7 @@ export default function MapExplore() {
 
   // frame whatever the visitor is looking at, whenever the view or the selection changes
   const selectedDistrictId = selection?.kind === "district" ? selection.id : null;
-  const ready = layoutWidth !== null && sites.length > 0 && districts !== null;
+  const ready = layoutWidth !== null && (!planner || sites.length > 0) && districts !== null;
   useEffect(() => {
     if (!ready) return;
     if (mode === "impact") {
@@ -261,7 +266,7 @@ export default function MapExplore() {
   const details = selectedSite ? (
     <SiteDetails site={selectedSite} nearby={nearby} loadingNearby={nearbyRequest.loading} />
   ) : selection?.kind === "district" && districtRows[selection.id] ? (
-    <DistrictDetails row={districtRows[selection.id]} />
+    <DistrictDetails row={districtRows[selection.id]} canOpenDistrict={role !== "company"} />
   ) : selection?.kind === "feature" ? (
     <FeatureDetails title={selection.title} properties={selection.properties} />
   ) : null;
@@ -308,9 +313,10 @@ export default function MapExplore() {
           <ul>
             <KeyRow swatch={CONNECTION_STYLE.reservoir.swatch} label="Reservoirs" checked={show.reservoirs} onToggle={() => flip("reservoirs")} />
             <KeyRow swatch={CONNECTION_STYLE.stp.swatch} label="Sewage treatment plants" checked={show.stp} onToggle={() => flip("stp")} />
+            <KeyRow swatch="bg-violet-500" label="Existing data centres" checked={show.datacentres} onToggle={() => flip("datacentres")} />
           </ul>
-          <ul className="mt-2"><KeyRow swatch="bg-white border-2 border-slate-900" label="Listed site" /></ul>
-          <p className="mt-3 text-xs text-gray-600">Click a district for its figures, or a site dot to draw its nearest water sources.</p>
+          {planner && <ul className="mt-2"><KeyRow swatch="bg-white border-2 border-slate-900" label="Listed site" /></ul>}
+          <p className="mt-3 text-xs text-gray-600">Click a district for its figures{planner ? ", or a site dot to draw its nearest water sources" : ""}.</p>
         </>
       )}
 
@@ -327,8 +333,11 @@ export default function MapExplore() {
           <ul>{KV_STYLE.map((s) => <KeyRow key={s.label} swatch={s.swatch} label={s.label} shape="rounded-sm" />)}</ul>
           <SectionTitle>Power plant fuel</SectionTitle>
           <ul>{Object.values(FUEL_STYLE).map((s) => <KeyRow key={s.label} swatch={s.swatch} label={s.label} />)}</ul>
-          <ul className="mt-2"><KeyRow swatch="bg-white border-2 border-slate-900" label="Listed site" /></ul>
-          <p className="mt-3 text-xs text-gray-600">Click a site dot to draw its nearest substation and power plant.</p>
+          <ul className="mt-2">
+            <KeyRow swatch="bg-violet-500" label="Existing data centres" checked={show.datacentres} onToggle={() => flip("datacentres")} />
+            {planner && <KeyRow swatch="bg-white border-2 border-slate-900" label="Listed site" />}
+          </ul>
+          {planner && <p className="mt-3 text-xs text-gray-600">Click a site dot to draw its nearest substation and power plant.</p>}
         </>
       )}
 
@@ -377,13 +386,13 @@ export default function MapExplore() {
   return (
     <div>
       <PageHeader title="3D regional map">
-        <p className="text-sm text-muted">Choose a question, then click a site or district. Drag to move, scroll to zoom, right-drag to tilt and turn.</p>
+        <p className="text-sm text-muted">Choose a question, then click {planner ? "a site or district" : "a district"}. Drag to move, scroll to zoom, right-drag to tilt and turn.</p>
       </PageHeader>
 
       {failed && <p className="mb-3 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-600">Map data unavailable: {failed}</p>}
 
       <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="Map view">
-        {MODES.map((m) => (
+        {modes.map((m) => (
           <button
             key={m.id}
             type="button"
@@ -437,7 +446,7 @@ export default function MapExplore() {
                 {(viewState.pitch ?? 0) > 5 ? "Flat" : "Tilt"}
               </button>
             </div>
-            {mode !== "impact" && (
+            {mode !== "impact" && planner && (
               <button type="button" onClick={() => { setSelection(null); fitSites(); }} className={controlButton}>All sites</button>
             )}
             <button type="button" onClick={() => { setSelection(null); wholeState(); }} className={controlButton}>Whole state</button>

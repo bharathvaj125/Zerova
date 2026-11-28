@@ -104,7 +104,7 @@ function ChoiceGroup<Value extends string>({
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
-              className="mt-1 h-4 w-4 accent-[#13696A]"
+              className="mt-1 h-4 w-4 accent-[#0f7a4f]"
             />
             <span className="min-w-0">
               <span className="block text-sm font-medium text-ink">{option.label}</span>
@@ -433,7 +433,7 @@ export default function CompanyWizard() {
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {step === STEPS.length - 1 ? "Find recommendations" : "Continue"}
               <span aria-hidden="true" className="ml-2">→</span>

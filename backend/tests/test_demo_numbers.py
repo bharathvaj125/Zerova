@@ -219,17 +219,16 @@ def test_recommendation_can_be_submitted_as_an_application(monkeypatch, tmp_path
     assert viable["proposal"]["site_id"] == viable["site_id"]
     body = {"company": "  Test Co  ", "site_id": viable["site_id"], "proposal": viable["proposal"]}
     made = client.post("/api/applications", json=body).json()
-    assert made["company"] == "Test Co" and made["status"] == "submitted"
+    assert made["company"] == "Demo Company A" and made["status"] == "submitted"
     # the application's screening matches what the company saw on the card
     assert (made["verdict"], made["score"]) == (viable["verdict"], viable["score"])
-    assert client.post("/api/applications", json={**body, "company": "   "}).status_code == 422
 
     def public_names():
         return [p["name"] for p in client.get("/api/public/tg-medchal").json()["projects"]]
 
-    assert "Test Co" not in public_names()  # private while only submitted
+    assert "Demo Company A" not in public_names()  # private while only submitted
     client.patch(f"/api/applications/{made['id']}", json={"status": "under_review"})
-    assert "Test Co" in public_names()
+    assert "Demo Company A" in public_names()
 
 
 def test_every_fix_card_gives_the_same_result_when_applied():

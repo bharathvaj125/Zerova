@@ -1,16 +1,29 @@
 @import "tailwindcss";
 
-/* Design tokens — Poojasri owns this file. Teal primary, ink text, status colours. */
+/* Design tokens, drawn from the Zerova logo: deep forest, emerald and lime, with a cyan accent. */
 @theme {
-  --color-brand: #13696a;
-  --color-brand-light: #eaf4f2;
-  --color-ink: #17262e;
-  --color-muted: #5b6b73;
+  --color-brand: #0f7a4f;
+  --color-brand-dark: #0a5c3b;
+  --color-brand-light: #e6f7ee;
+  --color-ink: #0e231a;
+  --color-muted: #51655c;
   --color-ok: #1f9d55;
   --color-warning: #d48806;
   --color-breach: #d64545;
   --color-unknown: #8a959b;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* pages written with Tailwind's teal follow the brand green */
+  --color-teal-50: #ecfdf3;
+  --color-teal-100: #d3f9e0;
+  --color-teal-200: #aaf0c6;
+  --color-teal-300: #6fe0a5;
+  --color-teal-400: #33c780;
+  --color-teal-500: #15a864;
+  --color-teal-600: #0f7a4f;
+  --color-teal-700: #0b6341;
+  --color-teal-800: #0a4f35;
+  --color-teal-900: #08402c;
 }
 
 html,
@@ -21,7 +34,7 @@ body,
 
 body {
   margin: 0;
-  background: #f6f9f9;
+  background: #f3f9f5;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

@@ -63,10 +63,10 @@ export function exploreLayers(input: LayerInput): Layer[] {
       data: input.districts as never,
       pickable: true,
       autoHighlight: true,
-      highlightColor: [19, 105, 106, 35],
+      highlightColor: [15, 122, 79, 35],
       getFillColor: (f: { properties: { region_id: string } }) =>
-        (f.properties.region_id === input.selectedDistrict ? [19, 105, 106, 40] : [19, 105, 106, 1]) as Rgba,
-      getLineColor: [19, 105, 106, 130],
+        (f.properties.region_id === input.selectedDistrict ? [15, 122, 79, 40] : [15, 122, 79, 1]) as Rgba,
+      getLineColor: [15, 122, 79, 130],
       lineWidthMinPixels: 1,
       updateTriggers: { getFillColor: input.selectedDistrict },
     }));

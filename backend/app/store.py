@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 
 from .data_loader import load
-from .schemas import Application
+from .schemas import Application, User
 
 DB_PATH = Path(os.environ.get("ZEROVA_DB", Path(__file__).resolve().parents[1] / "zerova.db"))
 _lock = threading.Lock()
@@ -19,6 +19,8 @@ def _conn() -> sqlite3.Connection:
     c = sqlite3.connect(DB_PATH, check_same_thread=False)
     c.execute("CREATE TABLE IF NOT EXISTS applications (id TEXT PRIMARY KEY, submitted_at TEXT, body TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT)")
+    c.execute("CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, body TEXT, password TEXT)")
+    c.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)")
     return c
 
 
@@ -62,3 +64,32 @@ def add_feedback(body: dict) -> int:
     with _lock, _conn() as c:
         c.execute("INSERT INTO feedback (body) VALUES (?)", (json.dumps(body),))
         return c.execute("SELECT COUNT(*) FROM feedback").fetchone()[0]
+
+
+def add_user(user: User, password_hash: str) -> None:
+    with _lock, _conn() as c:
+        c.execute("INSERT INTO users VALUES (?,?,?)", (user.username, user.model_dump_json(), password_hash))
+
+
+def get_user(username: str) -> tuple[User, str] | None:
+    with _lock, _conn() as c:
+        row = c.execute("SELECT body, password FROM users WHERE username=?", (username,)).fetchone()
+    return (User.model_validate_json(row[0]), row[1]) if row else None
+
+
+def organisation_taken(name: str) -> bool:
+    with _lock, _conn() as c:
+        rows = c.execute("SELECT body FROM users").fetchall()
+    wanted = name.strip().casefold()
+    return any((User.model_validate_json(r[0]).organisation or "").casefold() == wanted for r in rows)
+
+
+def setting(key: str, make) -> str:
+    """A stored value, created the first time it is asked for."""
+    with _lock, _conn() as c:
+        row = c.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        if row:
+            return row[0]
+        value = make()
+        c.execute("INSERT INTO settings VALUES (?,?)", (key, value))
+        return value

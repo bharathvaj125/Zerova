@@ -1,6 +1,7 @@
 {
   "id": "APP-007",
   "company": "Demo Company C",
+  "owner": "democo-c",
   "site_id": "demo-site-a",
   "proposal": {
     "region_id": "tg-rangareddy",
@@ -22,6 +23,6 @@
   "verdict": "reject",
   "conditions": [],
   "submitted_proposal": null,
-  "submitted_at": "2026-11-28T18:57:09.987015+00:00",
+  "submitted_at": "2026-11-28T19:18:23.675646+00:00",
   "evidence": "simulated"
 }

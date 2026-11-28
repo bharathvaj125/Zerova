@@ -1,7 +1,7 @@
 """API contract (Pydantic). Mirrors frontend/src/types.ts — change both together."""
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
 Evidence = Literal["reported", "estimated", "assumed", "simulated", "unknown"]
 Status = Literal["ok", "warning", "breach", "unknown"]
@@ -179,9 +179,41 @@ class ProjectionRequest(BaseModel):
     growth: Literal["low", "base", "high"] = "base"
 
 
+Role = Literal["company", "authority", "public", "analyst"]
+
+
+class User(BaseModel):
+    username: str
+    role: Role
+    name: str
+    organisation: Optional[str] = None
+    district_id: Optional[str] = None
+    demo: bool = False
+
+
+class SignIn(BaseModel):
+    username: str = Field(min_length=1, max_length=60)
+    password: str = Field(min_length=1, max_length=200)
+
+
+class SignUp(BaseModel):
+    role: Literal["company", "public"]  # authority and analyst accounts are not self-service
+    username: str = Field(min_length=3, max_length=40, pattern=r"^\s*[A-Za-z0-9._-]+\s*$")
+    password: str = Field(min_length=8, max_length=200)
+    name: str = Field(min_length=2, max_length=80)
+    organisation: Optional[str] = Field(default=None, max_length=120)
+    district_id: Optional[str] = None
+
+
+class Session(BaseModel):
+    token: str
+    user: User
+
+
 class Application(BaseModel):
     id: str
     company: str
+    owner: Optional[str] = None  # username of the company account that sent it
     site_id: Optional[str]
     proposal: Proposal
     status: Literal["submitted", "under_review", "approved", "conditional", "rejected"] = "submitted"
@@ -194,13 +226,7 @@ class Application(BaseModel):
 
 
 class ApplicationCreate(BaseModel):
-    company: str = Field(min_length=2, max_length=120)
-
-    @field_validator("company", mode="before")
-    @classmethod
-    def strip_company(cls, value):
-        return value.strip() if isinstance(value, str) else value
-
+    # the company name always comes from the signed-in account, never from the request
     site_id: Optional[str] = None
     proposal: Proposal
 

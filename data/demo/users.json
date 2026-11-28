@@ -1,0 +1,47 @@
+[
+  {
+    "role": "company",
+    "username": "democo-a",
+    "password": "zerova-democo-a-demo",
+    "name": "Priya",
+    "organisation": "Demo Company A",
+    "district_id": null,
+    "blurb": "Sends proposals; sees only its own"
+  },
+  {
+    "role": "company",
+    "username": "democo-c",
+    "password": "zerova-democo-c-demo",
+    "name": "Arjun",
+    "organisation": "Demo Company C",
+    "district_id": null,
+    "blurb": "A second company, to show privacy"
+  },
+  {
+    "role": "authority",
+    "username": "authority",
+    "password": "zerova-authority-demo",
+    "name": "Planning Officer",
+    "organisation": null,
+    "district_id": null,
+    "blurb": "Reviews every request and decides"
+  },
+  {
+    "role": "public",
+    "username": "resident",
+    "password": "zerova-resident-demo",
+    "name": "Rangareddy Resident",
+    "organisation": null,
+    "district_id": "tg-rangareddy",
+    "blurb": "Sees what is coming to the district"
+  },
+  {
+    "role": "analyst",
+    "username": "analyst",
+    "password": "zerova-analyst-demo",
+    "name": "Sustainability Analyst",
+    "organisation": null,
+    "district_id": null,
+    "blurb": "Compares districts"
+  }
+]

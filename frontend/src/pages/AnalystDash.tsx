@@ -185,7 +185,7 @@ export default function AnalystDash() {
             <button
               type="button"
               onClick={() => downloadCsv(regions)}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-[#0f5859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <DownloadIcon />
               Download CSV
@@ -303,9 +303,9 @@ const AnalystCharts = lazy(() => import("recharts").then((charts) => ({
                 <charts.YAxis type="category" dataKey="district" width={130} tick={{ fill: "#17262e", fontSize: 11 }} />
                 <charts.Tooltip formatter={(value) => [typeof value === "number" ? `${value.toFixed(1)}%` : "Unknown", "Pressure"]} />
                 <charts.Legend />
-                <charts.Bar dataKey="gridPressure" name="Grid" fill="#13696A" />
-                <charts.Bar dataKey="freshwaterPressure" name="Freshwater" fill="#2E8B83" />
-                <charts.Bar dataKey="reclaimedPressure" name="Reclaimed water" fill="#79B7A7" />
+                <charts.Bar dataKey="gridPressure" name="Grid" fill="#0f7a4f" />
+                <charts.Bar dataKey="freshwaterPressure" name="Freshwater" fill="#22b573" />
+                <charts.Bar dataKey="reclaimedPressure" name="Reclaimed water" fill="#9bdc7a" />
                 <charts.Bar dataKey="landPressure" name="Land" fill="#D48806" />
               </charts.BarChart>
             </charts.ResponsiveContainer>
@@ -321,7 +321,7 @@ const AnalystCharts = lazy(() => import("recharts").then((charts) => ({
                 <charts.XAxis type="number" allowDecimals={false} tick={{ fill: "#5b6b73", fontSize: 11 }} />
                 <charts.YAxis type="category" dataKey="district" width={130} tick={{ fill: "#17262e", fontSize: 11 }} />
                 <charts.Tooltip formatter={(value) => [typeof value === "number" ? value : "Unknown", "Recorded facilities"]} />
-                <charts.Bar dataKey="facilities" name="Recorded facilities" fill="#13696A" />
+                <charts.Bar dataKey="facilities" name="Recorded facilities" fill="#0f7a4f" />
               </charts.BarChart>
             </charts.ResponsiveContainer>
           </div>

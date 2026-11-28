@@ -190,8 +190,43 @@ export interface Projection {
   note: string;
 }
 
+export interface User {
+  username: string;
+  role: Role;
+  name: string;
+  organisation?: string | null;
+  district_id?: string | null;
+  demo: boolean;
+}
+
+export interface Session {
+  token: string;
+  user: User;
+}
+
+export interface SignUpRequest {
+  role: "company" | "public";
+  username: string;
+  password: string;
+  name: string;
+  organisation?: string | null;
+  district_id?: string | null;
+}
+
+/** A shared demo login listed on the sign-in screen. */
+export interface DemoAccount {
+  role: Role;
+  username: string;
+  password: string;
+  name: string;
+  organisation: string | null;
+  district_id: string | null;
+  blurb: string;
+}
+
 export interface Application {
   id: string;
+  owner?: string | null;
   company: string;
   site_id: string | null;
   proposal: Proposal;

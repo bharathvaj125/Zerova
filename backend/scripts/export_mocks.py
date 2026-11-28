@@ -14,11 +14,19 @@ os.environ["ZEROVA_DB"] = os.path.join(tempfile.mkdtemp(), "mocks.db")
 os.environ["ZEROVA_AI"] = "off"
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app import auth, store  # noqa: E402
 from app.main import app  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "frontend" / "src" / "mocks"
 OUT.mkdir(parents=True, exist_ok=True)
 c = TestClient(app)
+
+
+def bearer(username: str) -> dict:
+    return {"authorization": f"Bearer {auth.issue_token(store.get_user(username)[0])}"}
+
+
+c.headers.update(bearer("authority"))  # planning and review endpoints need a signed-in role
 
 DEMO = {"region_id": "tg-rangareddy", "site_id": "demo-site-a", "dc_type": "ai", "it_mw": 50, "utilization": 0.8,
         "cooling": "custom", "pue_annual": 1.4, "pue_peak": 1.4, "wue": 0.8, "reclaimed_share": 0,
@@ -46,8 +54,8 @@ calls = {
 for layer in ("districts", "telangana", "sites", "datacentres", "substations", "power_plants", "power_lines",
               "reservoirs", "stp", "industrial_areas", "groundwater"):
     calls[f"layer_{layer}"] = c.get(f"/api/layers/{layer}")
-calls["application"] = c.post("/api/applications", json={"company": "Demo Company C", "site_id": "demo-site-a",
-                                                         "proposal": DEMO})
+calls["application"] = c.post("/api/applications", headers=bearer("democo-c"),
+                              json={"site_id": "demo-site-a", "proposal": DEMO})
 
 for name, r in calls.items():
     r.raise_for_status()

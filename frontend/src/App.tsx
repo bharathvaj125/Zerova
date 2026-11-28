@@ -1,6 +1,11 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import type { ReactElement } from "react";
+import IntroSplash from "./components/brand/IntroSplash";
+import { useAuth } from "./context/auth";
 import AppShell from "./layouts/AppShell";
-import Landing from "./pages/Landing";
+import { canOpen } from "./lib/access";
+import Home from "./pages/Home";
+import SignIn from "./pages/SignIn";
 import CompanyWizard from "./pages/CompanyWizard";
 import Recommendations from "./pages/Recommendations";
 import PublicDash from "./pages/PublicDash";
@@ -14,24 +19,46 @@ import Methodology from "./pages/Methodology";
 import Glossary from "./pages/Glossary";
 import Report from "./pages/Report";
 
+/** Sends people away from pages their role has no use for. The server refuses the data in any case. */
+function Guard({ children }: { children: ReactElement }) {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+  if (user && !canOpen(user.role, pathname)) return <Navigate to="/" replace state={{ refused: pathname }} />;
+  return children;
+}
+
+const PAGES: [string, ReactElement][] = [
+  ["/", <Home />],
+  ["/company", <CompanyWizard />],
+  ["/recommendations", <Recommendations />],
+  ["/map", <MapExplore />],
+  ["/authority", <AuthoritySim />],
+  ["/applications", <Applications />],
+  ["/compare", <Compare />],
+  ["/land-route", <LandRoute />],
+  ["/methodology", <Methodology />],
+  ["/glossary", <Glossary />],
+  ["/report/:id", <Report />],
+  ["/public", <PublicDash />],
+  ["/analyst", <AnalystDash />],
+];
+
 export default function App() {
+  const { user } = useAuth();
   return (
-    <Routes>
-      <Route element={<AppShell />}>
-        <Route path="/" element={<Landing />} />
-        <Route path="/company" element={<CompanyWizard />} />
-        <Route path="/recommendations" element={<Recommendations />} />
-        <Route path="/map" element={<MapExplore />} />
-        <Route path="/authority" element={<AuthoritySim />} />
-        <Route path="/applications" element={<Applications />} />
-        <Route path="/compare" element={<Compare />} />
-        <Route path="/land-route" element={<LandRoute />} />
-        <Route path="/methodology" element={<Methodology />} />
-        <Route path="/glossary" element={<Glossary />} />
-        <Route path="/report/:id" element={<Report />} />
-        <Route path="/public" element={<PublicDash />} />
-        <Route path="/analyst" element={<AnalystDash />} />
-      </Route>
-    </Routes>
+    <>
+      <IntroSplash />
+      {!user ? (
+        <SignIn />
+      ) : (
+        // keyed by account, so nothing from the previous account stays on screen after switching
+        <Routes key={user.username}>
+          <Route element={<AppShell />}>
+            {PAGES.map(([path, element]) => <Route key={path} path={path} element={<Guard>{element}</Guard>} />)}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      )}
+    </>
   );
 }

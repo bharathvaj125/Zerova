@@ -26,9 +26,9 @@ export default function LocationPicker({ districts, sites, onPick }: {
       data: districts as never,
       pickable: true,
       autoHighlight: true,
-      highlightColor: [19, 105, 106, 60],
-      getFillColor: [19, 105, 106, 15],
-      getLineColor: [19, 105, 106, 180],
+      highlightColor: [15, 122, 79, 60],
+      getFillColor: [15, 122, 79, 15],
+      getLineColor: [15, 122, 79, 180],
       lineWidthMinPixels: 1,
     }),
     sites && new ScatterplotLayer<Feature>({
@@ -37,7 +37,7 @@ export default function LocationPicker({ districts, sites, onPick }: {
       getPosition: (f) => f.geometry.coordinates,
       getRadius: 900,
       radiusMinPixels: 4,
-      getFillColor: [19, 105, 106, 230],
+      getFillColor: [15, 122, 79, 230],
       pickable: false,
     }),
   ].filter(Boolean);

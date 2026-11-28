@@ -196,7 +196,7 @@ export function SiteDetails({ site, nearby, loadingNearby }: { site: SiteVerific
   );
 }
 
-export function DistrictDetails({ row }: { row: DistrictRow }) {
+export function DistrictDetails({ row, canOpenDistrict }: { row: DistrictRow; canOpenDistrict: boolean }) {
   const used = (v: number | null) => (v === null ? "Unknown" : `${(v * 100).toFixed(1)}% of limit`);
   return (
     <div>
@@ -213,9 +213,11 @@ export function DistrictDetails({ row }: { row: DistrictRow }) {
         <Row label="Listed data centres" value={row.facilities ?? 0} />
         <Row label="Applications here" value={row.applications ?? 0} />
       </div>
-      <Link to={`/public?district=${row.region_id}`} className="mt-3 inline-block text-xs font-semibold text-teal-700 hover:underline">
-        See what is coming to this district
-      </Link>
+      {canOpenDistrict && (
+        <Link to={`/public?district=${row.region_id}`} className="mt-3 inline-block text-xs font-semibold text-teal-700 hover:underline">
+          See what is coming to this district
+        </Link>
+      )}
     </div>
   );
 }
