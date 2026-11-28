@@ -3,7 +3,7 @@ import type { Layer } from "@deck.gl/core";
 import { GeoJsonLayer, PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import type { FeatureCollection, NearbyFeature, SiteVerification } from "../../../types";
 import {
-  CONNECTION_STYLE, GROUNDWATER_STYLE, GROUP_STYLE, OWNER_STYLE, ZONING_STYLE, fuelStyle, kvStyle, pressureColour,
+  CONNECTION_STYLE, GROUNDWATER_STYLE, GROUP_STYLE, OWNER_STYLE, ZONING_STYLE, fuelStyle, kvStyle,
   type LonLat, type Mode, type Rgba,
 } from "./config";
 
@@ -12,18 +12,19 @@ const features = (fc: FeatureCollection) => fc.features as unknown as Feature[];
 const point = (f: Feature) => f.geometry.coordinates as unknown as LonLat;
 const ON_TOP = { depthCompare: "always" } as const;
 
-export interface PilotColumn {
+export interface DistrictColumn {
   region_id: string;
   name: string;
   centroid: LonLat;
-  pressure: number | null;
+  value: number | null;
+  /** column height as a share of the tallest, 0 to 1 */
+  share: number;
+  colour: Rgba;
+  text: string;
+  labelled: boolean;
 }
 
-const PILOT_LABEL_OFFSET: Record<string, [number, number]> = {
-  "tg-sangareddy": [-46, -14], "tg-medchal": [6, -58], "tg-rangareddy": [-34, 38], "tg-yadadri-bhongiri": [74, 4],
-};
-
-export const columnHeight = (p: number | null) => Math.min(p ?? 0.08, 1.6) * 14000;
+export const columnHeight = (share: number) => 1500 + Math.max(0, Math.min(share, 1)) * 52000;
 
 export interface LayerInput {
   mode: Mode;
@@ -43,7 +44,7 @@ export interface LayerInput {
   selectedSite: SiteVerification | null;
   selectedDistrict: string | null;
   connections: NearbyFeature[];
-  pilotColumns: PilotColumn[];
+  districtColumns: DistrictColumn[];
 }
 
 export function exploreLayers(input: LayerInput): Layer[] {
@@ -78,44 +79,43 @@ export function exploreLayers(input: LayerInput): Layer[] {
     }));
   }
 
-  // ---- 3D: the pilot districts rise with how much of their limit is used ----
+  // ---- 3D: every district rises with the chosen measure ----
   if (mode === "impact" && input.districts) {
-    const columns = new Map(input.pilotColumns.map((c) => [c.region_id, c]));
-    const pilots = {
-      ...input.districts,
-      features: input.districts.features.filter((f) => columns.has(String(f.properties.region_id))),
-    };
+    const columns = new Map(input.districtColumns.map((c) => [c.region_id, c]));
+    const column = (f: { properties: { region_id: string } }) => columns.get(f.properties.region_id);
+    const labelled = input.districtColumns.filter((c) => c.labelled);
     layers.push(new GeoJsonLayer({
-      id: "pilot-columns",
-      data: pilots as never,
+      id: "district-columns",
+      data: input.districts as never,
       extruded: true,
       pickable: true,
-      getElevation: (f: { properties: { region_id: string } }) => columnHeight(columns.get(f.properties.region_id)?.pressure ?? null),
-      getFillColor: (f: { properties: { region_id: string } }) => pressureColour(columns.get(f.properties.region_id)?.pressure ?? null),
+      autoHighlight: true,
+      highlightColor: [255, 255, 255, 60],
+      getElevation: (f: { properties: { region_id: string } }) => columnHeight(column(f)?.share ?? 0),
+      getFillColor: (f: { properties: { region_id: string } }) => column(f)?.colour ?? ([148, 163, 184, 160] as Rgba),
       getLineColor: [255, 255, 255, 180],
       lineWidthMinPixels: 1,
       material: { ambient: 0.6, diffuse: 0.6, shininess: 20, specularColor: [40, 40, 40] },
-      updateTriggers: { getElevation: input.pilotColumns, getFillColor: input.pilotColumns },
+      updateTriggers: { getElevation: input.districtColumns, getFillColor: input.districtColumns },
       transitions: { getElevation: 700, getFillColor: 500 },
     }));
-    layers.push(new TextLayer<PilotColumn>({
-      id: "pilot-labels",
-      data: input.pilotColumns,
-      getPosition: (c) => [c.centroid[0], c.centroid[1], columnHeight(c.pressure) + 600],
-      getText: (c) => `${c.name} ${c.pressure === null ? "?" : `${Math.round(c.pressure * 100)}%`}`,
-      // fixed offsets, because the four pilot districts sit close together
-      getPixelOffset: (c) => PILOT_LABEL_OFFSET[c.region_id] ?? [0, 0],
-      getSize: 13,
+    layers.push(new TextLayer<DistrictColumn>({
+      id: "district-labels",
+      data: labelled,
+      getPosition: (c) => [c.centroid[0], c.centroid[1], columnHeight(c.share) + 1500],
+      getText: (c) => `${c.name} ${c.text}`,
+      getSize: 12,
       fontWeight: 700,
+      characterSet: "auto",
       getColor: [15, 23, 42, 255],
       background: true,
       getBackgroundColor: [255, 255, 255, 235],
-      backgroundPadding: [7, 4],
+      backgroundPadding: [6, 3],
       getBorderColor: [15, 23, 42, 60],
       getBorderWidth: 1,
       billboard: true,
       parameters: ON_TOP,
-      updateTriggers: { getPosition: input.pilotColumns, getText: input.pilotColumns },
+      updateTriggers: { getPosition: input.districtColumns, getText: input.districtColumns },
     }));
     return layers;
   }

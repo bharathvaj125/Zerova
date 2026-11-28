@@ -1,5 +1,5 @@
 // What each map view shows, and the colours that mean something on it.
-import type { NearbyFeature, Resource, SiteVerification } from "../../../types";
+import type { NearbyFeature, SiteVerification } from "../../../types";
 
 export type Mode = "sites" | "water" | "power" | "land" | "impact";
 export type Rgba = [number, number, number, number];
@@ -23,8 +23,8 @@ export const MODES: { id: Mode; label: string; question: string; explanation: st
     explanation: "Listed sites coloured by zoning. The ring shows ownership: government land needs an allotment, private land a negotiation.",
   },
   {
-    id: "impact", label: "District impact (3D)", question: "How full is each district already?",
-    explanation: "Column height and colour show how much of a district's limit is used, including projects approved here. Only the four pilot districts have limits, and they are simulated.",
+    id: "impact", label: "Districts (3D)", question: "How do the 33 districts compare?",
+    explanation: "Pick a measure: each district rises and takes its colour from it. Capacity limits are the one exception, simulated for four pilot districts.",
   },
 ];
 
@@ -89,18 +89,3 @@ export const FUEL_STYLE: Record<string, { colour: Rgba; swatch: string; label: s
   other: { colour: [100, 116, 139, 220], swatch: "bg-slate-500",  label: "Other or not tagged" },
 };
 export const fuelStyle = (source: unknown) => FUEL_STYLE[String(source)] ?? FUEL_STYLE.other;
-
-export const IMPACT_RESOURCES: { id: "worst" | Resource; label: string }[] = [
-  { id: "worst", label: "Tightest resource" },
-  { id: "grid_mw", label: "Grid power" },
-  { id: "freshwater_mld", label: "Freshwater" },
-  { id: "reclaimed_mld", label: "Treated water" },
-  { id: "land_ha", label: "Land" },
-];
-
-export function pressureColour(p: number | null): Rgba {
-  if (p === null) return [148, 163, 184, 200];
-  if (p >= 1) return [214, 69, 69, 215];
-  if (p >= 0.8) return [212, 136, 6, 215];
-  return [31, 157, 85, 215];
-}

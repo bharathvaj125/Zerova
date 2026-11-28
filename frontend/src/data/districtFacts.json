@@ -1,0 +1,332 @@
+{
+ "tg-adilabad": {
+  "area_km2": 4101.0,
+  "substations": 11,
+  "substations_220kv": 1,
+  "max_kv": 220.0,
+  "power_plants": 0,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-bhadradri": {
+  "area_km2": 10921.2,
+  "substations": 32,
+  "substations_220kv": 15,
+  "max_kv": 400.0,
+  "power_plants": 15,
+  "reservoirs": 6,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-hyderabad": {
+  "area_km2": 279.5,
+  "substations": 52,
+  "substations_220kv": 5,
+  "max_kv": 220.0,
+  "power_plants": 1,
+  "reservoirs": 9,
+  "stp": 6,
+  "industrial_estates": 1
+ },
+ "tg-jagtial": {
+  "area_km2": 2823.4,
+  "substations": 12,
+  "substations_220kv": 3,
+  "max_kv": 220.0,
+  "power_plants": 2,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-jangaon": {
+  "area_km2": 2392.6,
+  "substations": 28,
+  "substations_220kv": 3,
+  "max_kv": 765.0,
+  "power_plants": 9,
+  "reservoirs": 12,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-jayashankar": {
+  "area_km2": 2877.1,
+  "substations": 6,
+  "substations_220kv": 3,
+  "max_kv": 400.0,
+  "power_plants": 2,
+  "reservoirs": 2,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-jogulamba": {
+  "area_km2": 2489.9,
+  "substations": 7,
+  "substations_220kv": 3,
+  "max_kv": 220.0,
+  "power_plants": 9,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-kamareddy": {
+  "area_km2": 3592.4,
+  "substations": 18,
+  "substations_220kv": 3,
+  "max_kv": 220.0,
+  "power_plants": 24,
+  "reservoirs": 6,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-karimnagar": {
+  "area_km2": 2126.6,
+  "substations": 15,
+  "substations_220kv": 4,
+  "max_kv": 400.0,
+  "power_plants": 1,
+  "reservoirs": 3,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-khammam": {
+  "area_km2": 4638.8,
+  "substations": 34,
+  "substations_220kv": 3,
+  "max_kv": 400.0,
+  "power_plants": 2,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-komaram-bheem": {
+  "area_km2": 4516.4,
+  "substations": 5,
+  "substations_220kv": 0,
+  "max_kv": 132.0,
+  "power_plants": 0,
+  "reservoirs": 2,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-mahabubabad": {
+  "area_km2": 3572.7,
+  "substations": 29,
+  "substations_220kv": 2,
+  "max_kv": 220.0,
+  "power_plants": 4,
+  "reservoirs": 3,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-mahabubnagar": {
+  "area_km2": 2817.3,
+  "substations": 15,
+  "substations_220kv": 6,
+  "max_kv": 220.0,
+  "power_plants": 38,
+  "reservoirs": 4,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-mancherial": {
+  "area_km2": 3771.2,
+  "substations": 16,
+  "substations_220kv": 2,
+  "max_kv": 400.0,
+  "power_plants": 12,
+  "reservoirs": 3,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-medak": {
+  "area_km2": 2803.5,
+  "substations": 15,
+  "substations_220kv": 2,
+  "max_kv": 400.0,
+  "power_plants": 20,
+  "reservoirs": 4,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-medchal": {
+  "area_km2": 1058.9,
+  "substations": 82,
+  "substations_220kv": 8,
+  "max_kv": 400.0,
+  "power_plants": 5,
+  "reservoirs": 21,
+  "stp": 5,
+  "industrial_estates": 4
+ },
+ "tg-mulugu": {
+  "area_km2": 3018.2,
+  "substations": 13,
+  "substations_220kv": 1,
+  "max_kv": 220.0,
+  "power_plants": 0,
+  "reservoirs": 5,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-nagarkurnool": {
+  "area_km2": 6113.5,
+  "substations": 15,
+  "substations_220kv": 11,
+  "max_kv": 400.0,
+  "power_plants": 14,
+  "reservoirs": 0,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-nalgonda": {
+  "area_km2": 7126.2,
+  "substations": 42,
+  "substations_220kv": 10,
+  "max_kv": 400.0,
+  "power_plants": 22,
+  "reservoirs": 2,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-narayanpet": {
+  "area_km2": 2274.1,
+  "substations": 9,
+  "substations_220kv": 0,
+  "max_kv": null,
+  "power_plants": 7,
+  "reservoirs": 1,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-nirmal": {
+  "area_km2": 3742.5,
+  "substations": 9,
+  "substations_220kv": 2,
+  "max_kv": 400.0,
+  "power_plants": 5,
+  "reservoirs": 4,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-nizamabad": {
+  "area_km2": 4320.9,
+  "substations": 38,
+  "substations_220kv": 9,
+  "max_kv": 765.0,
+  "power_plants": 6,
+  "reservoirs": 4,
+  "stp": 3,
+  "industrial_estates": 0
+ },
+ "tg-peddapalli": {
+  "area_km2": 2328.3,
+  "substations": 29,
+  "substations_220kv": 10,
+  "max_kv": 400.0,
+  "power_plants": 12,
+  "reservoirs": 4,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-rajanna-sircilla": {
+  "area_km2": 1813.8,
+  "substations": 11,
+  "substations_220kv": 2,
+  "max_kv": 400.0,
+  "power_plants": 6,
+  "reservoirs": 7,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-rangareddy": {
+  "area_km2": 5042.9,
+  "substations": 85,
+  "substations_220kv": 19,
+  "max_kv": 765.0,
+  "power_plants": 16,
+  "reservoirs": 49,
+  "stp": 4,
+  "industrial_estates": 3
+ },
+ "tg-sangareddy": {
+  "area_km2": 4377.9,
+  "substations": 43,
+  "substations_220kv": 3,
+  "max_kv": 220.0,
+  "power_plants": 32,
+  "reservoirs": 11,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-siddipet": {
+  "area_km2": 3715.2,
+  "substations": 32,
+  "substations_220kv": 7,
+  "max_kv": 400.0,
+  "power_plants": 11,
+  "reservoirs": 8,
+  "stp": 2,
+  "industrial_estates": 0
+ },
+ "tg-suryapet": {
+  "area_km2": 3451.4,
+  "substations": 30,
+  "substations_220kv": 4,
+  "max_kv": 400.0,
+  "power_plants": 10,
+  "reservoirs": 4,
+  "stp": 1,
+  "industrial_estates": 0
+ },
+ "tg-vikarabad": {
+  "area_km2": 3589.6,
+  "substations": 14,
+  "substations_220kv": 4,
+  "max_kv": 220.0,
+  "power_plants": 16,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-wanaparthy": {
+  "area_km2": 2240.9,
+  "substations": 13,
+  "substations_220kv": 4,
+  "max_kv": 400.0,
+  "power_plants": 6,
+  "reservoirs": 12,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-warangal-r": {
+  "area_km2": 2033.4,
+  "substations": 26,
+  "substations_220kv": 2,
+  "max_kv": 220.0,
+  "power_plants": 0,
+  "reservoirs": 1,
+  "stp": 0,
+  "industrial_estates": 0
+ },
+ "tg-warangal-u": {
+  "area_km2": 1009.8,
+  "substations": 18,
+  "substations_220kv": 7,
+  "max_kv": 400.0,
+  "power_plants": 0,
+  "reservoirs": 7,
+  "stp": 5,
+  "industrial_estates": 0
+ },
+ "tg-yadadri-bhongiri": {
+  "area_km2": 3414.3,
+  "substations": 15,
+  "substations_220kv": 1,
+  "max_kv": 220.0,
+  "power_plants": 16,
+  "reservoirs": 14,
+  "stp": 0,
+  "industrial_estates": 0
+ }
+}

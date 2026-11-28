@@ -6,6 +6,7 @@ import { useApi } from "../hooks/useApi";
 import { useLanguage } from "../lib/i18n";
 import { useUser } from "../context/auth";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge } from "../components/ui";
+import { DISTRICT_FACTS, LIMIT_NOTE } from "../lib/districtMeasures";
 import { CountUp, Meter, Ring, groundwaterClass } from "../components/viz";
 import type { PublicView, Resource } from "../types";
 
@@ -165,8 +166,10 @@ export default function PublicDash() {
             {data.note && <p className="text-sm leading-6 text-muted">{data.note}</p>}
           </div>
 
-          <DistrictLimits data={data} districts={districts} onPick={setDistrictId} />
+          {data.pilot && <DistrictLimits data={data} districts={districts} onPick={setDistrictId} />}
           <DistrictContext data={data} />
+          <OnTheGround regionId={data.region_id} />
+          {!data.pilot && <DistrictLimits data={data} districts={districts} onPick={setDistrictId} />}
           <DataCentres key={`projects-${districtId}`} data={data} />
 
           <section aria-labelledby="sources-title">
@@ -274,7 +277,7 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
 
       {keys.length === 0 ? (
         <div className={panel}>
-          <p className="text-sm text-ink">No power, water or land limits are available for this district yet. The pilot districts have them:</p>
+          <p className="text-sm text-ink">{LIMIT_NOTE} See one of them:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {districts.filter((d) => d.pilot).map((d) => (
               <button key={d.id} type="button" onClick={() => onPick(d.id)} className="rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand hover:bg-brand-light">{d.district} →</button>
@@ -302,6 +305,33 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
           {t("public.includes", { count: approved, grid: Number(data.committed.grid_mw.toFixed(1)), land: Number(data.committed.land_ha.toFixed(1)) })}
         </p>
       )}
+    </section>
+  );
+}
+
+/** Mapped power and water infrastructure, which every district has figures for. */
+function OnTheGround({ regionId }: { regionId: string }) {
+  const facts = DISTRICT_FACTS[regionId];
+  if (!facts) return null;
+  const tiles: { label: string; value: number; note?: string }[] = [
+    { label: "Substations", value: facts.substations, note: facts.max_kv ? `Up to ${facts.max_kv} kV` : undefined },
+    { label: "Power plants", value: facts.power_plants },
+    { label: "Reservoirs and lakes", value: facts.reservoirs },
+    { label: "Sewage treatment plants", value: facts.stp },
+  ];
+  return (
+    <section aria-label="Power and water on the ground">
+      <h2 className={`${heading} mb-3`}>Power and water on the ground</h2>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {tiles.map((tile, i) => (
+          <motion.div key={tile.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className={panel}>
+            <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={tile.value} /></p>
+            <p className="mt-1 text-sm font-medium text-ink">{tile.label}</p>
+            {tile.note && <p className="text-xs text-muted">{tile.note}</p>}
+          </motion.div>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted">Counted from OpenStreetMap across {Math.round(facts.area_km2).toLocaleString()} km². A zero means none is mapped, not that none exists, and none of this shows spare capacity. <Link to="/map" className="font-semibold text-brand hover:underline">See them on the 3D map →</Link></p>
     </section>
   );
 }

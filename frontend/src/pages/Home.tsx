@@ -22,7 +22,7 @@ const ACTIONS: Record<Role, { to: string; title: string; text: string }[]> = {
   authority: [
     { to: "/authority?new=1", title: "Record a request", text: "Enter one that arrived offline." },
     { to: "/applications", title: "Open the register", text: "Every recorded request and decision." },
-    { to: "/map?view=impact", title: "District pressure in 3D", text: "How full each pilot district already is." },
+    { to: "/map?view=impact", title: "All districts in 3D", text: "Water, power and data centres across 33 districts." },
     { to: "/analyst", title: "Compare districts", text: "Burden against benefit." },
   ],
   public: [
@@ -32,7 +32,7 @@ const ACTIONS: Record<Role, { to: string; title: string; text: string }[]> = {
   ],
   analyst: [
     { to: "/analyst", title: "Open the dashboard", text: "Compare districts and download the data." },
-    { to: "/map?view=impact", title: "District pressure in 3D", text: "How full each pilot district already is." },
+    { to: "/map?view=impact", title: "All districts in 3D", text: "Water, power and data centres across 33 districts." },
     { to: "/public", title: "District detail", text: "What the public sees, district by district." },
     { to: "/methodology", title: "Check the method", text: "Formulas, thresholds and sources." },
   ],
@@ -75,12 +75,12 @@ async function loadStats(user: User): Promise<Stat[]> {
     ];
   }
   const summary = await api.analystSummary();
-  const rows = (summary.regions ?? []) as { facilities: number | null; pilot: boolean; applications: number | null; jobs_disclosed: number | null }[];
+  const rows = (summary.regions ?? []) as { facilities: number | null; groundwater_stage_pct: number | null; applications: number | null; jobs_disclosed: number | null }[];
   const jobs = rows.map((r) => r.jobs_disclosed).filter((v): v is number => v !== null);
   return [
     { label: "Districts compared", value: rows.length },
     { label: "Listed data centres", value: rows.reduce((n, r) => n + (r.facilities ?? 0), 0) },
-    { label: "Pilot districts with limits", value: rows.filter((r) => r.pilot).length },
+    { label: "Districts with groundwater figures", value: rows.filter((r) => r.groundwater_stage_pct !== null).length },
     { label: "Jobs publicly disclosed", value: jobs.length ? jobs.reduce((a, b) => a + b, 0) : null },
   ];
 }

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { EvidenceBadge, VerdictBadge } from "../../ui";
 import type { Nearby, Num, SiteVerification } from "../../../types";
 import { CONNECTION_STYLE, GROUP_STYLE } from "./config";
+import { DISTRICT_FACTS } from "../../../lib/districtMeasures";
 
 export interface DistrictRow {
   region_id: string;
@@ -15,6 +16,7 @@ export interface DistrictRow {
   land_ha: number | null;
   groundwater_stage_pct: number | null;
   water_stress_label: string | null;
+  water_stress_score?: number | null;
   population: number | null;
   facilities: number | null;
   applications: number | null;
@@ -199,21 +201,30 @@ export function SiteDetails({ site, nearby, loadingNearby }: { site: SiteVerific
 }
 
 export function DistrictDetails({ row, canOpenDistrict }: { row: DistrictRow; canOpenDistrict: boolean }) {
-  const used = (v: number | null) => (v === null ? "Unknown" : `${(v * 100).toFixed(1)}% of limit`);
+  const used = (v: number | null) => (v === null ? null : `${(v * 100).toFixed(1)}% of limit`);
+  const facts = DISTRICT_FACTS[row.region_id];
+  const rows: [string, string | number | null | undefined][] = [
+    ["Groundwater extraction", row.groundwater_stage_pct === null ? null : `${row.groundwater_stage_pct}%`],
+    ["Water stress (WRI)", row.water_stress_label],
+    ["Population", row.population === null ? null : Math.round(row.population).toLocaleString()],
+    ["Area", facts ? `${Math.round(facts.area_km2).toLocaleString()} km²` : null],
+    ["Substations mapped", facts?.substations],
+    ["Highest voltage mapped", facts?.max_kv ? `${facts.max_kv} kV` : null],
+    ["Power plants mapped", facts?.power_plants],
+    ["Reservoirs and lakes mapped", facts?.reservoirs],
+    ["Sewage plants mapped", facts?.stp],
+    ["Listed data centres", row.facilities ?? 0],
+    ["Grid limit used", used(row.grid_mw)],
+    ["Freshwater limit used", used(row.freshwater_mld)],
+    ["Treated water limit used", used(row.reclaimed_mld)],
+    ["Land limit used", used(row.land_ha)],
+  ];
   return (
     <div>
       <h2 className="text-base font-semibold text-ink">{row.district ?? row.name}</h2>
-      <p className="mb-2 text-xs text-gray-500">{row.pilot ? "Pilot district (limits are simulated)" : "District without published limits"}</p>
+      <p className="mb-2 text-xs text-gray-500">{row.pilot ? "Pilot district: it also has simulated capacity limits" : "Capacity limits are not published for this district"}</p>
       <div className="rounded-lg bg-gray-50 px-2 py-1">
-        <Row label="Grid power" value={used(row.grid_mw)} />
-        <Row label="Freshwater" value={used(row.freshwater_mld)} />
-        <Row label="Treated water" value={used(row.reclaimed_mld)} />
-        <Row label="Industrial land" value={used(row.land_ha)} />
-        <Row label="Groundwater extraction" value={row.groundwater_stage_pct === null ? "Unknown" : `${row.groundwater_stage_pct}%`} />
-        <Row label="Water stress (WRI)" value={row.water_stress_label ?? "Unknown"} />
-        <Row label="Population" value={row.population === null ? "Unknown" : Math.round(row.population).toLocaleString()} />
-        <Row label="Listed data centres" value={row.facilities ?? 0} />
-        <Row label="Applications here" value={row.applications ?? 0} />
+        {rows.filter(([, v]) => v !== null && v !== undefined).map(([label, v]) => <Row key={label} label={label} value={v as string | number} />)}
       </div>
       {canOpenDistrict && (
         <Link to={`/public?district=${row.region_id}`} className="mt-3 inline-block text-xs font-semibold text-teal-700 hover:underline">
