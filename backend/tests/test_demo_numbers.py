@@ -167,6 +167,31 @@ def test_simulator_rejects_non_permitted_zoning():
     assert client.post("/api/simulate", json=body).json()["verdict"] == "reject"
 
 
+def test_unconfirmed_water_or_power_blocks_a_plain_approve():
+    # small proposal: every resource stays well under 80% of its limit
+    small = {"it_mw": 2, "campus_acres": 2, "reclaimed_share": 0, "region_id": "tg-medchal"}
+
+    def run(site_id):
+        return simulate(DEMO.model_copy(update={**small, "site_id": site_id}))
+
+    verified = run("demo-site-b")  # connection likely, bulk water available
+    assert all(c.status == "ok" for c in verified.checks)
+    assert verified.verdict == "approve"
+    no_site = run(None)
+    assert no_site.verdict == "conditional"
+    assert any("no verified site" in n for n in no_site.notes)
+    # demo site A: government industrial land, but its bulk water supply is still to confirm
+    pending_water = simulate(DEMO.model_copy(update={**small, "region_id": "tg-rangareddy", "site_id": "demo-site-a"}))
+    assert pending_water.verdict != "approve"
+
+
+def test_open_checks_name_what_is_missing():
+    from app.engine.verify import site_open_checks
+    assert site_open_checks("demo-site-b")[1] == []
+    assert "power connection" in site_open_checks("demo-site-c")[1]
+    assert "water supply" in site_open_checks("demo-site-a")[1]
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

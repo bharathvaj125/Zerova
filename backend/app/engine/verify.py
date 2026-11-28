@@ -109,6 +109,35 @@ def _district_generation(region_id: str) -> Num:
 _CACHE: dict[str, tuple] = {}
 
 
+def site_open_checks(site_id: Optional[str], reclaimed_share: float = 0) -> tuple[Optional[str], list[str]]:
+    """(land route, what still has to be confirmed) for a proposal's site.
+
+    Anything in the list stops a plain "approve". With no known site, nothing has been verified.
+    """
+    from ..data_loader import get_site
+    unverified = (None, ["land, water and power (no verified site selected)"])
+    if not site_id:
+        return unverified
+    try:
+        land, water, power = verify_site(get_site(site_id))
+    except KeyError:
+        return unverified
+    items = []
+    if land.route == "to_confirm":
+        items.append("land status")
+    if land.land_cover and land.land_cover.flag:
+        items.append("land cover around the site")
+    if water.bulk_supply != "available":
+        items.append("water supply")
+    if water.groundwater == "unknown":
+        items.append("groundwater status")
+    if reclaimed_share > 0 and water.treated_surplus_mld.value is None:
+        items.append("treated-water supply")
+    if power.connection != "likely":
+        items.append("power connection")
+    return land.route, items
+
+
 def route_for_site(site_id: Optional[str]) -> Optional[str]:
     """Land route for a known site id (None if no site or unknown id)."""
     if not site_id:

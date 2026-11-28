@@ -14,6 +14,7 @@ from ..schemas import FixOption, Proposal
 from .pressure import overall_score, verdict
 from .simulate import checks_for
 from .suggest_ai import explain
+from .verify import site_open_checks
 
 
 def _changes(base: Proposal, cand: Proposal, cap: float) -> tuple[list[str], list[str], int]:
@@ -72,7 +73,9 @@ def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: s
         if moved:  # a different area means a different, not yet chosen site
             cand = cand.model_copy(update={"site_id": None})
         # no design change can fix the zoning of the current site
-        v = verdict([c.status for c in checks], None if moved else land_route)
+        site_route, open_items = site_open_checks(cand.site_id, cand.reclaimed_share)
+        v = verdict([c.status for c in checks], None if moved else (land_route or site_route),
+                    anything_to_confirm=bool(open_items))
         if v not in ("approve", "conditional"):
             continue
         score = overall_score([c.score for c in checks]) or 0.0

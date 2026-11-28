@@ -222,8 +222,8 @@ export default function Methodology() {
             <div>
               <h3 className="mb-1.5 font-semibold text-ink">Authority verdict rules</h3>
               <ul className="space-y-1.5 text-muted">
-                <li className="flex items-center gap-2"><VerdictBadge verdict="approve" /> All known pressures &lt;80%, no unknown resource limit, land status not pending.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="conditional" /> Any pressure 80–&lt;100%, or the land status is &ldquo;to confirm&rdquo;. Water and power checks to confirm are listed on the site card.</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="approve" /> All pressures &lt;80%, no unknown resource limit, and the chosen site has nothing left to confirm for land, water or power.</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="conditional" /> Any pressure 80–&lt;100%, or land, water or power still &ldquo;to confirm&rdquo; (including when no site is chosen yet).</li>
                 <li className="flex items-center gap-2"><VerdictBadge verdict="reject" /> Any pressure ≥100%, or agricultural, residential or conservation zoning.</li>
                 <li className="flex items-center gap-2"><VerdictBadge verdict="unconfirmed" /> No breach, but at least one resource limit is unknown.</li>
               </ul>

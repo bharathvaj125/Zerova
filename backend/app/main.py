@@ -22,7 +22,7 @@ from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedb
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.5.0")
+app = FastAPI(title="Zerova API", version="0.6.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
