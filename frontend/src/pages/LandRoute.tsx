@@ -91,7 +91,7 @@ const PRIVATE_STEPS: StepItem[] = [
 function StepFlow({ title, badge, accent, steps }: { title: string; badge: string; accent: string; steps: StepItem[] }) {
   return (
     <Card className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
         <h2 className="text-lg font-bold text-ink">{title}</h2>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${accent}`}>{badge}</span>
       </div>
@@ -146,7 +146,7 @@ export default function LandRoute() {
           </p>
         </div>
         <div className="flex gap-2">
-          <Link to="/recommendations" className="rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-gray-50">
+          <Link to="/recommendations" className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-50">
             Back to recommendations
           </Link>
           <Link to="/compare" className="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95">
@@ -168,7 +168,7 @@ export default function LandRoute() {
             className={`rounded-full border px-3.5 py-1 text-xs font-semibold transition ${
               tab === key
                 ? "border-brand bg-brand text-white"
-                : "border-black/10 bg-white text-muted hover:text-ink"
+                : "border-slate-200 bg-white text-muted hover:text-ink"
             }`}
           >
             {label}

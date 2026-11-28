@@ -138,7 +138,7 @@ export default function Glossary() {
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                   category === cat
                     ? "border-brand bg-brand text-white"
-                    : "border-black/10 bg-white text-muted hover:text-ink"
+                    : "border-slate-200 bg-white text-muted hover:text-ink"
                 }`}
               >
                 {cat}
@@ -150,13 +150,13 @@ export default function Glossary() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search terms (e.g. PUE, STP, headroom)…"
-            className="w-full rounded-lg border border-black/15 px-3 py-1.5 text-sm outline-none focus:border-brand sm:w-72"
+            className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-brand sm:w-72"
           />
         </div>
 
         <dl className="mt-4 grid gap-3 md:grid-cols-2">
           {filtered.map((item) => (
-            <div key={item.term} className="rounded-lg border border-black/5 bg-gray-50/80 p-3.5">
+            <div key={item.term} className="rounded-lg border border-slate-200 bg-slate-50/80 p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-sm font-bold text-ink">{item.term}</dt>
                 <span className="rounded bg-brand-light px-2 py-0.5 text-[10px] font-semibold text-brand">
@@ -176,7 +176,7 @@ export default function Glossary() {
         <Card title="Frequently Asked Questions">
           <div className="space-y-3">
             {FAQS.map(([q, a]) => (
-              <details key={q} className="rounded-lg border border-black/5 bg-gray-50 p-3 text-xs">
+              <details key={q} className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
                 <summary className="cursor-pointer font-semibold text-ink">{q}</summary>
                 <p className="mt-2 leading-relaxed text-muted">{a}</p>
               </details>
@@ -211,7 +211,7 @@ export default function Glossary() {
                   value={fbDistrict}
                   onChange={(e) => setFbDistrict(e.target.value)}
                   placeholder="e.g. Ranga Reddy / Chandanvelly"
-                  className="w-full rounded-lg border border-black/15 px-3 py-1.5 text-sm outline-none focus:border-brand"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-brand"
                 />
               </label>
               <label className="block">
@@ -222,7 +222,7 @@ export default function Glossary() {
                   value={fbMsg}
                   onChange={(e) => setFbMsg(e.target.value)}
                   placeholder="Describe the correction, source link, or local concern…"
-                  className="w-full rounded-lg border border-black/15 px-3 py-1.5 text-sm outline-none focus:border-brand"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-brand"
                 />
               </label>
               <button
