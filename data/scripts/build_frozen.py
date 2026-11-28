@@ -24,6 +24,11 @@ FROZEN, DEMO, TEMPLATES = ROOT / "frozen", ROOT / "demo", ROOT / "templates"
 PILOT = {"hyd-south": "tg-rangareddy", "hyd-north": "tg-medchal",
          "west-cluster": "tg-sangareddy", "east-cluster": "tg-yadadri-bhongiri"}
 UNKNOWN = {"value": None, "evidence": "unknown"}
+# CGWB "Dynamic Ground Water Resources of Telangana State, 2024": state stage of extraction 45.91%.
+# Used only for districts whose own figure has not been entered in groundwater_manual.csv.
+STATE_GW = {"value": 45.91, "evidence": "reported", "scope": "state average",
+            "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+            "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"}
 
 
 def read_csv(name):
@@ -66,7 +71,8 @@ def main():
         d = match_district(r.get("district"))
         stage = num(r.get("stage_of_extraction_pct"))
         if d and stage is not None:
-            gw[d["id"]] = {"value": stage, "evidence": "reported", "source_id": r.get("source_url") or "cgwb"}
+            gw[d["id"]] = {"value": stage, "evidence": "reported", "scope": "district",
+                           "source_id": r.get("source_url") or "cgwb"}
 
     # ---- regions: one per district; pilot districts carry simulated limits ----
     demo_regions = {r["id"]: r for r in json.loads((DEMO / "regions.json").read_text(encoding="utf-8"))}
@@ -83,7 +89,7 @@ def main():
             name = p["name"]
         regions.append({"id": p["id"], "name": name, "district": p["name"], "centroid": p["centroid"],
                         "pilot": bool(demo), "evidence": "simulated" if demo else "unknown",
-                        "groundwater_stage_pct": gw.get(p["id"], UNKNOWN),
+                        "groundwater_stage_pct": gw.get(p["id"], STATE_GW),
                         "resources": resources, "jobs_per_project": UNKNOWN})
     regions.sort(key=lambda r: (not r["pilot"], r["name"]))
     (FROZEN / "regions.json").write_text(json.dumps(regions, indent=1), encoding="utf-8")
@@ -113,6 +119,24 @@ def main():
                      "ownership": (r.get("ownership") or "unknown").strip().lower() or "unknown",
                      "listing": (r.get("listing") or "lead").strip().lower() or "lead",
                      "area_acres": ev(r.get("area_acres")), "price_cr": ev(r.get("price_cr"))},
+            "water": {}, "power": {},
+        })
+    # Named industrial estates mapped in OpenStreetMap: zoned industrial, everything else to confirm
+    seen = {s["name"].lower() for s in sites}
+    for f in load_geo("industrial_areas.geojson")["features"]:
+        name = f["properties"].get("name")
+        if not name or name.lower() in seen:
+            continue
+        lon, lat = f["geometry"]["coordinates"]
+        d = district_of(lon, lat)
+        if not d:
+            continue
+        seen.add(name.lower())
+        sites.append({
+            "id": f["properties"]["id"], "name": name, "region_id": d["id"], "district": d["name"],
+            "lat": lat, "lon": lon, "evidence": "reported", "source_id": "osm",
+            "land": {"zoning": "industrial", "ownership": "unknown", "listing": "lead",
+                     "area_acres": UNKNOWN, "price_cr": UNKNOWN},
             "water": {}, "power": {},
         })
     (FROZEN / "sites.json").write_text(json.dumps(sites, indent=1), encoding="utf-8")

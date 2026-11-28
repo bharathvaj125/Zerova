@@ -11,13 +11,15 @@
       "value": 30.0,
       "unit": "acres",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "price_cr": {
       "value": 25.0,
       "unit": "INR crore",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     }
   },
   "water": {
@@ -26,27 +28,31 @@
       "value": 82.0,
       "unit": "%",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "reservoir_km": {
       "value": 12.0,
       "unit": "km",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
-    "reservoir_name": "Demo Reservoir 1",
+    "reservoir_name": "Himayat Sagar",
     "stp_km": {
       "value": 6.0,
       "unit": "km",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
-    "stp_name": "Demo STP 1",
+    "stp_name": "Dr. Water",
     "treated_surplus_mld": {
       "value": 1.2,
       "unit": "MLD",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "bulk_supply": "to_confirm"
   },
@@ -55,27 +61,31 @@
       "value": 4.0,
       "unit": "km",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "substation_kv": {
       "value": 220.0,
       "unit": "kV",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "substation_name": null,
     "district_generation_mw": {
       "value": null,
       "unit": "MW",
       "evidence": "unknown",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "connection": "likely",
     "grid_factor": {
       "value": 0.675,
       "unit": "t CO2/MWh",
       "evidence": "reported",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     }
   }
 }

@@ -36,19 +36,22 @@
           "value": 400.0,
           "unit": "MW",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "baseline": {
           "value": 310.0,
           "unit": "MW",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "after": {
           "value": 380.0,
           "unit": "MW",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "pressure_before": 0.775,
         "pressure_after": 0.95,
@@ -61,19 +64,22 @@
           "value": 2.0,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "baseline": {
           "value": 1.5,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "after": {
           "value": 2.268,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "pressure_before": 0.75,
         "pressure_after": 1.134,
@@ -86,19 +92,22 @@
           "value": 1.0,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "baseline": {
           "value": 0.1,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "after": {
           "value": 0.1,
           "unit": "MLD",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "pressure_before": 0.1,
         "pressure_after": 0.1,
@@ -111,19 +120,22 @@
           "value": 500.0,
           "unit": "ha",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "baseline": {
           "value": 300.0,
           "unit": "ha",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "after": {
           "value": 310.11715,
           "unit": "ha",
           "evidence": "simulated",
-          "source_id": null
+          "source_id": null,
+          "scope": null
         },
         "pressure_before": 0.6,
         "pressure_after": 0.6202343,
@@ -138,13 +150,15 @@
       "value": 64.29,
       "unit": "MW IT",
       "evidence": "simulated",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "jobs": {
       "value": null,
       "unit": "jobs",
       "evidence": "unknown",
-      "source_id": null
+      "source_id": null,
+      "scope": null
     },
     "people_equivalent": 5689,
     "notes": [
@@ -179,19 +193,22 @@
             "value": 400.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 310.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 372.5,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.775,
           "pressure_after": 0.93125,
@@ -204,19 +221,22 @@
             "value": 2.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 1.5,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 1.596,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.75,
           "pressure_after": 0.798,
@@ -229,19 +249,22 @@
             "value": 1.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 0.1,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 0.1,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.1,
           "pressure_after": 0.1,
@@ -254,19 +277,22 @@
             "value": 500.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 300.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 310.11715,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.6,
           "pressure_after": 0.6202343,
@@ -306,19 +332,22 @@
             "value": 400.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 310.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 345.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.775,
           "pressure_after": 0.8625,
@@ -331,19 +360,22 @@
             "value": 2.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 1.5,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 1.884,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.75,
           "pressure_after": 0.942,
@@ -356,19 +388,22 @@
             "value": 1.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 0.1,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 0.1,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.1,
           "pressure_after": 0.1,
@@ -381,19 +416,22 @@
             "value": 500.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 300.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 310.11715,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.6,
           "pressure_after": 0.6202343,
@@ -433,19 +471,22 @@
             "value": 400.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 310.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 380.0,
             "unit": "MW",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.775,
           "pressure_after": 0.95,
@@ -458,19 +499,22 @@
             "value": 2.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 1.5,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 1.5,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.75,
           "pressure_after": 0.75,
@@ -483,19 +527,22 @@
             "value": 1.0,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 0.1,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 0.868,
             "unit": "MLD",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.1,
           "pressure_after": 0.868,
@@ -508,19 +555,22 @@
             "value": 500.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "baseline": {
             "value": 300.0,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "after": {
             "value": 310.11715,
             "unit": "ha",
             "evidence": "simulated",
-            "source_id": null
+            "source_id": null,
+            "scope": null
           },
           "pressure_before": 0.6,
           "pressure_after": 0.6202343,

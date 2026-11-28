@@ -74,6 +74,23 @@ def test_negative_input_rejected():
         Proposal(region_id="tg-rangareddy", it_mw=-5, utilization=0.8, pue_annual=1.4, pue_peak=1.4, wue=0.8, campus_acres=25)
 
 
+def test_land_routes():
+    from app.engine.verify import land_route
+    assert land_route("industrial", "government") == "apply_allotment"
+    assert land_route("industrial", "private") == "negotiate_owner"
+    assert land_route("agricultural", "private") == "not_permitted"
+    assert land_route("industrial", "unknown") == "to_confirm"
+
+
+def test_groundwater_categories():
+    from app.engine.verify import groundwater_category
+    assert groundwater_category(45.91) == "safe"
+    assert groundwater_category(82) == "semi_critical"
+    assert groundwater_category(95) == "critical"
+    assert groundwater_category(104) == "over_exploited"
+    assert groundwater_category(None) == "unknown"
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

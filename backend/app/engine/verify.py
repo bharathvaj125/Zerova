@@ -19,7 +19,8 @@ def _n(d, unit):
         return Num(value=None, unit=unit, evidence="unknown")
     if isinstance(d, (int, float)):
         return Num(value=d, unit=unit, evidence="simulated")
-    return Num(value=d.get("value"), unit=unit, evidence=d.get("evidence", "unknown"), source_id=d.get("source_id"))
+    return Num(value=d.get("value"), unit=unit, evidence=d.get("evidence", "unknown"),
+               source_id=d.get("source_id"), scope=d.get("scope"))
 
 
 def haversine_km(lon1, lat1, lon2, lat2) -> float:
@@ -97,7 +98,21 @@ def _district_generation(region_id: str) -> Num:
         Num(value=None, unit="MW", evidence="unknown")
 
 
+_CACHE: dict[str, tuple] = {}
+
+
 def verify_site(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
+    """Cached per site id: the frozen layers do not change while the server runs."""
+    key = site.get("id")
+    if key and key in _CACHE:
+        return _CACHE[key]
+    result = _verify(site)
+    if key:
+        _CACHE[key] = result
+    return result
+
+
+def _verify(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     L, W, P = site.get("land", {}), site.get("water", {}), site.get("power", {})
     lon, lat = site["lon"], site["lat"]
     try:

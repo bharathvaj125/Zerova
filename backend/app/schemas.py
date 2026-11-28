@@ -16,6 +16,7 @@ class Num(BaseModel):
     unit: str
     evidence: Evidence = "unknown"
     source_id: Optional[str] = None
+    scope: Optional[str] = None  # e.g. "state average" when no district figure exists
 
 
 class Proposal(BaseModel):

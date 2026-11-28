@@ -10,8 +10,11 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -71,8 +74,11 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -136,8 +142,11 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -197,8 +206,11 @@
     "pilot": true,
     "evidence": "simulated",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -258,8 +270,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -319,8 +334,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -380,8 +398,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -441,8 +462,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -502,8 +526,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -563,8 +590,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -624,8 +654,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -685,8 +718,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -746,8 +782,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -807,8 +846,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -868,8 +910,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -929,8 +974,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -990,8 +1038,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1051,8 +1102,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1112,8 +1166,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1173,8 +1230,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1234,8 +1294,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1295,8 +1358,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1356,8 +1422,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1417,8 +1486,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1478,8 +1550,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1539,8 +1614,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1600,8 +1678,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1661,8 +1742,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1722,8 +1806,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1783,8 +1870,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1844,8 +1934,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1905,8 +1998,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {
@@ -1966,8 +2062,11 @@
     "pilot": false,
     "evidence": "unknown",
     "groundwater_stage_pct": {
-      "value": null,
-      "evidence": "unknown"
+      "value": 45.91,
+      "evidence": "reported",
+      "scope": "state average",
+      "source_id": "CGWB Dynamic Ground Water Resources of Telangana State 2024 (state average)",
+      "source_url": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541"
     },
     "resources": {
       "grid_mw": {

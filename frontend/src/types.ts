@@ -13,6 +13,7 @@ export interface Num {
   unit: string;
   evidence: Evidence;
   source_id?: string | null;
+  scope?: string | null; // e.g. "state average" when no district figure exists
 }
 
 export interface Proposal {
