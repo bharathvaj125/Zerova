@@ -1,8 +1,9 @@
 // Owner: Lingesh — compare 2-3 sites side by side (work split page 8, task 5).
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { api, DEMO_PROPOSAL } from "../api/client";
+import { Link, useSearchParams } from "react-router-dom";
+import { api } from "../api/client";
 import { useApi } from "../hooks/useApi";
+import { DEFAULT_REQUIREMENTS, describeRequirements, loadRequirements } from "../lib/requirements";
 import { Card, EvidenceBadge, Gauge, StatusBadge, VerdictBadge } from "../components/ui";
 import type { Num, SimulateResult, SiteVerification } from "../types";
 
@@ -40,19 +41,25 @@ function NumRow({ label, num, fallback = "Unknown" }: { label: string; num: Num;
 }
 
 export default function Compare() {
-  const { data: sites, loading, error } = useApi(() =>
-    api.recommend({ min_acres: 20, max_price_cr: 50, it_mw: 50 }),
-  );
+  // the same inputs as the recommendation cards, so a site never shows two different scores
+  const [saved] = useState(loadRequirements);
+  const requirements = saved ?? DEFAULT_REQUIREMENTS;
+  const [params] = useSearchParams();
+  const asked = params.get("sites");
+  const { data: sites, loading, error } = useApi(() => api.recommend(requirements));
 
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [sims, setSims] = useState<Record<string, SimulateResult>>({});
 
-  // Default to first 3 sites once loaded
+  // Start with the site(s) the visitor came from, then fill up to 3 with the next best ones
   useEffect(() => {
     if (sites && sites.length > 0 && selectedIds.length === 0) {
-      setSelectedIds(sites.slice(0, 3).map((s) => s.site_id));
+      const known = new Set(sites.map((s) => s.site_id));
+      const wanted = (asked ?? "").split(",").filter((id) => known.has(id));
+      const rest = sites.map((s) => s.site_id).filter((id) => !wanted.includes(id));
+      setSelectedIds([...wanted, ...rest].slice(0, 3));
     }
-  }, [sites, selectedIds.length]);
+  }, [sites, selectedIds.length, asked]);
 
   const selectedSites = useMemo(() => {
     if (!sites) return [];
@@ -65,14 +72,9 @@ export default function Compare() {
   useEffect(() => {
     let active = true;
     for (const site of selectedSites) {
-      if (sims[site.site_id]) continue;
+      if (sims[site.site_id] || !site.proposal) continue;
       api
-        .simulate({
-          ...DEMO_PROPOSAL,
-          region_id: site.region_id,
-          site_id: site.site_id,
-          campus_acres: site.land.area_acres.value ?? DEMO_PROPOSAL.campus_acres,
-        })
+        .simulate(site.proposal)
         .then((res) => {
           if (active) setSims((prev) => ({ ...prev, [site.site_id]: res }));
         })
@@ -95,10 +97,16 @@ export default function Compare() {
         <div>
           <h1 className="text-2xl font-bold text-ink">Compare candidate sites</h1>
           <p className="text-sm text-muted">
-            Side-by-side land, water, power verification and simulated +1 footprint for a 50 MW IT reference workload.
+            Side-by-side land, water and power checks, with the impact of adding your facility to each site.
+          </p>
+          <p className="mt-1 text-xs text-muted">
+            {saved ? "Your requirements: " : "Example requirements: "}
+            <span>{describeRequirements(requirements)}</span>
+            {" · "}
+            <Link to="/company" className="font-semibold text-brand hover:underline">Change</Link>
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link to="/recommendations" className="rounded-lg border border-black/15 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-gray-50">
             Back to recommendations
           </Link>
@@ -209,7 +217,7 @@ export default function Compare() {
                     {/* Simulated +1 Impact */}
                     <section className="rounded-lg border border-brand/20 bg-brand-light/40 p-3">
                       <div className="mb-2 flex items-center justify-between">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink">+1 Impact (50 MW IT)</h3>
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink">Impact of adding {s.proposal?.it_mw ?? "your"} MW IT</h3>
                         {sim && <VerdictBadge verdict={sim.verdict} />}
                       </div>
                       {sim ? (
@@ -248,16 +256,16 @@ export default function Compare() {
 
                   <div className="flex gap-2 border-t border-black/10 pt-3">
                     <Link
-                      to="/map"
+                      to={`/map?site=${s.site_id}`}
                       className="flex-1 rounded-lg border border-black/15 py-1.5 text-center text-xs font-semibold text-ink hover:bg-gray-50"
                     >
                       View on 3D map
                     </Link>
                     <Link
-                      to="/authority"
+                      to={`/authority?site=${s.site_id}`}
                       className="flex-1 rounded-lg bg-brand py-1.5 text-center text-xs font-semibold text-white hover:opacity-95"
                     >
-                      Simulate +1
+                      Preview in 3D
                     </Link>
                   </div>
                 </Card>

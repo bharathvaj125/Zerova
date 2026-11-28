@@ -1,6 +1,6 @@
 // Owner: Lingesh — land route guide (work split page 8, task 6).
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Card } from "../components/ui";
 
 interface StepItem {
@@ -129,7 +129,11 @@ function StepFlow({ title, badge, accent, steps }: { title: string; badge: strin
 }
 
 export default function LandRoute() {
-  const [tab, setTab] = useState<"both" | "gov" | "private">("both");
+  const [params] = useSearchParams();
+  const route = params.get("route");
+  const [tab, setTab] = useState<"both" | "gov" | "private">(
+    route === "government" ? "gov" : route === "private" ? "private" : "both",
+  );
 
   return (
     <div className="space-y-5">

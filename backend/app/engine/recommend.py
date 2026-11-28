@@ -19,7 +19,7 @@ def proposal_from(req: Requirements, site: dict) -> Proposal:
                     it_mw=it_mw, utilization=utilization,
                     cooling=cooling, pue_annual=preset["pue_annual"], pue_peak=preset["pue_peak"],
                     wue=wue, reclaimed_share={"treated": 1.0, "mixed": 0.5}.get(req.water_source, 0.0),
-                    campus_acres=req.min_acres or 25)
+                    campus_acres=req.min_acres or 25, start_year=req.start_year or 2027)
 
 
 def _score_evidence(sim) -> str:
@@ -91,6 +91,6 @@ def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]
                                         land=land, water=water, power=power, group=group,
                                         rank_score=rank, reasons=reasons,
                                         verdict=sim.verdict, score=sim.score, score_evidence=_score_evidence(sim),
-                                        proposal=proposal))
+                                        proposal=proposal, footprint=sim.footprint))
     order = {"viable": 0, "to_confirm": 1, "excluded": 2}
     return sorted(results, key=lambda r: (order[r.group], -(r.rank_score or 0)))

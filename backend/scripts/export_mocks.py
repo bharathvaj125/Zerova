@@ -44,7 +44,7 @@ calls = {
     "feedback": c.post("/api/feedback", json={"message": "demo"}),
 }
 for layer in ("districts", "telangana", "sites", "datacentres", "substations", "power_plants", "power_lines",
-              "reservoirs", "stp", "industrial_areas"):
+              "reservoirs", "stp", "industrial_areas", "groundwater"):
     calls[f"layer_{layer}"] = c.get(f"/api/layers/{layer}")
 calls["application"] = c.post("/api/applications", json={"company": "Demo Company C", "site_id": "demo-site-a",
                                                          "proposal": DEMO})

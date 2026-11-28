@@ -142,6 +142,8 @@ export interface SiteVerification {
   score_evidence: Evidence;
   /** The proposal that was screened; send it with api.submitApplication. */
   proposal: Proposal | null;
+  /** Footprint of that proposal. */
+  footprint?: Footprint | null;
 }
 
 export interface Requirements {
@@ -154,6 +156,8 @@ export interface Requirements {
   water_source?: "any" | "freshwater" | "treated" | "mixed";
   dc_type?: DcType;
   cooling?: Cooling;
+  /** Year the site is needed, taken from the wizard's availability date. */
+  start_year?: number | null;
 }
 
 export interface Projection {
@@ -199,10 +203,27 @@ export interface PublicView {
   projects: {
     name: string; operator?: string | null; status: string; it_mw: number | null; jobs: number | null;
     investment_cr?: number | null; evidence: Evidence; source_url?: string | null; people_equivalent?: number;
+    /** Only for applications made through this platform. */
+    application_id?: string; conditions?: string[]; site_water_mld?: number; peak_mw?: number; campus_ha?: number;
+    investment_note?: string | null;
   }[];
   resources: Record<Resource, { used: number | null; limit: number | null; pressure: number | null; status: Status; evidence: Evidence }>;
+  /** The same totals without applications approved here. */
+  resources_before_approvals?: PublicView["resources"];
   litres_per_person_per_day: number;
   note: string;
+}
+
+/** Screening of any clicked point. The land there is not verified. */
+export interface PointCheck {
+  region_id: string;
+  district: string;
+  lat: number;
+  lon: number;
+  pilot: boolean;
+  land: LandCheck;
+  water: WaterCheck;
+  power: PowerCheck;
 }
 
 export interface Suggestion {
@@ -213,7 +234,7 @@ export interface Suggestion {
 
 export type LayerName =
   | "districts" | "telangana" | "sites" | "datacentres" | "substations" | "power_plants"
-  | "power_lines" | "reservoirs" | "stp" | "industrial_areas";
+  | "power_lines" | "reservoirs" | "stp" | "industrial_areas" | "groundwater";
 
 export type FeatureCollection = {
   type: "FeatureCollection";

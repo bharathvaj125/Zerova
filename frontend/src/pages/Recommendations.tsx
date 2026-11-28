@@ -1,12 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
+import { DEFAULT_REQUIREMENTS, describeRequirements, loadRequirements } from "../lib/requirements";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge, VerdictBadge } from "../components/ui";
 import type { Application, Evidence, Num, Requirements, SiteVerification, Status } from "../types";
-
-const DEFAULT_REQUIREMENTS: Requirements = { min_acres: 25, max_price_cr: 40, it_mw: 50 };
 
 const GROUPS: {
   id: SiteVerification["group"];
@@ -32,6 +31,13 @@ const LAND_OWNERSHIP_LABELS: Record<SiteVerification["land"]["ownership"], strin
   unknown: "Ownership unknown",
 };
 
+const LISTING_LABELS: Record<SiteVerification["land"]["listing"], string> = {
+  available: "Listed as available",
+  allotted: "Already allotted",
+  lead: "Lead only, availability to confirm",
+  unknown: "Not published",
+};
+
 const VERIFICATION_LABELS: Record<string, string> = {
   land: "Land route",
   water: "Water supply",
@@ -41,7 +47,8 @@ const VERIFICATION_LABELS: Record<string, string> = {
 
 export default function Recommendations() {
   const location = useLocation();
-  const requirements = (location.state as Requirements | null) ?? DEFAULT_REQUIREMENTS;
+  const saved = useMemo(() => (location.state as Requirements | null) ?? loadRequirements(), [location.state]);
+  const requirements = saved ?? DEFAULT_REQUIREMENTS;
   const { data, loading, error } = useApi(() => api.recommend(requirements), [requirements]);
 
   return (
@@ -54,6 +61,14 @@ export default function Recommendations() {
         </div>
         {USE_MOCK && <Chip>Demo recommendations</Chip>}
       </header>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+        <p className="min-w-0 text-sm text-ink">
+          <span className="font-semibold">{saved ? "Your requirements: " : "Example requirements: "}</span>
+          <span>{describeRequirements(requirements)}</span>
+        </p>
+        <Link to="/company" className="text-sm font-semibold text-brand hover:underline">{saved ? "Change requirements" : "Enter your own"}</Link>
+      </div>
 
       {loading && <RecommendationsLoading />}
 
@@ -137,6 +152,7 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
       <div className="grid gap-4 py-4 sm:grid-cols-3">
         <DataGroup title="Land">
           <p className="text-xs leading-5 text-muted">{landDescription}</p>
+          <p className="text-xs leading-5 text-muted">Listing: {LISTING_LABELS[site.land.listing]}</p>
           <EvidenceValue label="Site area" value={site.land.area_acres} />
           <EvidenceValue label="Asking price" value={site.land.price_cr} />
           <p className="text-xs text-muted">Zoning: {formatCategory(site.land.zoning)}</p>
@@ -171,7 +187,7 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
         </div>
       )}
 
-      <ImpactContext site={site} />
+      <FootprintPreview site={site} />
 
       <div className="border-t border-slate-100 pt-4">
         <h3 className="text-sm font-semibold text-ink">Recommendation reasons</h3>
@@ -226,7 +242,7 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
     <div className="mt-5 border-t border-slate-100 pt-4">
       <div className="flex flex-col gap-2 sm:flex-row">
         <Link
-          to="/map"
+          to={`/map?site=${site.site_id}`}
           className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg border border-brand px-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           View on 3D Map
@@ -241,6 +257,14 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
             Send to Authority
           </button>
         )}
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <Link to={`/compare?sites=${site.site_id}`} className="font-semibold text-brand hover:underline">Compare this site</Link>
+        <Link to={`/land-route${site.land.ownership === "unknown" ? "" : `?route=${site.land.ownership}`}`} className="font-semibold text-brand hover:underline">
+          How to get this land
+        </Link>
+        <Link to="/glossary" className="text-muted hover:underline">What do these terms mean?</Link>
       </div>
 
       {!sent && open && (
@@ -275,7 +299,7 @@ function SendToAuthority({ site }: { site: SiteVerification }) {
       )}
 
       <p className="mt-2 text-xs leading-5 text-muted">
-        {canSend ? "The map opens its regional view; focusing it on this selected site is not supported yet." : "Excluded sites cannot be sent. See the reasons above."}
+        {canSend ? "Sending shares your company name and this design with the authority." : "Excluded sites cannot be sent. See the reasons above."}
       </p>
     </div>
   );
@@ -309,17 +333,30 @@ function EvidenceValue({ label, value, detail }: { label: string; value: Num | n
   );
 }
 
-function ImpactContext({ site }: { site: SiteVerification }) {
+function FootprintPreview({ site }: { site: SiteVerification }) {
+  const f = site.footprint;
+  if (!f) return null;
+  const rows: [string, string][] = [
+    ["Peak power", `${f.peak_mw.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW`],
+    ["Electricity a year", `${Math.round(f.facility_mwh).toLocaleString()} MWh`],
+    ["Site water", `${f.site_water_mld.toFixed(3)} MLD`],
+    ["CO2 a year", `${Math.round(f.carbon_t).toLocaleString()} t`],
+    ["Campus area", `${f.campus_ha.toFixed(2)} ha`],
+  ];
   return (
-    <section aria-label={`Impact context for ${site.name}`} className="border-t border-slate-100 py-4">
-      <h3 className="text-sm font-semibold text-ink">Site impact context</h3>
-      <p className="mt-1 text-xs leading-5 text-muted">Candidate-site indicators from verification data, not a calculated project footprint.</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        <EvidenceValue label="Land area" value={site.land.area_acres} />
-        <EvidenceValue label="Treated water surplus" value={site.water.treated_surplus_mld} />
-        <EvidenceValue label="District generation" value={site.power.district_generation_mw} />
+    <section aria-label={`Footprint preview for ${site.name}`} className="border-t border-slate-100 py-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-sm font-semibold text-ink">Your footprint on this site</h3>
+        <EvidenceBadge evidence="estimated" />
       </div>
-      <p className="mt-2 text-xs text-muted">No site-level project footprint is included in the recommendation response.</p>
+      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {rows.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-xs text-muted">{label}</dt>
+            <dd className="mt-0.5 break-words text-xs font-semibold text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

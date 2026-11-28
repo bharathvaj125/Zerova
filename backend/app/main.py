@@ -17,12 +17,12 @@ from .engine.projection import projection
 from .engine.recommend import recommend
 from .engine.simulate import simulate
 from .engine.suggest_ai import advise, ai_enabled
-from .engine.verify import route_for_site, verify_site
+from .engine.verify import groundwater_category, region_at, route_for_site, verify_point, verify_site
 from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.9.0")
+app = FastAPI(title="Zerova API", version="0.10.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -67,6 +67,15 @@ def layer(name: str):
     if name == "sites":
         return _points([{**s, "ownership": s["land"]["ownership"], "zoning": s["land"]["zoning"]} for s in list_sites()],
                        ("id", "name", "region_id", "district", "ownership", "zoning", "evidence"))
+    if name == "groundwater":
+        stages = {r["id"]: r.get("groundwater_stage_pct") or {} for r in list_regions()}
+        return {"type": "FeatureCollection", "features": [
+            {"type": "Feature", "geometry": f["geometry"], "properties": {
+                "region_id": f["properties"]["region_id"], "name": f["properties"].get("name"),
+                "stage_pct": stages.get(f["properties"]["region_id"], {}).get("value"),
+                "category": groundwater_category(stages.get(f["properties"]["region_id"], {}).get("value")),
+                "evidence": stages.get(f["properties"]["region_id"], {}).get("evidence", "unknown")}}
+            for f in load("districts.geojson")["features"]]}
     if name == "datacentres":
         return _points(load("facilities.json"),
                        ("id", "name", "operator", "status", "it_mw", "jobs", "district", "region_id", "evidence"))
@@ -96,6 +105,19 @@ def get_verify(site_id: str):
         raise HTTPException(404, "Unknown site")
     land, water, power = verify_site(site)
     return {"site_id": site_id, "name": site["name"], "district": site["district"],
+            "land": land, "water": water, "power": power}
+
+
+@app.get("/api/verify-point")
+def get_verify_point(lat: float, lon: float):
+    """Water and power screening for any clicked point. The land there is not verified."""
+    region_id = region_at(lon, lat)
+    if region_id is None:
+        raise HTTPException(404, "That point is outside the Telangana districts we hold")
+    region = get_region(region_id)
+    land, water, power = verify_point(lon, lat, region["id"])
+    return {"region_id": region["id"], "district": region.get("district") or region.get("name"),
+            "lat": lat, "lon": lon, "pilot": region.get("pilot", False),
             "land": land, "water": water, "power": power}
 
 
@@ -212,6 +234,7 @@ def public_view(region_id: str):
         region = get_region(region_id)
     except KeyError:
         raise HTTPException(404, "Unknown region")
+    current = _region_lookup()(region["id"])  # starting figures plus approved applications
     projects = [{"name": f["name"], "operator": f.get("operator"), "status": f["status"], "it_mw": f.get("it_mw"),
                  "buildout_it_mw": f.get("buildout_it_mw"), "jobs": f.get("jobs"),
                  "investment_cr": f.get("investment_cr"), "investment_note": f.get("investment_note"),
@@ -224,14 +247,19 @@ def public_view(region_id: str):
             sim = simulate(a.proposal)
             projects.append({"name": a.company, "operator": a.company, "status": f"application {a.status}",
                              "it_mw": a.proposal.it_mw, "jobs": None, "investment_cr": None, "evidence": "simulated",
-                             "people_equivalent": sim.people_equivalent})
+                             "people_equivalent": sim.people_equivalent, "application_id": a.id,
+                             "conditions": a.conditions if a.status == "conditional" else [],
+                             "site_water_mld": round(sim.footprint.site_water_mld, 3),
+                             "peak_mw": round(sim.footprint.peak_mw, 2),
+                             "campus_ha": round(sim.footprint.campus_ha, 2)})
     jobs_known = [p["jobs"] for p in projects if p.get("jobs")]
     return {"region_id": region_id, "name": region["name"], "district": region.get("district"),
-            "pilot": region.get("pilot", False), "projects": projects, "resources": _resource_summary(region),
+            "pilot": region.get("pilot", False), "projects": projects, "resources": _resource_summary(current),
+            "resources_before_approvals": _resource_summary(region),
             "groundwater_stage_pct": region.get("groundwater_stage_pct"),
             "population": region.get("population"), "water_stress": region.get("water_stress"),
             "ledger": summarise(load("facilities.json"), region["id"]),
-            "committed": _region_lookup()(region["id"]).get("committed"),
+            "committed": current.get("committed"),
             "jobs_disclosed": sum(jobs_known) if jobs_known else None,
             "litres_per_person_per_day": LITRES_PER_PERSON_PER_DAY,
             "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."}
@@ -241,6 +269,7 @@ def public_view(region_id: str):
 def analyst_summary():
     facs = load("facilities.json")
     apps = store.list_applications()
+    lookup = _region_lookup()
     rows = []
     for r in list_regions():
         mine = [f for f in facs if f.get("region_id") == r["id"]]
@@ -258,8 +287,11 @@ def analyst_summary():
                "reported_it_mw": sum(mw) if mw else None, "reported_buildout_it_mw": sum(build) if build else None,
                "jobs_disclosed": sum(jobs) if jobs else None,
                "applications": sum(1 for a in apps if a.proposal.region_id == r["id"]),
+               "investment_notes": sorted({f["investment_note"] for f in mine if f.get("investment_note")}),
                "ledger": summarise(facs, r["id"])}
-        for key, res in r.get("resources", {}).items():
+        current = lookup(r["id"])
+        row["committed"] = current.get("committed")
+        for key, res in current.get("resources", {}).items():
             row[key] = pressure((res.get("baseline") or {}).get("value"), (res.get("limit") or {}).get("value"))
         rows.append(row)
     return {"regions": rows, "evidence": "mixed",

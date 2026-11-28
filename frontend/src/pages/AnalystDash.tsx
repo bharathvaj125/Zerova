@@ -11,6 +11,10 @@ interface RegionSummary {
   groundwater_stage_pct: number | null;
   facilities: number | null;
   reported_it_mw: number | null;
+  investment_notes: string[];
+  water_stress_label: string | null;
+  approved_mw: number | null;
+  approved_count: number;
   jobs_disclosed: number | null;
   applications: number | null;
   grid_mw: number | null;
@@ -57,6 +61,10 @@ function readSummary(value: Record<string, unknown> | null): AnalystSummary {
       groundwater_stage_pct: readNumber(item.groundwater_stage_pct),
       facilities: readNumber(item.facilities),
       reported_it_mw: readNumber(item.reported_it_mw),
+      investment_notes: Array.isArray(item.investment_notes) ? item.investment_notes.filter((v): v is string => typeof v === "string") : [],
+      water_stress_label: typeof item.water_stress_label === "string" ? item.water_stress_label : null,
+      approved_mw: readNumber((item.committed as { grid_mw?: unknown } | null | undefined)?.grid_mw),
+      approved_count: (item.committed as { applications?: unknown[] } | null | undefined)?.applications?.length ?? 0,
       jobs_disclosed: readNumber(item.jobs_disclosed),
       applications: readNumber(item.applications),
       grid_mw: readNumber(item.grid_mw),
@@ -193,6 +201,8 @@ export default function AnalystDash() {
             </Suspense>
           </div>
 
+          <BurdenBenefit regions={regions} />
+
           <Card title="District data table" className="p-0 sm:p-0">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[780px] text-left text-sm">
@@ -228,6 +238,54 @@ export default function AnalystDash() {
         </>
       )}
     </div>
+  );
+}
+
+/** What a district gives (power, water, land) against what has been publicly promised back. */
+function BurdenBenefit({ regions }: { regions: RegionSummary[] }) {
+  const rows = regions.filter((r) => r.pilot || (r.facilities ?? 0) > 0 || (r.applications ?? 0) > 0);
+  const cell = "px-4 py-3 align-top";
+  return (
+    <Card title="Burden against benefit" className="p-0 sm:p-0">
+      <p className="px-4 pb-3 text-xs leading-5 text-muted">
+        Districts with listed data centres, applications or pilot limits. Pressures include applications approved here and use
+        simulated pilot limits. A benefit that nobody has published shows as “Not disclosed”, never as zero.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[860px] text-left text-sm">
+          <thead className="bg-slate-50 text-xs font-semibold uppercase text-muted">
+            <tr>
+              <th scope="col" rowSpan={2} className="px-4 py-2 align-bottom">District</th>
+              <th scope="colgroup" colSpan={5} className="border-l border-slate-200 px-4 py-2">Burden</th>
+              <th scope="colgroup" colSpan={2} className="border-l border-slate-200 px-4 py-2">Benefit</th>
+            </tr>
+            <tr>
+              <th scope="col" className="border-l border-slate-200 px-4 py-2">Grid used</th>
+              <th scope="col" className="px-4 py-2">Freshwater used</th>
+              <th scope="col" className="px-4 py-2">Groundwater</th>
+              <th scope="col" className="px-4 py-2">Water stress</th>
+              <th scope="col" className="px-4 py-2">Approved here</th>
+              <th scope="col" className="border-l border-slate-200 px-4 py-2">Jobs</th>
+              <th scope="col" className="px-4 py-2">Investment</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.region_id} className="border-t border-slate-100 even:bg-slate-50/50">
+                <th scope="row" className="whitespace-nowrap px-4 py-3 align-top font-medium text-ink">{r.district ?? r.name}</th>
+                <td className={`${cell} border-l border-slate-100 tabular-nums`}>{displayPercent(r.grid_mw)}</td>
+                <td className={`${cell} tabular-nums`}>{displayPercent(r.freshwater_mld)}</td>
+                <td className={`${cell} tabular-nums`}>{r.groundwater_stage_pct == null ? "Unknown" : `${r.groundwater_stage_pct}%`}</td>
+                <td className={cell}>{r.water_stress_label ?? "Unknown"}</td>
+                <td className={`${cell} tabular-nums`}>{r.approved_count ? `${r.approved_count} · ${Number((r.approved_mw ?? 0).toFixed(1))} MW peak` : "None"}</td>
+                <td className={`${cell} border-l border-slate-100 tabular-nums`}>{r.jobs_disclosed ?? "Not disclosed"}</td>
+                <td className={`${cell} max-w-56`}>{r.investment_notes.length ? r.investment_notes.join("; ") : "Not disclosed"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
   );
 }
 

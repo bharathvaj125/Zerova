@@ -2,7 +2,7 @@
 // Mock mode (default) serves src/mocks/*.json so every page works before the backend is running.
 // Real API: create frontend/.env.local with  VITE_USE_MOCK=false  and run the backend on :8000.
 import type {
-  Application, FeatureCollection, FixOption, Footprint, LayerName, Projection, Proposal, PublicView,
+  Application, FeatureCollection, FixOption, Footprint, LayerName, PointCheck, Projection, Proposal, PublicView,
   Requirements, SimulateResult, SiteVerification, Suggestion,
 } from "../types";
 
@@ -42,6 +42,8 @@ export const api = {
   footprint: (p: Proposal) => call<Footprint>("footprint", "POST", "/footprint", p),
   recommend: (req: Requirements) => call<SiteVerification[]>("recommend", "POST", "/recommend", req),
   verify: (siteId: string) => call<Record<string, unknown>>("verify", "GET", `/sites/${siteId}/verify`),
+  /** Needs the real backend: there is no mock for an arbitrary point. */
+  verifyPoint: (lat: number, lon: number) => http<PointCheck>("GET", `/verify-point?lat=${lat}&lon=${lon}`),
   simulate: (p: Proposal) => call<SimulateResult>("simulate", "POST", "/simulate", p),
   optimise: (p: Proposal) => call<FixOption[]>("optimise", "POST", "/optimise", p),
   /** Fix options + AI-written advice for the authority (advice.source tells you "ai" or "template"). */

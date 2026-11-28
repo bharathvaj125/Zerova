@@ -1,9 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Chip, Tooltip } from "../components/ui";
-import type { Role } from "../types";
-import { USE_MOCK } from "../api/client";
+import type { Application, Role } from "../types";
+import { api, USE_MOCK } from "../api/client";
+import { useApi } from "../hooks/useApi";
+import { useLanguage } from "../lib/i18n";
 
 type IconName = "home" | "building" | "chart" | "map" | "file" | "pin" | "book" | "compass" | "menu" | "bell" | "close";
 
@@ -88,6 +90,9 @@ const ICON_PATHS: Record<IconName, string[]> = {
   close: ["m6 6 12 12", "M18 6 6 18"],
 };
 
+/** Telugu labels apply to the public workspace only. */
+const PUBLIC_NAV_KEYS: Record<string, string> = { "/public": "nav.myDistrict", "/map": "nav.map", "/glossary": "nav.help" };
+
 function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
   return (
     <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -127,6 +132,7 @@ function SidebarContent({
   onRoleChange: (nextRole: Role) => void;
   onNavigate?: () => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="flex h-full flex-col bg-white">
       <NavLink to="/" onClick={onNavigate} className="flex h-[76px] items-center gap-3 border-b border-slate-100 px-5">
@@ -155,7 +161,7 @@ function SidebarContent({
                 className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? "bg-brand-light text-brand" : "text-slate-600 hover:bg-slate-50 hover:text-ink"}`}
               >
                 <Icon name={item.icon} className="h-[18px] w-[18px] shrink-0" />
-                <span>{item.label}</span>
+                <span>{role === "public" && PUBLIC_NAV_KEYS[item.to] ? t(PUBLIC_NAV_KEYS[item.to]) : item.label}</span>
               </NavLink>
             ))}
           </motion.div>
@@ -173,6 +179,62 @@ function SidebarContent({
 function getPageTitle(pathname: string) {
   if (pathname.startsWith("/report/")) return "Project report";
   return PAGE_TITLES[pathname] ?? "ZEROVA";
+}
+
+const NOTICE_STATUSES: Record<Role, Application["status"][]> = {
+  company: ["submitted", "under_review", "approved", "conditional", "rejected"],
+  authority: ["submitted", "under_review"],
+  // submitted proposals are private until the authority takes them up
+  public: ["under_review", "approved", "conditional"],
+  analyst: ["under_review", "approved", "conditional"],
+};
+
+/** The latest applications that matter to the current workspace. */
+function Notifications({ role }: { role: Role }) {
+  const [open, setOpen] = useState(false);
+  const { data, error, loading } = useApi<Application[]>(() => (open ? api.applications() : Promise.resolve([])), [open]);
+  const items = (data ?? [])
+    .filter((a) => NOTICE_STATUSES[role].includes(a.status))
+    .sort((a, b) => b.submitted_at.localeCompare(a.submitted_at))
+    .slice(0, 5);
+
+  return (
+    <div className="relative">
+      <Tooltip content="Notifications">
+        <button
+          type="button"
+          aria-label="Notifications"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+          className="relative rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          <Icon name="bell" />
+        </button>
+      </Tooltip>
+      {open && (
+        <div className="fixed right-3 top-[68px] z-50 w-[min(20rem,calc(100vw-1.5rem))] rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
+          <p className="text-sm font-semibold text-ink">{role === "authority" ? "Waiting for a decision" : "Latest applications"}</p>
+          {loading && <p className="mt-2 text-sm text-muted">Loading…</p>}
+          {error && <p className="mt-2 text-sm text-rose-700">Could not load applications.</p>}
+          {!loading && !error && items.length === 0 && <p className="mt-2 text-sm text-muted">Nothing new.</p>}
+          <ul className="mt-2 space-y-1">
+            {items.map((a) => (
+              <li key={a.id}>
+                <Link
+                  to={role === "authority" ? `/authority?app=${a.id}` : role === "company" ? `/report/${a.id}` : `/public?district=${a.proposal.region_id}`}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50"
+                >
+                  <span className="block font-medium text-ink">{a.company}</span>
+                  <span className="block text-xs text-muted">{a.id} · {a.status.replace("_", " ")} · {a.proposal.it_mw} MW</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default function AppShell() {
@@ -238,11 +300,12 @@ export default function AppShell() {
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             {USE_MOCK && <Chip className="hidden sm:inline-flex">Mock data</Chip>}
-            <Tooltip content="Notifications">
-              <button type="button" aria-label="Notifications" className="relative rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-                <Icon name="bell" />
-              </button>
+            <Tooltip content="Help and glossary">
+              <Link to="/glossary" aria-label="Help and glossary" className="flex h-9 w-9 items-center justify-center rounded-lg text-base font-bold text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                ?
+              </Link>
             </Tooltip>
+            <Notifications key={`${role}:${pathname}`} role={role} />
             <span className="h-8 w-px bg-slate-200" aria-hidden="true" />
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-light text-sm font-semibold text-brand" aria-hidden="true">Z</span>

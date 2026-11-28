@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { Card, Chip, Stepper } from "../components/ui";
 import { useApi } from "../hooks/useApi";
+import { loadRequirements, saveRequirements } from "../lib/requirements";
 import type { Cooling, DcType, Requirements } from "../types";
 
 interface RegionOption {
@@ -133,8 +134,11 @@ function formatNumber(value: number | null | undefined, unit: string) {
 export default function CompanyWizard() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
-  const [requirements, setRequirements] = useState<Requirements>({});
-  const [availabilityDate, setAvailabilityDate] = useState("");
+  const [requirements, setRequirements] = useState<Requirements>(() => loadRequirements() ?? {});
+  const [availabilityDate, setAvailabilityDate] = useState(() => {
+    const year = loadRequirements()?.start_year;
+    return year ? `${year}-01-01` : "";
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { data: rawRegions, error: regionLoadError, loading: regionsLoading } = useApi(() => api.regions());
 
@@ -167,7 +171,10 @@ export default function CompanyWizard() {
       return;
     }
 
-    navigate("/recommendations", { state: requirements });
+    const year = Number(availabilityDate.slice(0, 4));
+    const submitted: Requirements = { ...requirements, start_year: Math.min(2055, Math.max(2026, year)) };
+    saveRequirements(submitted);
+    navigate("/recommendations", { state: submitted });
   };
 
   const selectedRegion = regions.find((region) => region.id === requirements.region);
@@ -298,7 +305,7 @@ export default function CompanyWizard() {
                     <label htmlFor="availability-date" className="block text-sm font-semibold text-ink">Required availability date</label>
                     <input id="availability-date" type="date" value={availabilityDate} onChange={(event) => { setAvailabilityDate(event.target.value); setErrors({}); }} className={INPUT_CLASS} aria-invalid={Boolean(errors.availabilityDate)} aria-describedby={errors.availabilityDate ? "availability-error" : "availability-hint"} />
                     {errors.availabilityDate && <p id="availability-error" className={ERROR_CLASS} role="alert">{errors.availabilityDate}</p>}
-                    <p id="availability-hint" className="mt-1.5 text-xs leading-5 text-muted">Used for planning context in this wizard. The current recommendations contract does not accept a date.</p>
+                    <p id="availability-hint" className="mt-1.5 text-xs leading-5 text-muted">The year is used as the project start year in the impact timeline.</p>
                   </div>
                 </div>
               )}
@@ -373,7 +380,7 @@ export default function CompanyWizard() {
                       <ReviewRow label="Cooling" value={COOLING_OPTIONS.find((option) => option.value === requirements.cooling)?.label ?? "Not provided"} />
                     </ReviewSection>
                   </div>
-                  <p className="text-xs leading-5 text-muted">Recommendations use the shared project requirements. Availability date is displayed here for reference and is not sent because it is not part of the current API contract.</p>
+                  <p className="text-xs leading-5 text-muted">Recommendations use these requirements. The availability year becomes the project start year. Buy or lease is shown as a note, because no source publishes those terms.</p>
                 </div>
               )}
             </motion.section>

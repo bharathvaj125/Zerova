@@ -27,11 +27,10 @@ export type { TooltipProps } from "./Tooltip";
 export { Skeleton } from "./Skeleton";
 export type { SkeletonProps } from "./Skeleton";
 
-export function PageHeader({ title, owner, children }: { title: string; owner: string; children?: ReactNode }) {
+export function PageHeader({ title, children }: { title: string; owner?: string; children?: ReactNode }) {
   return (
     <div className="mb-5">
       <h1 className="text-2xl font-bold">{title}</h1>
-      <p className="text-sm text-muted">Owner: {owner}</p>
       {children}
     </div>
   );

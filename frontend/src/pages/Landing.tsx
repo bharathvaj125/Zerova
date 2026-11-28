@@ -169,6 +169,10 @@ export default function Landing() {
           <p className="text-xs font-bold uppercase tracking-wider text-brand">Why better planning matters</p>
           <h2 id="challenges-title" className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Data centre growth brings connected challenges.</h2>
           <p className="mt-3 leading-7 text-slate-600">Responsible development starts by understanding the pressures around a potential site, not just the needs inside the fence.</p>
+          <p className="mt-4 rounded-lg border border-brand/20 bg-brand-light px-4 py-3 text-sm leading-6 text-ink">
+            Data centres used about <strong>415 TWh</strong> of electricity worldwide in 2024. The IEA projects about <strong>945 TWh by 2030</strong>.{" "}
+            <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noreferrer" className="font-semibold text-brand underline">IEA, Energy and AI</a>
+          </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {CHALLENGES.map((item) => (

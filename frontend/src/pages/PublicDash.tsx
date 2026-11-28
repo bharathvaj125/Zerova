@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
+import { useLanguage } from "../lib/i18n";
 import { Card, Chip, EvidenceBadge, Skeleton, StatTile, StatusBadge } from "../components/ui";
 import type { Evidence, Num, PublicView, Resource, Status } from "../types";
 
@@ -11,13 +13,6 @@ interface DistrictOption {
   name: string;
   pilot: boolean;
 }
-
-const RESOURCE_LABELS: Record<Resource, string> = {
-  grid_mw: "District power use",
-  freshwater_mld: "District freshwater use",
-  reclaimed_mld: "District reclaimed water use",
-  land_ha: "District land use",
-};
 
 const RESOURCE_UNITS: Record<Resource, string> = {
   grid_mw: "MW",
@@ -43,6 +38,12 @@ const PROJECT_STATUS: Record<string, { label: string; explanation: string }> = {
   operational: { label: "Operational", explanation: "The project is reported as operating." },
   rejected: { label: "Rejected", explanation: "The application is reported as rejected." },
   announced: { label: "Announced", explanation: "The project has been announced. Approval or construction is not indicated by this status." },
+};
+
+const STATUS_KEYS: Record<string, string> = {
+  Operational: "status.operating", "Under construction": "status.underConstruction",
+  Announced: "status.announced", "Under review": "status.underReview",
+  Approved: "status.approved", "Approved with conditions": "status.conditional",
 };
 
 function displayStatus(status: string) {
@@ -94,7 +95,10 @@ function getSources(data: PublicView) {
 }
 
 export default function PublicDash() {
-  const [districtId, setDistrictId] = useState("tg-rangareddy");
+  const [params, setParams] = useSearchParams();
+  const districtId = params.get("district") ?? "tg-rangareddy";
+  const setDistrictId = (id: string) => setParams({ district: id }, { replace: true });
+  const { language, setLanguage, t } = useLanguage();
   const { data: rawDistricts, loading: districtsLoading, error: districtsError } = useApi(() => api.regions());
   const { data, loading, error } = useApi(() => api.publicView(districtId), [districtId]);
 
@@ -114,14 +118,28 @@ export default function PublicDash() {
     <div className="mx-auto w-full max-w-7xl space-y-6 pb-8 sm:space-y-8">
       <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">Public district view</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">{t("public.viewLabel")}</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            What is happening in {data && isMatchingDistrict ? data.district ?? data.name : selectedDistrict?.district ?? "your district"}?
+            {t("public.heading", { district: data && isMatchingDistrict ? data.district ?? data.name : selectedDistrict?.district ?? "…" })}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Project updates and resource information made easier to understand.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{t("public.subheading")}</p>
+          <div className="mt-3 inline-flex gap-1 rounded-lg bg-slate-100 p-1" role="group" aria-label="Language">
+            {([["en", "English"], ["te", "తెలుగు"]] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                lang={id}
+                aria-pressed={language === id}
+                onClick={() => setLanguage(id)}
+                className={`rounded-md px-3 py-1 text-sm font-medium ${language === id ? "bg-white text-brand shadow-sm" : "text-slate-600 hover:text-ink"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="w-full sm:max-w-xs">
-          <label htmlFor="district-select" className="mb-1.5 block text-sm font-semibold text-ink">Choose a district</label>
+          <label htmlFor="district-select" className="mb-1.5 block text-sm font-semibold text-ink">{t("public.chooseDistrict")}</label>
           <select
             id="district-select"
             value={districtId}
@@ -168,28 +186,55 @@ export default function PublicDash() {
 
           <section aria-labelledby="district-overview-title">
             <div className="mb-4">
-              <h2 id="district-overview-title" className="text-lg font-semibold text-ink">District overview</h2>
+              <h2 id="district-overview-title" className="text-lg font-semibold text-ink">{t("public.overview")}</h2>
               <p className="mt-1 text-sm text-muted">Figures are shown with the evidence label supplied by the data.</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <StatTile
-                label="Jobs disclosed"
-                value={<EvidenceValue value={data.jobs_disclosed} evidence="unknown" missingLabel="Not disclosed" />}
+                label={t("public.jobs")}
+                value={<EvidenceValue value={data.jobs_disclosed} evidence="unknown" missingLabel={t("public.notDisclosed")} />}
                 supportingText={data.jobs_disclosed === null ? "No public job total is available for this district." : "District total from disclosed project records. Evidence metadata is not provided."}
               />
               <ResourceTile resource="freshwater_mld" data={data} />
               <ResourceTile resource="grid_mw" data={data} />
               <ResourceTile resource="land_ha" data={data} />
             </div>
-            <div className="mt-3 max-w-sm">
+            {data.committed && data.committed.applications.length > 0 && (
+              <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                {t("public.includes", {
+                  count: data.committed.applications.length,
+                  grid: Number(data.committed.grid_mw.toFixed(1)),
+                  land: Number(data.committed.land_ha.toFixed(1)),
+                })}
+              </p>
+            )}
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <ResourceTile resource="reclaimed_mld" data={data} />
+              <StatTile
+                label={t("public.groundwater")}
+                value={<EvidenceValue value={data.groundwater_stage_pct?.value} evidence={data.groundwater_stage_pct?.evidence ?? "unknown"} unit="%" missingLabel={t("status.unknown")} />}
+                supportingText="CGWB stage of extraction for the district"
+                className="h-full"
+              />
+              <StatTile
+                label={t("public.waterStress")}
+                value={<span className="inline-flex flex-wrap items-center gap-1.5"><span className="font-semibold text-ink">{data.water_stress?.label ?? t("status.unknown")}</span>{data.water_stress?.label && <EvidenceBadge evidence={data.water_stress.evidence} />}</span>}
+                supportingText="WRI Aqueduct baseline water stress"
+                className="h-full"
+              />
+              <StatTile
+                label={t("public.population")}
+                value={<EvidenceValue value={data.population?.value == null ? data.population?.value : Math.round(data.population.value)} evidence={data.population?.evidence ?? "unknown"} missingLabel={t("status.unknown")} />}
+                supportingText={data.population?.year ? `WorldPop estimate, ${data.population.year}` : "WorldPop estimate"}
+                className="h-full"
+              />
             </div>
           </section>
 
           <section aria-labelledby="projects-title">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 id="projects-title" className="text-lg font-semibold text-ink">Projects coming to this district</h2>
+                <h2 id="projects-title" className="text-lg font-semibold text-ink">{t("public.projects")}</h2>
                 <p className="mt-1 text-sm text-muted">Only projects returned by the public data source are listed.</p>
               </div>
             </div>
@@ -204,15 +249,23 @@ export default function PublicDash() {
                   const status = displayStatus(project.status);
                   return (
                     <motion.div key={`${project.name}-${project.operator ?? ""}-${index}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, delay: Math.min(index * 0.04, 0.2) }}>
-                      <Card className="h-full" title={project.name || "Project name not disclosed"} actions={<Chip>{status.label}</Chip>}>
+                      <Card className="h-full" title={project.name || "Project name not disclosed"} actions={<Chip>{STATUS_KEYS[status.label] ? t(STATUS_KEYS[status.label]) : status.label}</Chip>}>
                         {project.operator && <p className="-mt-2 mb-4 text-sm text-muted">{project.operator}</p>}
                         <div className="grid gap-3 sm:grid-cols-2">
-                          <ProjectValue label="Power requirement" value={project.it_mw} unit="MW" evidence={project.evidence} />
-                          <ProjectValue label="Jobs disclosed" value={project.jobs} evidence={project.evidence} missingLabel="Not disclosed" />
-                          <ProjectValue label="Investment disclosed" value={project.investment_cr} unit="INR crore" evidence={project.evidence} missingLabel="Not disclosed" />
-                          <ProjectValue label="Project water usage" value={undefined} evidence="unknown" missingLabel="Not disclosed" />
-                          <ProjectValue label="Project land use" value={undefined} unit="ha" evidence="unknown" missingLabel="Not disclosed" />
+                          <ProjectValue label={t("public.power")} value={project.it_mw} unit="MW" evidence={project.evidence} missingLabel={t("public.notDisclosed")} />
+                          <ProjectValue label={t("public.jobs")} value={project.jobs} evidence={project.evidence} missingLabel={t("public.notDisclosed")} />
+                          <ProjectValue label={t("public.investment")} value={project.investment_cr} unit="INR crore" evidence={project.evidence} missingLabel={project.investment_note ?? t("public.notDisclosed")} />
+                          <ProjectValue label={t("public.waterUse")} value={project.site_water_mld} unit="MLD" evidence={project.site_water_mld == null ? "unknown" : "simulated"} missingLabel={t("public.notDisclosed")} />
+                          <ProjectValue label={t("public.landUse")} value={project.campus_ha} unit="ha" evidence={project.campus_ha == null ? "unknown" : "simulated"} missingLabel={t("public.notDisclosed")} />
                         </div>
+                        {project.conditions && project.conditions.length > 0 && (
+                          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3">
+                            <h3 className="text-sm font-semibold text-ink">{t("public.conditions")}</h3>
+                            <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink">
+                              {project.conditions.map((condition) => <li key={condition}>{condition}</li>)}
+                            </ul>
+                          </div>
+                        )}
                         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
                           <h3 className="text-sm font-semibold text-ink">Status timeline</h3>
                           <ol aria-label={`Status timeline for ${project.name || "project"}`} className="mt-3">
@@ -228,9 +281,8 @@ export default function PublicDash() {
                         </div>
                         {typeof project.people_equivalent === "number" && Number.isFinite(project.people_equivalent) && (
                           <p className="mt-3 text-sm leading-6 text-ink">
-                            Water-use comparison: approximately {" "}
-                            <EvidenceValue value={project.people_equivalent} evidence={project.evidence} />{" "}
-                            people’s daily water consumption, as supplied by the API.
+                            {t("public.waterEquivalent", { people: project.people_equivalent.toLocaleString() })}{" "}
+                            <EvidenceBadge evidence={project.evidence} />
                           </p>
                         )}
                         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -246,7 +298,7 @@ export default function PublicDash() {
           </section>
 
           <section aria-labelledby="sources-title">
-            <Card title={<span id="sources-title">Sources and data notes</span>}>
+            <Card title={<span id="sources-title">{t("public.sources")}</span>}>
               {sources.length > 0 ? (
                 <ul className="space-y-3">
                   {sources.map((source, index) => (
@@ -264,26 +316,77 @@ export default function PublicDash() {
               <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-muted">District resource values do not include source links in the current API response. Their evidence labels are shown with each value.</p>
             </Card>
           </section>
+
+          <FeedbackForm key={districtId} district={data.district ?? data.name} />
         </motion.div>
       )}
     </div>
   );
 }
 
+function FeedbackForm({ district }: { district: string }) {
+  const { t } = useLanguage();
+  const [message, setMessage] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!message.trim()) return;
+    setState("sending");
+    try {
+      await api.feedback(message.trim(), district);
+      setState("sent");
+      setMessage("");
+    } catch {
+      setState("failed");
+    }
+  };
+
+  return (
+    <section aria-label={t("public.feedback")}>
+      <Card title={t("public.feedback")}>
+        <form onSubmit={submit} className="space-y-3">
+          <label htmlFor="public-feedback" className="block text-sm text-muted">{t("public.feedbackHint")}</label>
+          <textarea
+            id="public-feedback"
+            required
+            rows={3}
+            maxLength={1000}
+            value={message}
+            onChange={(event) => { setMessage(event.target.value); setState("idle"); }}
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="submit" disabled={state === "sending" || !message.trim()} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-[#0f5859] disabled:cursor-not-allowed disabled:opacity-60">
+              {t("public.send")}
+            </button>
+            <Link to="/glossary" className="text-sm text-brand hover:underline">{t("nav.help")}</Link>
+            <p role="status" className="text-sm">
+              {state === "sent" && <span className="text-emerald-800">{t("public.thanks")}</span>}
+              {state === "failed" && <span className="text-rose-700">{t("public.feedbackError")}</span>}
+            </p>
+          </div>
+        </form>
+      </Card>
+    </section>
+  );
+}
+
 function ResourceTile({ resource, data }: { resource: Resource; data: PublicView }) {
+  const { t } = useLanguage();
   const item = data.resources[resource];
   const status: Status = item?.status ?? "unknown";
   const supportingText = item?.limit == null ? (
     "Limit not disclosed"
   ) : (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      District limit: {item.limit.toLocaleString(undefined, { maximumFractionDigits: 2 })} {RESOURCE_UNITS[resource]}
+      {t("public.limit")}: {item.limit.toLocaleString(undefined, { maximumFractionDigits: 2 })} {RESOURCE_UNITS[resource]}
       <EvidenceBadge evidence={item.evidence ?? "unknown"} />
     </span>
   );
   return (
     <StatTile
-      label={RESOURCE_LABELS[resource]}
+      label={t(`resource.${resource}`)}
       value={<EvidenceValue value={item?.used} evidence={item?.evidence ?? "unknown"} unit={RESOURCE_UNITS[resource]} missingLabel="Unknown" />}
       supportingText={supportingText}
       className="h-full"

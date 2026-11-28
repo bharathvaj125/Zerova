@@ -4,7 +4,7 @@
  * Renders the building plus per-tab infrastructure overlays.
  * All data passed as props — no API calls here.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import type { MapViewState } from "@deck.gl/core";
 import type { Layer } from "@deck.gl/core";
@@ -12,6 +12,8 @@ import Map from "react-map-gl/maplibre";
 import type { FeatureCollection, Footprint, Verdict } from "../../types";
 import {
   buildingLayer,
+  districtPressureLayer,
+  drawRingLayers,
   electricityLayers,
   environmentLayers,
   landLayers,
@@ -46,6 +48,10 @@ export interface ImpactOverlayProps {
   sites:          FeatureCollection | null;
   industrialAreas:FeatureCollection | null;
   districts:      FeatureCollection | null;
+
+  /** "district" zooms out and shows the whole district as a pressure column. */
+  mode:             "building" | "district";
+  districtPressure: number | null;
 }
 
 function viewForCoord(coord: Coord2): MapViewState {
@@ -70,17 +76,37 @@ function wideViewForEnv(coord: Coord2): MapViewState {
   };
 }
 
+/** 0..1 repeating clock for the draw rings; stays still when the visitor prefers reduced motion. */
+function useRingPhase(running: boolean): number {
+  const [phase, setPhase] = useState(0.35);
+  useEffect(() => {
+    if (!running || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setPhase((p) => (p + 0.025) % 1), 60);
+    return () => window.clearInterval(timer);
+  }, [running]);
+  return phase;
+}
+
+/** Far enough out to see the whole district column. */
+function districtView(coord: Coord2): MapViewState {
+  return { longitude: coord[0], latitude: coord[1], zoom: 8, pitch: 45, bearing: 0, transitionDuration: 1000 };
+}
+
 export default function ImpactOverlay(props: ImpactOverlayProps) {
   const { coord, footprint, verdict, projPressure, activeTab, regionId } = props;
 
   const [viewState, setViewState] = useState<MapViewState>(() => viewForCoord(coord));
 
-  // Fly whenever coord or tab changes.
+  const wide = props.mode === "district" || activeTab === "environment";
+
+  // Fly whenever coord, tab or view mode changes.
   useEffect(() => {
-    setViewState(
-      activeTab === "environment" ? wideViewForEnv(coord) : viewForCoord(coord)
-    );
-  }, [coord[0], coord[1], activeTab]); // eslint-disable-line react-hooks/exhaustive-deps
+    setViewState(props.mode === "district" ? districtView(coord) : wide ? wideViewForEnv(coord) : viewForCoord(coord));
+  }, [coord[0], coord[1], wide, props.mode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const showWaterRing = !wide && !!footprint && (activeTab === "overview" || activeTab === "water");
+  const showPowerRing = !wide && !!footprint && (activeTab === "overview" || activeTab === "electricity");
+  const ringPhase = useRingPhase(showWaterRing || showPowerRing);
 
   // --- building ---
   // visual only (labelled "not to scale"): height follows peak MW, or the pressure while the timeline is in use
@@ -102,37 +128,55 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
 
   // the ring is the campus area as a circle; the building sits inside it
   const campusRadius = footprint ? Math.max(40, Math.sqrt(footprint.campus_ha * 10_000 / Math.PI)) : 120;
-  const building = buildingLayer({ coord, heightMetres: buildingH, radiusMetres: campusRadius * 0.6, colour: buildingC });
 
-  // --- per-tab infrastructure layers ---
-  let infraLayers: Layer[] = [];
+  // Rebuilt only when their own inputs change. The rings tick many times a second, and rebuilding the
+  // building each time would restart its rise from the ground every tick.
+  const baseLayers = useMemo<Layer[]>(() => {
+    const building = buildingLayer({ coord, heightMetres: buildingH, radiusMetres: campusRadius * 0.6, colour: buildingC });
 
-  if (activeTab === "water") {
-    infraLayers = waterLayers({ reservoirs: props.reservoirs, stp: props.stpLayer });
-  } else if (activeTab === "electricity") {
-    infraLayers = electricityLayers({
-      substations: props.substations,
-      powerLines:  props.powerLines,
-      powerPlants: props.powerPlants,
-    });
-  } else if (activeTab === "land") {
-    infraLayers = landLayers({
-      sites:           props.sites,
-      industrialAreas: props.industrialAreas,
-      campusCoord:     coord,
-      campusRadiusM:   campusRadius,
-    });
-  } else if (activeTab === "environment") {
-    infraLayers = environmentLayers({
-      districts:   props.districts,
-      regionId,
-      carbonT:     footprint?.carbon_t ?? null,
-      maxCarbonT:  ENV_CARBON_CEIL,
-    });
-  }
-  // "overview" just shows the building
+    // --- per-tab infrastructure layers ---
+    let infraLayers: Layer[] = [];
 
-  const allLayers: Layer[] = [building, ...infraLayers];
+    if (activeTab === "water") {
+      infraLayers = waterLayers({ reservoirs: props.reservoirs, stp: props.stpLayer });
+    } else if (activeTab === "electricity") {
+      infraLayers = electricityLayers({
+        substations: props.substations,
+        powerLines:  props.powerLines,
+        powerPlants: props.powerPlants,
+      });
+    } else if (activeTab === "land") {
+      infraLayers = landLayers({
+        sites:           props.sites,
+        industrialAreas: props.industrialAreas,
+        campusCoord:     coord,
+        campusRadiusM:   campusRadius,
+      });
+    } else if (activeTab === "environment") {
+      infraLayers = environmentLayers({
+        districts:   props.districts,
+        regionId,
+        carbonT:     footprint?.carbon_t ?? null,
+        maxCarbonT:  ENV_CARBON_CEIL,
+      });
+    }
+    // "overview" just shows the building
+    return [building, ...infraLayers];
+  }, [coord[0], coord[1], buildingH, campusRadius, buildingC, activeTab, regionId, footprint?.carbon_t, // eslint-disable-line react-hooks/exhaustive-deps
+    props.reservoirs, props.stpLayer, props.substations, props.powerLines, props.powerPlants,
+    props.sites, props.industrialAreas, props.districts]);
+
+  const districtLayers = useMemo<Layer[]>(
+    () => (props.mode === "district"
+      ? districtPressureLayer({ districts: props.districts, regionId, pressure: props.districtPressure })
+      : []),
+    [props.mode, props.districts, regionId, props.districtPressure],
+  );
+
+  const rings = drawRingLayers({
+    coord, baseRadiusM: campusRadius, phase: ringPhase, water: showWaterRing, power: showPowerRing,
+  });
+  const allLayers: Layer[] = props.mode === "district" ? districtLayers : [...rings, ...baseLayers];
 
   return (
     <DeckGL

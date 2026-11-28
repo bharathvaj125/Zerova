@@ -272,3 +272,46 @@ def test_real_feature_names_are_not_attached_to_simulated_distances():
     _, water, _ = verify_site(get_site("demo-site-b"))
     assert water.reservoir_km.evidence == "simulated"
     assert water.reservoir_name is None and water.stp_name is None
+
+
+def _fresh_client(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from app import store
+    from app.main import app
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "views.db")
+    store.init()
+    return TestClient(app)
+
+
+def test_public_and_analyst_totals_include_approvals(monkeypatch, tmp_path):
+    client = _fresh_client(monkeypatch, tmp_path)
+    before = client.get("/api/public/tg-rangareddy").json()["resources"]["grid_mw"]["used"]
+    original = client.get("/api/applications/APP-001").json()["proposal"]
+    fixed = {**original, "reclaimed_share": 1.0}
+    done = client.patch("/api/applications/APP-001", json={
+        "status": "conditional", "conditions": ["Use 100% treated wastewater for cooling"], "proposal": fixed})
+    assert done.status_code == 200
+    public = client.get("/api/public/tg-rangareddy").json()
+    assert public["resources"]["grid_mw"]["used"] == pytest.approx(before + 70)
+    assert "APP-001" in public["committed"]["applications"]
+    card = next(p for p in public["projects"] if p.get("application_id") == "APP-001")
+    assert card["conditions"] == ["Use 100% treated wastewater for cooling"]
+    row = next(r for r in client.get("/api/analyst/summary").json()["regions"] if r["region_id"] == "tg-rangareddy")
+    assert row["grid_mw"] == pytest.approx(public["resources"]["grid_mw"]["pressure"])
+    assert "APP-001" in row["committed"]["applications"]
+
+
+def test_verify_any_point(monkeypatch, tmp_path):
+    client = _fresh_client(monkeypatch, tmp_path)
+    inside = client.get("/api/verify-point", params={"lat": 17.14027, "lon": 78.40924}).json()
+    assert inside["region_id"] == "tg-rangareddy"
+    assert inside["land"]["route"] == "to_confirm"
+    assert inside["power"]["substation_km"]["value"] is not None
+    assert client.get("/api/verify-point", params={"lat": 12.97, "lon": 77.59}).status_code == 404
+
+
+def test_availability_year_and_footprint_on_recommendations(monkeypatch, tmp_path):
+    client = _fresh_client(monkeypatch, tmp_path)
+    rows = client.post("/api/recommend", json={"it_mw": 50, "start_year": 2029}).json()
+    assert all(r["proposal"]["start_year"] == 2029 for r in rows)
+    assert all(r["footprint"]["peak_mw"] > 0 for r in rows)

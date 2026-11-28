@@ -19,6 +19,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 1,
@@ -42,10 +43,19 @@
           "reported_buildout_it_mw": null
         }
       },
-      "grid_mw": 0.625,
-      "freshwater_mld": 0.3,
-      "reclaimed_mld": 0.2,
-      "land_ha": 0.5
+      "committed": {
+        "applications": [
+          "APP-002"
+        ],
+        "grid_mw": 43.5,
+        "freshwater_mld": 0.187,
+        "reclaimed_mld": 0.187,
+        "land_ha": 8.094
+      },
+      "grid_mw": 0.73375,
+      "freshwater_mld": 0.39359999999999995,
+      "reclaimed_mld": 0.5744,
+      "land_ha": 0.5202342999999999
     },
     {
       "region_id": "tg-rangareddy",
@@ -66,6 +76,7 @@
       "reported_buildout_it_mw": 1331.5,
       "jobs_disclosed": null,
       "applications": 3,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 15,
@@ -89,6 +100,7 @@
           "reported_buildout_it_mw": 850.0
         }
       },
+      "committed": null,
       "grid_mw": 0.775,
       "freshwater_mld": 0.75,
       "reclaimed_mld": 0.1,
@@ -113,6 +125,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 1,
@@ -136,10 +149,19 @@
           "reported_buildout_it_mw": null
         }
       },
-      "grid_mw": 0.6666666666666666,
-      "freshwater_mld": 0.7999999999999999,
+      "committed": {
+        "applications": [
+          "APP-004"
+        ],
+        "grid_mw": 16.0,
+        "freshwater_mld": 0.024,
+        "reclaimed_mld": 0.0,
+        "land_ha": 6.07
+      },
+      "grid_mw": 0.72,
+      "freshwater_mld": 0.816,
       "reclaimed_mld": 0.0,
-      "land_ha": 0.4166666666666667
+      "land_ha": 0.42678381666666665
     },
     {
       "region_id": "tg-yadadri-bhongiri",
@@ -160,6 +182,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 1,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -183,6 +206,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": 0.3333333333333333,
       "reclaimed_mld": null,
@@ -207,6 +231,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -230,6 +255,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -254,6 +280,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -277,6 +304,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -301,6 +329,10 @@
       "reported_buildout_it_mw": 500.0,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [
+        "Up to \u20b970,000 crore (~$8.4B); TPG separately funding ~half of a related $2B project",
+        "\u20b910,500 crore (~$1.2B)"
+      ],
       "ledger": {
         "operating": {
           "listings": 5,
@@ -324,6 +356,7 @@
           "reported_buildout_it_mw": 490.0
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -348,6 +381,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -371,6 +405,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -395,6 +430,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -418,6 +454,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -442,6 +479,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -465,6 +503,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -489,6 +528,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -512,6 +552,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -536,6 +577,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -559,6 +601,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -583,6 +626,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 1,
@@ -606,6 +650,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -630,6 +675,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -653,6 +699,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -677,6 +724,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -700,6 +748,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -724,6 +773,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -747,6 +797,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -771,6 +822,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -794,6 +846,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -818,6 +871,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -841,6 +895,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -865,6 +920,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -888,6 +944,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -912,6 +969,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -935,6 +993,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -959,6 +1018,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -982,6 +1042,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1006,6 +1067,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1029,6 +1091,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1053,6 +1116,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1076,6 +1140,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1100,6 +1165,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1123,6 +1189,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1147,6 +1214,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1170,6 +1238,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1194,6 +1263,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1217,6 +1287,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1241,6 +1312,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1264,6 +1336,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1288,6 +1361,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1311,6 +1385,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1335,6 +1410,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1358,6 +1434,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1382,6 +1459,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1405,6 +1483,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1429,6 +1508,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1452,6 +1532,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1476,6 +1557,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1499,6 +1581,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,
@@ -1523,6 +1606,7 @@
       "reported_buildout_it_mw": null,
       "jobs_disclosed": null,
       "applications": 0,
+      "investment_notes": [],
       "ledger": {
         "operating": {
           "listings": 0,
@@ -1546,6 +1630,7 @@
           "reported_buildout_it_mw": null
         }
       },
+      "committed": null,
       "grid_mw": null,
       "freshwater_mld": null,
       "reclaimed_mld": null,

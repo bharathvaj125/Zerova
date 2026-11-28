@@ -144,6 +144,7 @@ class SiteVerification(BaseModel):
     score: Optional[float] = None
     score_evidence: Evidence = "unknown"
     proposal: Optional[Proposal] = None
+    footprint: Optional[Footprint] = None  # of that proposal
 
 
 class Requirements(BaseModel):
@@ -156,6 +157,7 @@ class Requirements(BaseModel):
     water_source: Literal["any", "freshwater", "treated", "mixed"] = "any"
     dc_type: DcType = "ai"
     cooling: Cooling = "hybrid"
+    start_year: Optional[int] = Field(default=None, ge=2026, le=2055)  # from the required availability date
 
 
 class ProjectionRequest(BaseModel):

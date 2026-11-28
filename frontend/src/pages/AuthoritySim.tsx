@@ -2,6 +2,7 @@
 // Upgraded to full geographical GIS impact simulator with five impact dimensions.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
@@ -11,8 +12,10 @@ import {
   Card, EvidenceBadge, Gauge, PageHeader, StatusBadge, VerdictBadge,
 } from "../components/ui";
 import ImpactOverlay, { type ImpactTab } from "../components/map3d/ImpactOverlay";
+import LocationPicker from "../components/map3d/LocationPicker";
+import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
 import type {
-  Application, Evidence, FixOption, Footprint, LandCheck, PowerCheck, Projection,
+  Application, Evidence, FixOption, Footprint, LandCheck, PointCheck, PowerCheck, Projection,
   Proposal, Resource, ResourceCheck, SimulateResult, SiteVerification,
   Suggestion, Verdict, WaterCheck,
 } from "../types";
@@ -34,6 +37,14 @@ const TIMELINE_RESOURCES: { key: Resource; label: string; icon: string }[] = [
   { key: "reclaimed_mld",  label: "Treated water", icon: "♻️" },
   { key: "land_ha",        label: "Land",          icon: "🌍" },
 ];
+
+/** A "what if" preview: a clicked point or a listed site, with no application behind it. */
+interface WhatIf {
+  proposal: Proposal;
+  label: string;
+  point: [number, number] | null;   // null for a listed site: its position comes from the site layer
+  check: PointCheck | null;
+}
 
 const IMPACT_TABS: { id: ImpactTab; label: string; icon: string }[] = [
   { id: "overview",     label: "Overview",     icon: "🏢" },
@@ -104,7 +115,7 @@ function SiteHeader({ app, sim }: { app: Application; sim: SimulateResult | null
   return (
     <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-1.5">
       <div>
-        <p className="text-xs text-teal-600 uppercase tracking-wider font-semibold">Application</p>
+        <p className="text-xs text-teal-600 uppercase tracking-wider font-semibold">{app.id === "Preview" ? "What-if preview" : "Application"}</p>
         <p className="text-sm font-bold text-teal-900">{app.company}</p>
         <p className="text-xs text-teal-700">{app.id} · {app.proposal.region_id}</p>
       </div>
@@ -562,10 +573,11 @@ function FixCard({ option, onApply }: { option: FixOption; onApply: (o: FixOptio
 // ---------------------------------------------------------------------------
 
 function TimelinePanel({
-  proj, resource, yearIndex, onYearChange, onResourceChange,
+  proj, resource, yearIndex, onYearChange, onResourceChange, playing, onTogglePlay,
 }: {
   proj: Projection; resource: Resource; yearIndex: number;
   onYearChange: (i: number) => void; onResourceChange: (r: Resource) => void;
+  playing: boolean; onTogglePlay: () => void;
 }) {
   const years    = proj.years;
   const minYear  = years[0];
@@ -583,6 +595,10 @@ function TimelinePanel({
   const breachYear= first?.breach   ?? null;
   const isUnknown = first?.unknown  ?? false;
   const yearPct  = (y: number) => ((y - minYear) / (maxYear - minYear)) * 100;
+  // years this close would print on top of each other, so the breach label moves up a row
+  const crowded  = warnYear !== null && breachYear !== null && Math.abs(breachYear - warnYear) <= 4;
+  // labels near either end stay inside the card
+  const labelShift = (y: number) => (yearPct(y) < 6 ? "translateX(-20%)" : yearPct(y) > 94 ? "translateX(-80%)" : "translateX(-50%)");
 
   return (
     <Card
@@ -594,6 +610,14 @@ function TimelinePanel({
       }
     >
       <div className="flex flex-wrap gap-2 mt-2 mb-4">
+        <button
+          type="button"
+          onClick={onTogglePlay}
+          aria-pressed={playing}
+          className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-700 transition-colors"
+        >
+          {playing ? "❚❚ Pause" : "▶ Play 2026–2055"}
+        </button>
         {TIMELINE_RESOURCES.map(({ key, label, icon }) => (
           <button
             key={key}
@@ -630,17 +654,17 @@ function TimelinePanel({
 
       <Gauge value={pressure} label={RESOURCE_LABEL[resource] ?? resource} />
 
-      <div className="relative mt-5 mb-2 px-1">
+      <div className={`relative mb-2 px-1 ${crowded ? "mt-9" : "mt-5"}`}>
         {warnYear !== null && (
           <div className="absolute -top-5 flex flex-col items-center"
-            style={{ left: `${yearPct(warnYear)}%`, transform: "translateX(-50%)" }}>
+            style={{ left: `${yearPct(warnYear)}%`, transform: labelShift(warnYear) }}>
             <span className="text-[9px] font-semibold text-amber-600 leading-none whitespace-nowrap">⚠ {warnYear}</span>
             <div className="mt-0.5 h-3 w-px bg-amber-400" />
           </div>
         )}
         {breachYear !== null && (
-          <div className="absolute -top-5 flex flex-col items-center"
-            style={{ left: `${yearPct(breachYear)}%`, transform: "translateX(-50%)" }}>
+          <div className={`absolute flex flex-col items-center ${crowded ? "-top-9" : "-top-5"}`}
+            style={{ left: `${yearPct(breachYear)}%`, transform: labelShift(breachYear) }}>
             <span className="text-[9px] font-semibold text-red-600 leading-none whitespace-nowrap">🔴 {breachYear}</span>
             <div className="mt-0.5 h-3 w-px bg-red-400" />
           </div>
@@ -817,21 +841,97 @@ export default function AuthoritySim() {
 
   const onDecided = useCallback((a: Application) => setDecided((prev) => ({ ...prev, [a.id]: a })), []);
 
+  // ── What-if preview (clicked location or listed site) ──────────────────────
+  const [whatIf, setWhatIf]       = useState<WhatIf | null>(null);
+  const [picking, setPicking]     = useState(false);
+  const [pickError, setPickError] = useState<string | null>(null);
+  const [mapMode, setMapMode]     = useState<"building" | "district">("building");
+  const [playing, setPlaying]     = useState(false);
+
+  const subject: Application | null = useMemo(() => whatIf
+    ? {
+        id: "Preview", company: whatIf.label, site_id: whatIf.proposal.site_id ?? null, proposal: whatIf.proposal,
+        status: "submitted", score: null, verdict: null, conditions: [], submitted_at: "", evidence: "simulated",
+      }
+    : selectedApp, [whatIf, selectedApp]);
+
   // ── Proposal override (after applying a fix) ───────────────────────────────
   const [proposalOverride, setProposalOverride] = useState<Proposal | null>(null);
   const [appliedChanges, setAppliedChanges]     = useState<string[]>([]);
-  const activeProposal: Proposal = proposalOverride ?? selectedApp?.proposal ?? DEMO_PROPOSAL;
-  const movedArea = !!(proposalOverride && selectedApp && proposalOverride.region_id !== selectedApp.proposal.region_id);
+  const activeProposal: Proposal = proposalOverride ?? subject?.proposal ?? DEMO_PROPOSAL;
+  const movedArea = !!(proposalOverride && subject && proposalOverride.region_id !== subject.proposal.region_id);
 
-  const handleSelectApp = useCallback((id: string) => {
-    setSelectedAppId(id);
+  const resetView = useCallback(() => {
     setProposalOverride(null);
     setAppliedChanges([]);
     setTimelineActive(false);
+    setPlaying(false);
     setFixOptions(null);
     setAdvice(null);
     setActiveTab("overview");
+    setMapMode("building");
+    setPicking(false);
+    setPickError(null);
   }, []);
+
+  const handleSelectApp = useCallback((id: string) => {
+    resetView();
+    setWhatIf(null);
+    setSelectedAppId(id);
+  }, [resetView]);
+
+  const handlePick = useCallback(async (lon: number, lat: number) => {
+    setPickError(null);
+    try {
+      const check = await api.verifyPoint(lat, lon);
+      resetView();
+      setSelectedAppId(null);
+      setWhatIf({
+        label: `Clicked location in ${check.district}`,
+        point: [lon, lat],
+        check,
+        proposal: { ...DEMO_PROPOSAL, region_id: check.region_id, site_id: null },
+      });
+    } catch (e) {
+      const outside = (e as Error).message.includes("404");
+      setPickError(outside ? "That spot is outside Telangana. Click inside a district." : `Could not check that spot: ${(e as Error).message}`);
+    }
+  }, [resetView]);
+
+  // links: /authority?app=APP-001 opens an application, /authority?site=ID previews a listed site
+  const [params] = useSearchParams();
+  const wantedApp = params.get("app");
+  const wantedSite = params.get("site");
+  useEffect(() => {
+    if (wantedApp) handleSelectApp(wantedApp);
+  }, [wantedApp, handleSelectApp]);
+  useEffect(() => {
+    if (!wantedSite) return;
+    let alive = true;
+    api.recommend(loadRequirements() ?? DEFAULT_REQUIREMENTS)
+      .then((rows) => {
+        // a region filter in the saved answers may leave this site out
+        return rows.some((row) => row.site_id === wantedSite)
+          ? rows
+          : api.recommend({ ...(loadRequirements() ?? DEFAULT_REQUIREMENTS), region: null });
+      })
+      .then((rows) => {
+        const row = rows.find((item) => item.site_id === wantedSite);
+        if (!alive || !row?.proposal) return;
+        resetView();
+        setSelectedAppId(null);
+        setWhatIf({ label: row.name, point: null, check: null, proposal: row.proposal });
+      })
+      .catch((e: Error) => alive && setPickError(`Could not load that site: ${e.message}`));
+    return () => { alive = false; };
+  }, [wantedSite, resetView]);
+
+  /** Change the size of a what-if facility. Applications are never edited this way. */
+  const resizeWhatIf = useCallback((itMw: number, acres: number) => {
+    if (!whatIf || !(itMw > 0) || !(acres > 0)) return;
+    resetView();
+    setWhatIf({ ...whatIf, proposal: { ...whatIf.proposal, it_mw: itMw, campus_acres: acres } });
+  }, [whatIf, resetView]);
 
   // ── Simulation ─────────────────────────────────────────────────────────────
   const sim = useApi<SimulateResult>(
@@ -841,7 +941,7 @@ export default function AuthoritySim() {
 
   // ── Site verification (for water/land/power detail panels) ─────────────────
   // a fix that moves to another area has no site: never keep showing the old site's details for it
-  const siteId = activeProposal.site_id ?? (proposalOverride ? null : selectedApp?.site_id ?? null);
+  const siteId = activeProposal.site_id ?? (proposalOverride ? null : subject?.site_id ?? null);
   const verify = useApi<SiteVerification | null>(
     () => siteId
       ? (api.verify(siteId) as unknown as Promise<SiteVerification>)
@@ -887,6 +987,21 @@ export default function AuthoritySim() {
 
   const projPressure: number | null = proj.data?.series?.[timelineResource]?.[yearIndex] ?? null;
 
+  const lastIndex = (proj.data?.years.length ?? 1) - 1;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setYearIndex((i) => Math.min(i + 1, lastIndex)), 450);
+    return () => window.clearInterval(timer);
+  }, [playing, lastIndex]);
+  useEffect(() => {
+    if (playing && yearIndex >= lastIndex) setPlaying(false);
+  }, [playing, yearIndex, lastIndex]);
+  const togglePlay = useCallback(() => {
+    if (!playing && yearIndex >= lastIndex) setYearIndex(0);
+    setTimelineActive(true);
+    setPlaying((value) => !value);
+  }, [playing, yearIndex, lastIndex]);
+
   // ── Infrastructure layers (demand-loaded per tab) ─────────────────────────
   const [tabLayersEnabled, setTabLayersEnabled] = useState<Partial<Record<ImpactTab, true>>>({});
 
@@ -913,7 +1028,8 @@ export default function AuthoritySim() {
   // ── Derived values ─────────────────────────────────────────────────────────
   // position comes from the site layer; with no known site, nothing is drawn rather than guessing a spot
   const sitePoint = sitesData.data?.features.find((f) => f.properties.id === siteId);
-  const coord = sitePoint ? (sitePoint.geometry.coordinates as [number, number]) : null;
+  const coord = sitePoint ? (sitePoint.geometry.coordinates as [number, number])
+    : whatIf?.point && !movedArea ? whatIf.point : null;
   const regionId = activeProposal.region_id;
   const r: SimulateResult | null = sim.data ?? null;
   const fp: Footprint | null     = r?.footprint ?? null;
@@ -928,7 +1044,7 @@ export default function AuthoritySim() {
   if (appList.loading) {
     return (
       <div>
-        <PageHeader title="Authority impact simulator" owner="Keerthana" />
+        <PageHeader title="Authority impact simulator" />
         <p className="text-sm text-gray-400">Loading applications…</p>
       </div>
     );
@@ -936,31 +1052,55 @@ export default function AuthoritySim() {
   if (appList.error) {
     return (
       <div>
-        <PageHeader title="Authority impact simulator" owner="Keerthana" />
+        <PageHeader title="Authority impact simulator" />
         <p className="text-sm text-red-500">Could not load applications: {appList.error}</p>
       </div>
     );
   }
 
   const apps = (appList.data ?? []).map((a) => decided[a.id] ?? a);
-  const verifyData: SiteVerification | null = (verify.data ?? null) as SiteVerification | null;
+  // a clicked point has its own water and power screening
+  const pointCheck = !siteId && !movedArea ? whatIf?.check ?? null : null;
+  const verifyData = (pointCheck ?? verify.data ?? null) as SiteVerification | null;
+  const bindingCheck = r?.checks.find((c) => c.resource === r.binding) ?? null;
+  const districtPressure = timelineActive ? projPressure : bindingCheck?.pressure_after ?? null;
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Authority impact simulator" owner="Keerthana">
+      <PageHeader title="Authority impact simulator">
         <p className="text-sm text-muted">
-          3D geographical impact analysis — select an application, then explore each dimension.
+          Select an application, or click any location, to see the impact of a data centre there.
         </p>
       </PageHeader>
 
       {/* ── Application selector ── */}
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-        <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} />
+        <div className="space-y-3">
+          <button
+            type="button"
+            aria-pressed={picking}
+            onClick={() => { setPicking((value) => !value); setPickError(null); }}
+            className={`w-full rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${picking ? "border-teal-600 bg-teal-600 text-white" : "border-teal-500 text-teal-700 hover:bg-teal-50"}`}
+          >
+            {picking ? "Cancel location picking" : "📍 Test any location"}
+          </button>
+          {pickError && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">{pickError}</p>}
+          <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} />
+        </div>
 
         {/* Map container */}
         <div className="h-[420px] lg:h-auto min-h-80 rounded-xl overflow-hidden shadow-sm border border-black/5 relative">
-          {selectedApp && coord ? (
+          {picking ? (
+            <>
+              <LocationPicker districts={districtsData.data ?? null} sites={sitesData.data ?? null} onPick={handlePick} />
+              <p className="pointer-events-none absolute left-3 top-3 rounded-lg bg-white/95 border border-black/10 px-3 py-2 text-xs font-medium text-gray-700 shadow">
+                Click any spot in Telangana to place a data centre there
+              </p>
+            </>
+          ) : subject && coord ? (
             <ImpactOverlay
+              mode={mapMode}
+              districtPressure={districtPressure}
               coord={coord}
               footprint={fp}
               verdict={r?.verdict ?? "unconfirmed"}
@@ -978,19 +1118,34 @@ export default function AuthoritySim() {
             />
           ) : (
             <div className="h-full flex items-center justify-center bg-gray-50 px-6 text-center text-sm text-gray-400">
-              {!selectedApp ? "Select an application to view its site"
+              {!subject ? "Select an application, or use Test any location"
                 : sitesData.loading ? "Loading site location…"
                 : movedArea ? "This option moves the project to another area. No site is chosen there yet, so nothing is drawn."
                 : "This application has no known site location, so nothing is drawn."}
             </div>
           )}
 
-          {selectedApp && coord && (
-            <div className="absolute top-3 left-3 rounded-lg bg-white/90 border border-black/10 px-2.5 py-1.5 text-[10px] text-gray-600 shadow">
+          {!picking && subject && coord && (
+            <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-white/90 border border-black/10 px-2.5 py-1.5 text-[10px] text-gray-600 shadow">
+              <div className="mb-1 flex gap-1" role="group" aria-label="Map view">
+                {(["building", "district"] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={mapMode === mode}
+                    onClick={() => setMapMode(mode)}
+                    className={`rounded px-2 py-0.5 font-semibold ${mapMode === mode ? "bg-teal-600 text-white" : "bg-gray-100 text-gray-600"}`}
+                  >
+                    {mode === "building" ? "Building view" : "District view"}
+                  </button>
+                ))}
+              </div>
               {timelineActive
                 ? `Colour and height: ${RESOURCE_LABEL[timelineResource]} pressure in ${proj.data?.years[yearIndex] ?? ""}`
-                : "Colour: verdict · height follows peak MW"}
-              <span className="block text-gray-400">Building not to scale</span>
+                : mapMode === "district"
+                  ? `District column: ${r?.binding ? RESOURCE_LABEL[r.binding] : "pressure"} after this project`
+                  : "Colour: verdict · height follows peak MW"}
+              {mapMode === "building" && <span className="block text-gray-400">Building not to scale · rings show water (blue) and power (amber) draw</span>}
               {timelineActive && (
                 <button onClick={() => setTimelineActive(false)} className="mt-0.5 font-semibold text-teal-700 underline">
                   Back to verdict view
@@ -1000,7 +1155,7 @@ export default function AuthoritySim() {
           )}
 
           {/* Legend overlay — stays on top of map canvas */}
-          {selectedApp && coord && activeTab !== "overview" && (
+          {!picking && subject && coord && mapMode === "building" && activeTab !== "overview" && (
             <div className="absolute bottom-3 left-3 rounded-lg bg-white/90 backdrop-blur border border-black/10 px-2.5 py-2 text-[10px] shadow pointer-events-none">
               {activeTab === "water" && (
                 <div className="space-y-1">
@@ -1038,10 +1193,37 @@ export default function AuthoritySim() {
       </div>
 
       {/* ── Selected application header ── */}
-      {selectedApp && r && <SiteHeader app={selectedApp} sim={r} />}
+      {subject && r && <SiteHeader app={subject} sim={r} />}
+
+      {whatIf && (
+        <form
+          key={`${whatIf.proposal.it_mw}-${whatIf.proposal.campus_acres}-${whatIf.label}`}
+          onSubmit={(event) => {
+            event.preventDefault();
+            const form = new FormData(event.currentTarget);
+            resizeWhatIf(Number(form.get("it_mw")), Number(form.get("acres")));
+          }}
+          className="flex flex-wrap items-end gap-3 rounded-lg border border-black/10 bg-white px-3 py-2"
+        >
+          <label className="text-xs text-gray-500">
+            IT capacity (MW)
+            <input name="it_mw" type="number" min="1" step="any" defaultValue={whatIf.proposal.it_mw} className="mt-1 block w-28 rounded-lg border border-gray-300 px-2 py-1 text-sm text-gray-800" />
+          </label>
+          <label className="text-xs text-gray-500">
+            Campus (acres)
+            <input name="acres" type="number" min="1" step="any" defaultValue={whatIf.proposal.campus_acres} className="mt-1 block w-28 rounded-lg border border-gray-300 px-2 py-1 text-sm text-gray-800" />
+          </label>
+          <button type="submit" className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700">Re-run</button>
+          <p className="min-w-0 flex-1 text-xs text-gray-500">
+            AI / GPU at {Math.round(whatIf.proposal.utilization * 100)}% use.
+            {whatIf.check && !whatIf.check.pilot && " This district has no pilot limits, so the verdict stays unconfirmed."}
+            {whatIf.check && " Land at a clicked spot is not verified."}
+          </p>
+        </form>
+      )}
 
       {/* ── Simulation state banners ── */}
-      {selectedApp && (
+      {subject && (
         <>
           {sim.loading && <p className="text-sm text-gray-400 animate-pulse">Running simulation…</p>}
           {sim.error   && <p className="text-sm text-red-500">Simulation failed: {sim.error}</p>}
@@ -1061,7 +1243,7 @@ export default function AuthoritySim() {
       )}
 
       {/* ── Main content (requires simulation result) ── */}
-      {selectedApp && r && (
+      {subject && r && (
         <>
           {/* Tab bar */}
           <TabBar active={activeTab} onChange={handleTabChange} />
@@ -1115,7 +1297,7 @@ export default function AuthoritySim() {
               </AnimatePresence>
 
               {/* Footprint cards — always visible below the tab content */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 mt-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5 mt-4">
                 <FootprintCard icon="⚡" label="Facility energy"  value={fp?.facility_mwh ?? null}  unit="MWh/yr" sub={fp ? `Peak ${fp.peak_mw} MW` : undefined} />
                 <FootprintCard icon="💧" label="Freshwater draw"  value={fp?.freshwater_mld ?? null} unit="MLD" />
                 <FootprintCard icon="♻️" label="Reclaimed water"  value={fp?.reclaimed_mld ?? null}  unit="MLD" />
@@ -1151,16 +1333,23 @@ export default function AuthoritySim() {
               </Card>
 
               <Card title="Authority decision">
-                <DecisionButtons
-                  key={selectedApp.id}
-                  appId={selectedApp.id}
-                  currentStatus={selectedApp.status}
-                  onDecided={onDecided}
-                  modified={proposalOverride}
-                  appliedChanges={appliedChanges}
-                  movedArea={movedArea}
-                  engineVerdict={r.verdict}
-                />
+                {!whatIf && selectedApp ? (
+                  <DecisionButtons
+                    key={selectedApp.id}
+                    appId={selectedApp.id}
+                    currentStatus={selectedApp.status}
+                    onDecided={onDecided}
+                    modified={proposalOverride}
+                    appliedChanges={appliedChanges}
+                    movedArea={movedArea}
+                    engineVerdict={r.verdict}
+                  />
+                ) : (
+                  <p className="text-xs text-gray-500">
+                    This is a preview, not an application, so there is nothing to approve.{" "}
+                    <Link to="/recommendations" className="font-semibold text-teal-700 underline">A company applies from its recommendations.</Link>
+                  </p>
+                )}
                 {r.verdict !== "approve" && (
                   <div className="mt-4 border-t border-black/5 pt-3">
                     <button
@@ -1213,14 +1402,16 @@ export default function AuthoritySim() {
               proj={proj.data}
               resource={timelineResource}
               yearIndex={yearIndex}
-              onYearChange={(i) => { setYearIndex(i); setTimelineActive(true); }}
+              playing={playing}
+              onTogglePlay={togglePlay}
+              onYearChange={(i) => { setPlaying(false); setYearIndex(i); setTimelineActive(true); }}
               onResourceChange={(res) => { setTimelineResource(res); setTimelineActive(true); }}
             />
           )}
         </>
       )}
 
-      {!selectedApp && apps.length === 0 && (
+      {!subject && apps.length === 0 && (
         <Card><p className="text-sm text-gray-400">No applications found in the system.</p></Card>
       )}
     </div>

@@ -149,6 +149,24 @@ def route_for_site(site_id: Optional[str]) -> Optional[str]:
         return None
 
 
+@lru_cache(maxsize=1)
+def _district_shapes() -> tuple:
+    from shapely.geometry import shape
+    return tuple((f["properties"]["region_id"], shape(f["geometry"])) for f in load("districts.geojson")["features"])
+
+
+def region_at(lon: float, lat: float) -> Optional[str]:
+    """The district containing a point, or None when it is outside the mapped districts."""
+    from shapely.geometry import Point
+    point = Point(lon, lat)
+    return next((rid for rid, poly in _district_shapes() if poly.contains(point)), None)
+
+
+def verify_point(lon: float, lat: float, region_id: str) -> tuple[LandCheck, WaterCheck, PowerCheck]:
+    """Water and power around any point, computed from the map layers. Not cached; land stays unknown."""
+    return _verify({"lon": lon, "lat": lat, "region_id": region_id})
+
+
 def verify_site(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     """Cached per site id: the frozen layers do not change while the server runs."""
     key = site.get("id")
