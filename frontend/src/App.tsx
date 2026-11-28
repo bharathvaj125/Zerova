@@ -1,5 +1,5 @@
+import { lazy, Suspense, type ReactElement } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import type { ReactElement } from "react";
 import IntroSplash from "./components/brand/IntroSplash";
 import { useAuth } from "./context/auth";
 import { useTheme } from "./lib/theme";
@@ -11,14 +11,16 @@ import CompanyWizard from "./pages/CompanyWizard";
 import Recommendations from "./pages/Recommendations";
 import PublicDash from "./pages/PublicDash";
 import AnalystDash from "./pages/AnalystDash";
-import MapExplore from "./pages/MapExplore";
-import AuthoritySim from "./pages/AuthoritySim";
 import Applications from "./pages/Applications";
 import Compare from "./pages/Compare";
 import LandRoute from "./pages/LandRoute";
 import Methodology from "./pages/Methodology";
 import Glossary from "./pages/Glossary";
 import Report from "./pages/Report";
+
+// Code-split heavy 3D MapLibre + deck.gl pages so initial load stays fast on mobile hotspots
+const MapExplore = lazy(() => import("./pages/MapExplore"));
+const AuthoritySim = lazy(() => import("./pages/AuthoritySim"));
 
 /** Sends people away from pages their role has no use for. The server refuses the data in any case. */
 function Guard({ children }: { children: ReactElement }) {
@@ -56,7 +58,19 @@ export default function App() {
         // keyed by account, so nothing from the previous account stays on screen after switching
         <Routes key={user.username}>
           <Route element={<AppShell />}>
-            {PAGES.map(([path, element]) => <Route key={path} path={path} element={<Guard>{element}</Guard>} />)}
+            {PAGES.map(([path, element]) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <Guard>
+                    <Suspense fallback={<p className="py-10 text-center text-sm text-muted">Loading view…</p>}>
+                      {element}
+                    </Suspense>
+                  </Guard>
+                }
+              />
+            ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
