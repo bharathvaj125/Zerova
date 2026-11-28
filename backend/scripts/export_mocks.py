@@ -54,8 +54,8 @@ calls = {
 for layer in ("districts", "telangana", "sites", "datacentres", "substations", "power_plants", "power_lines",
               "reservoirs", "stp", "industrial_areas", "groundwater"):
     calls[f"layer_{layer}"] = c.get(f"/api/layers/{layer}")
-calls["application"] = c.post("/api/applications", headers=bearer("democo-c"),
-                              json={"site_id": "demo-site-a", "proposal": DEMO})
+calls["application"] = c.post("/api/applications", json={"company": "Demo Company C", "land_verified": True,
+                                                         "proposal": {**DEMO, "site_id": None}})
 
 for name, r in calls.items():
     r.raise_for_status()

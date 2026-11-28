@@ -74,6 +74,7 @@ export function SiteList({ sites, topIds, onSelect }: {
 }
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  if (value === null || value === "unknown" || value === "Unknown") return null; // nothing published: leave it out
   return (
     <div className="flex items-start justify-between gap-2 border-b border-black/5 py-1 last:border-0">
       <span className="shrink-0 text-xs text-gray-500">{label}</span>
@@ -82,12 +83,12 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-const numberValue = (n: Num) => (
+const numberValue = (n: Num) => (n.value === null ? null : (
   <>
-    {n.value === null ? "Unknown" : `${n.value.toLocaleString()} ${n.unit}`}{" "}
-    {n.value !== null && <EvidenceBadge evidence={n.evidence} />}
+    {n.value.toLocaleString()} {n.unit}{" "}
+    <EvidenceBadge evidence={n.evidence} />
   </>
-);
+));
 const words = (value: string) => value.replaceAll("_", " ");
 
 export function BackButton({ onBack }: { onBack: () => void }) {
@@ -188,6 +189,7 @@ export function SiteDetails({ site, nearby, loadingNearby }: { site: SiteVerific
         <Row label="Voltage" value={numberValue(site.power.substation_kv)} />
         <Row label="District generation" value={numberValue(site.power.district_generation_mw)} />
       </div>
+      <p className="mt-2 text-[11px] leading-4 text-gray-500">Items nobody has published are left out. Confirm them with the land provider or utility.</p>
       <SectionTitle>Why this result</SectionTitle>
       <ul className="list-disc space-y-1 pl-4 text-xs leading-5 text-gray-700">
         {site.reasons.filter(Boolean).map((reason) => <li key={reason}>{reason}</li>)}

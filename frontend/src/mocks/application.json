@@ -1,11 +1,12 @@
 {
   "id": "APP-007",
   "company": "Demo Company C",
-  "owner": "democo-c",
-  "site_id": "demo-site-a",
+  "land_verified": true,
+  "reference": null,
+  "site_id": null,
   "proposal": {
     "region_id": "tg-rangareddy",
-    "site_id": "demo-site-a",
+    "site_id": null,
     "dc_type": "ai",
     "it_mw": 50.0,
     "utilization": 0.8,
@@ -23,6 +24,6 @@
   "verdict": "reject",
   "conditions": [],
   "submitted_proposal": null,
-  "submitted_at": "2026-11-28T19:18:23.675646+00:00",
+  "submitted_at": "2026-11-28T20:17:20.583412+00:00",
   "evidence": "simulated"
 }

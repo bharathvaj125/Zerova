@@ -11,15 +11,15 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 /** In a sentence: what the account is for. Shown on sign-in and on the home page. */
 export const ROLE_PROMISE: Record<Role, string> = {
-  company: "Find sites, send your proposals and follow only your own requests.",
-  authority: "See every request, test its impact in 3D and decide.",
+  company: "Find the most sustainable places for your data centre and see its impact before you buy land.",
+  authority: "Record requests received offline, test their impact in 3D and decide.",
   public: "See which data centres are coming to your district and what they will use.",
   analyst: "Compare districts: what each one gives and what it gets back.",
 };
 
 const ALLOWED: Record<Role, string[]> = {
-  company: ["/", "/company", "/recommendations", "/compare", "/map", "/authority", "/applications", "/report",
-    "/land-route", "/glossary", "/methodology"],
+  company: ["/", "/company", "/recommendations", "/compare", "/map", "/authority", "/land-route", "/glossary",
+    "/methodology"],
   authority: ["/", "/authority", "/applications", "/report", "/map", "/public", "/analyst", "/glossary", "/methodology"],
   public: ["/", "/public", "/map", "/glossary", "/methodology"],
   analyst: ["/", "/analyst", "/public", "/map", "/glossary", "/methodology"],

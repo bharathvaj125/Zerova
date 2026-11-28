@@ -15,6 +15,8 @@ import {
 import ImpactOverlay, { connectionsFor, type ImpactTab, type ViewMode } from "../components/map3d/ImpactOverlay";
 import { CONNECTION_STYLE } from "../components/map3d/explore/config";
 import LocationPicker from "../components/map3d/LocationPicker";
+import ImpactChoices from "../components/ImpactChoices";
+import RecordRequest from "../components/RecordRequest";
 import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
 import type {
   Application, Evidence, FixOption, Footprint, LandCheck, Nearby, NearbyFeature, PointCheck, PowerCheck, Projection,
@@ -47,6 +49,30 @@ interface WhatIf {
   point: [number, number] | null;   // null for a listed site: its position comes from the site layer
   check: PointCheck | null;
 }
+
+/** The design as the company asked for it (recommendations may carry an already-corrected one). */
+function proposalFromRequirements(row: SiteVerification, proposal: Proposal): Proposal {
+  if (row.group !== "needs_change") return proposal;
+  const asked = loadRequirements() ?? DEFAULT_REQUIREMENTS;
+  const cooling = (asked.cooling ?? "hybrid") as Proposal["cooling"];
+  const preset = COOLING_FIGURES[cooling] ?? COOLING_FIGURES.hybrid;
+  const waterPerMw = asked.water_mld != null
+    ? (asked.water_mld * 365 * 1000) / (proposal.it_mw * proposal.utilization * 8760)
+    : preset.wue;
+  return {
+    ...proposal, cooling, pue_annual: preset.pue_annual, pue_peak: preset.pue_peak, wue: waterPerMw,
+    reclaimed_share: asked.water_source === "treated" ? 1 : asked.water_source === "mixed" ? 0.5 : 0,
+    it_mw: asked.it_mw ?? proposal.it_mw, phases: 1,
+  };
+}
+
+/** Same assumed presets as backend/app/constants.py. */
+const COOLING_FIGURES: Record<string, { pue_annual: number; pue_peak: number; wue: number }> = {
+  air: { pue_annual: 1.5, pue_peak: 1.6, wue: 0.2 },
+  evaporative: { pue_annual: 1.3, pue_peak: 1.4, wue: 1.8 },
+  hybrid: { pue_annual: 1.35, pue_peak: 1.45, wue: 0.8 },
+  liquid: { pue_annual: 1.15, pue_peak: 1.25, wue: 0.1 },
+};
 
 const NO_CONNECTIONS: NearbyFeature[] = [];
 
@@ -760,13 +786,15 @@ type DecideState = "idle" | "deciding" | "done";
 
 function DecisionButtons({
   appId, currentStatus, onDecided,
-  modified, appliedChanges, movedArea, engineVerdict,
+  modified, appliedChanges, movedArea, engineVerdict, landVerified,
 }: {
+  landVerified: boolean;
   appId: string; currentStatus: Application["status"]; onDecided: (a: Application) => void;
   modified: Proposal | null; appliedChanges: string[]; movedArea: boolean; engineVerdict: Verdict;
 }) {
   const [state, setState]       = useState<DecideState>("idle");
   const [conditions, setConds]  = useState("");
+  const [landChecked, setLandChecked] = useState(landVerified);
   const [error, setError]       = useState<string | null>(null);
 
   const decide = useCallback(async (status: Application["status"]) => {
@@ -776,13 +804,13 @@ function DecisionButtons({
         ? conditions.split("\n").map((s) => s.trim()).filter(Boolean) : [];
       const approving = status !== "rejected";
       const condList = approving ? [...appliedChanges, ...typed] : typed;
-      const updated = await api.decideApplication(appId, status, condList, approving ? modified ?? undefined : undefined);
+      const updated = await api.decideApplication(appId, status, condList, approving ? modified ?? undefined : undefined, landChecked);
       onDecided(updated);
       setState("done");
     } catch (e) { setError((e as Error).message); setState("idle"); }
-  }, [appId, conditions, onDecided, modified, appliedChanges]);
+  }, [appId, conditions, onDecided, modified, appliedChanges, landChecked]);
 
-  if (state === "done") return <p className="text-sm text-green-600 font-medium">Decision recorded.</p>;
+  if (state === "done") return <p className="text-sm text-green-600 font-medium">Decision recorded. An approved site is now marked sold and is no longer suggested.</p>;
   const isFinal = currentStatus === "approved" || currentStatus === "rejected" || currentStatus === "conditional";
 
   return (
@@ -806,6 +834,10 @@ function DecisionButtons({
       {engineVerdict === "reject" && (
         <p className="text-xs text-red-700 bg-red-50 rounded-lg px-2 py-1">The engine's verdict for this design is Reject.</p>
       )}
+      <label className="flex items-start gap-2 text-xs text-gray-700">
+        <input type="checkbox" checked={landChecked} onChange={(e) => setLandChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-teal-600" />
+        Land purchase verified (required to approve)
+      </label>
       <div>
         <label className="text-xs text-gray-500 mb-1 block">Conditions (one per line, for conditional approval)</label>
         <textarea
@@ -815,9 +847,9 @@ function DecisionButtons({
         />
       </div>
       <div className="flex gap-2">
-        <button disabled={state === "deciding" || movedArea} onClick={() => decide("approved")}
+        <button disabled={state === "deciding" || movedArea || !landChecked} onClick={() => decide("approved")}
           className="flex-1 rounded-lg bg-green-600 py-1.5 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50 transition-colors">Approve</button>
-        <button disabled={state === "deciding" || movedArea} onClick={() => decide("conditional")}
+        <button disabled={state === "deciding" || movedArea || !landChecked} onClick={() => decide("conditional")}
           className="flex-1 rounded-lg bg-amber-500 py-1.5 text-sm font-medium text-white hover:bg-amber-600 disabled:opacity-50 transition-colors">Conditional</button>
         <button disabled={state === "deciding"} onClick={() => decide("rejected")}
           className="flex-1 rounded-lg bg-red-600 py-1.5 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50 transition-colors">Reject</button>
@@ -837,15 +869,22 @@ export default function AuthoritySim() {
   const pageName = isAuthority ? "Authority impact simulator" : "3D impact preview";
 
   // ── Application list ──────────────────────────────────────────────────────
-  const appList = useApi<Application[]>(() => api.applications(), []);
+  const appList = useApi<Application[]>(() => (isAuthority ? api.applications() : Promise.resolve([])), [isAuthority]);
+  const [added, setAdded] = useState<Application[]>([]);
+  const [recording, setRecording] = useState(false);
+  // a company previews the sites suggested for its own requirements, best first
+  const suggested = useApi<SiteVerification[]>(
+    () => (isAuthority ? Promise.resolve([]) : api.recommend(loadRequirements() ?? DEFAULT_REQUIREMENTS)),
+    [isAuthority],
+  );
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   // decisions made in this session, so the list and header stay current without reloading
   const [decided, setDecided] = useState<Record<string, Application>>({});
 
   const selectedApp: Application | null = useMemo(() => {
-    const base = appList.data?.find((a) => a.id === selectedAppId) ?? null;
+    const base = added.find((a) => a.id === selectedAppId) ?? appList.data?.find((a) => a.id === selectedAppId) ?? null;
     return (base && decided[base.id]) || base;
-  }, [appList.data, selectedAppId, decided]);
+  }, [appList.data, added, selectedAppId, decided]);
 
   const onDecided = useCallback((a: Application) => setDecided((prev) => ({ ...prev, [a.id]: a })), []);
 
@@ -928,11 +967,34 @@ export default function AuthoritySim() {
         if (!alive || !row?.proposal) return;
         resetView();
         setSelectedAppId(null);
-        setWhatIf({ label: row.name, point: null, check: null, proposal: row.proposal });
+        setWhatIf({ label: row.name, point: null, check: null, proposal: proposalFromRequirements(row, row.proposal) });
       })
       .catch((e: Error) => alive && setPickError(`Could not load that site: ${e.message}`));
     return () => { alive = false; };
   }, [wantedSite, resetView]);
+
+  const wantsNew = params.get("new") === "1";
+  useEffect(() => { if (wantsNew && isAuthority) setRecording(true); }, [wantsNew, isAuthority]);
+
+  /** Open a suggested site with the design the company asked for, so its impact and any correction both show. */
+  const previewSite = useCallback((row: SiteVerification) => {
+    const proposal = row.proposal;
+    if (!proposal) return;
+    const asked = proposalFromRequirements(row, proposal);
+    resetView();
+    setSelectedAppId(null);
+    setWhatIf({ label: row.name, point: null, check: null, proposal: asked });
+  }, [resetView]);
+
+  // with nothing chosen yet, a company sees its best suggestion straight away
+  const autoShown = useRef(false);
+  useEffect(() => {
+    if (autoShown.current || isAuthority || wantedSite || whatIf) return;
+    const best = suggested.data?.find((s) => s.group !== "excluded" && s.proposal);
+    if (!best) return;
+    autoShown.current = true;
+    previewSite(best);
+  }, [isAuthority, wantedSite, whatIf, suggested.data, previewSite]);
 
   /** Change the size of a what-if facility. Applications are never edited this way. */
   const resizeWhatIf = useCallback((itMw: number, acres: number) => {
@@ -1059,7 +1121,7 @@ export default function AuthoritySim() {
     );
   }
 
-  const apps = (appList.data ?? []).map((a) => decided[a.id] ?? a);
+  const apps = [...added, ...(appList.data ?? []).filter((a) => !added.some((b) => b.id === a.id))].map((a) => decided[a.id] ?? a);
   // a clicked point has its own water and power screening
   const pointCheck = !siteId && !movedArea ? whatIf?.check ?? null : null;
   const verifyData = (pointCheck ?? verify.data ?? null) as SiteVerification | null;
@@ -1076,10 +1138,17 @@ export default function AuthoritySim() {
       <PageHeader title={pageName}>
         <p className="text-sm text-muted">
           {isAuthority
-            ? "Select a request, or click any location, to see the impact of a data centre there."
-            : "See your own request, or click any location, to preview the impact. Only the authority can decide."}
+            ? "Record a request received offline, or click any location, to see the impact of a data centre there."
+            : "See what your data centre would do to an area, compare water and cooling choices, and correct the design before you buy land."}
         </p>
       </PageHeader>
+
+      {recording && isAuthority && (
+        <RecordRequest
+          onClose={() => setRecording(false)}
+          onRecorded={(a) => { setAdded((list) => [a, ...list]); setRecording(false); handleSelectApp(a.id); }}
+        />
+      )}
 
       {/* ── Application selector ── */}
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
@@ -1093,7 +1162,29 @@ export default function AuthoritySim() {
             {picking ? "Cancel location picking" : "📍 Test any location"}
           </button>
           {pickError && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">{pickError}</p>}
-          <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} title={isAuthority ? "Requests" : "Your requests"} />
+          {isAuthority ? (
+            <>
+              <button type="button" onClick={() => setRecording((v) => !v)} className="w-full rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
+                + Record an offline request
+              </button>
+              <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} title="Requests" />
+            </>
+          ) : (
+            <Card title="Suggested for you">
+              {suggested.loading && <p className="text-sm text-gray-500">Finding sites…</p>}
+              <ul className="max-h-[26rem] space-y-1 overflow-y-auto">
+                {(suggested.data ?? []).filter((s) => s.group !== "excluded").slice(0, 8).map((s) => (
+                  <li key={s.site_id}>
+                    <button type="button" onClick={() => previewSite(s)} className={`w-full rounded-lg px-2 py-2 text-left ${whatIf?.proposal.site_id === s.site_id ? "bg-teal-50 ring-1 ring-teal-400" : "hover:bg-gray-50"}`}>
+                      <span className="block text-sm font-medium">{s.name}</span>
+                      <span className="block text-xs text-gray-500">{s.district} · {s.group === "viable" ? "ready" : s.group === "needs_change" ? "needs a change" : "to confirm"}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/company" className="mt-2 inline-block text-xs font-semibold text-brand hover:underline">Change requirements</Link>
+            </Card>
+          )}
         </div>
 
         {/* Map: view buttons and explanation sit above it, so nothing covers the picture */}
@@ -1130,6 +1221,13 @@ export default function AuthoritySim() {
                   {timelineActive ? `Colour: pressure in ${proj.data?.years[yearIndex] ?? ""}.` : mapMode === "district" ? "" : "Colour: the verdict."}
                 </span>
               </p>
+              {mapMode === "campus" && fp && (
+                <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-700">
+                  <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: r?.verdict === "approve" ? "#1f9d55" : r?.verdict === "conditional" ? "#d48806" : r?.verdict === "reject" ? "#d64545" : "#648cb4" }} />Server halls: <strong>{activeProposal.it_mw} MW IT</strong></li>
+                  <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-slate-300" />Cooling and <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />water: <strong>{fp.site_water_mld.toFixed(3)} MLD</strong></li>
+                  <li className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />Substation yard: <strong>{fp.peak_mw.toFixed(1)} MW peak</strong></li>
+                </ul>
+              )}
               {mapMode === "connections" && connectionsFor(activeTab, connections).length > 0 && (
                 <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                   {connectionsFor(activeTab, connections).map((f) => (
@@ -1211,6 +1309,18 @@ export default function AuthoritySim() {
             {whatIf.check && " Land at a clicked spot is not verified."}
           </p>
         </form>
+      )}
+
+      {subject && r && (
+        <ImpactChoices
+          proposal={activeProposal}
+          sim={r}
+          place={`${regionName} district`}
+          onUse={(choice) => applyFix({
+            label: choice.label, changes: [choice.label], proposal: choice.proposal, checks: choice.checks,
+            score: choice.score ?? 0, verdict: choice.verdict, change_cost: 1, ai_explanation: "",
+          })}
+        />
       )}
 
       {/* ── Simulation state banners ── */}
@@ -1323,15 +1433,8 @@ export default function AuthoritySim() {
                 ))}
               </Card>
 
-              <Card title="Authority decision">
-                {!whatIf && selectedApp && !isAuthority ? (
-                  <div className="text-sm text-gray-600">
-                    <p>Status: <strong className="capitalize">{selectedApp.status.replace("_", " ")}</strong>. Only the authority can decide.</p>
-                    {selectedApp.conditions.length > 0 && (
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">{selectedApp.conditions.map((c) => <li key={c}>{c}</li>)}</ul>
-                    )}
-                  </div>
-                ) : !whatIf && selectedApp ? (
+              <Card title={isAuthority ? "Authority decision" : "What happens next"}>
+                {!whatIf && selectedApp ? (
                   <DecisionButtons
                     key={selectedApp.id}
                     appId={selectedApp.id}
@@ -1341,11 +1444,13 @@ export default function AuthoritySim() {
                     appliedChanges={appliedChanges}
                     movedArea={movedArea}
                     engineVerdict={r.verdict}
+                    landVerified={Boolean(selectedApp.land_verified)}
                   />
                 ) : (
                   <p className="text-xs text-gray-500">
-                    This is a preview, not a request, so there is nothing to approve.{" "}
-                    {isAuthority ? "A request appears here when a company sends one." : <Link to="/recommendations" className="font-semibold text-teal-700 underline">Send a site from your recommendations.</Link>}
+                    {isAuthority
+                      ? "This is a preview, so there is nothing to approve. Record the offline request to decide on it."
+                      : "This is a preview for planning. Buy the land and complete the procedures offline; the authority then decides."}
                   </p>
                 )}
                 {r.verdict !== "approve" && (

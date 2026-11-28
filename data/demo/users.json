@@ -6,16 +6,7 @@
     "name": "Priya",
     "organisation": "Demo Company A",
     "district_id": null,
-    "blurb": "Sends proposals; sees only its own"
-  },
-  {
-    "role": "company",
-    "username": "democo-c",
-    "password": "zerova-democo-c-demo",
-    "name": "Arjun",
-    "organisation": "Demo Company C",
-    "district_id": null,
-    "blurb": "A second company, to show privacy"
+    "blurb": "Finds the most sustainable sites for its needs"
   },
   {
     "role": "authority",
@@ -24,7 +15,7 @@
     "name": "Planning Officer",
     "organisation": null,
     "district_id": null,
-    "blurb": "Reviews every request and decides"
+    "blurb": "Records requests, tests impact and decides"
   },
   {
     "role": "public",

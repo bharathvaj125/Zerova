@@ -3,7 +3,7 @@
 // Real API: create frontend/.env.local with  VITE_USE_MOCK=false  and run the backend on :8000.
 import { getSession, setSession } from "../lib/session";
 import type {
-  DemoAccount, Session, SignUpRequest, User,
+  Choice, DemoAccount, Session, SignUpRequest, User,
   Application, FeatureCollection, FixOption, Footprint, LayerName, Nearby, PointCheck, Projection, Proposal, PublicView,
   Requirements, SimulateResult, SiteVerification, Suggestion,
 } from "../types";
@@ -73,12 +73,15 @@ export const api = {
     call<Projection>("projection", "POST", "/projection", { proposal: p, growth }),
   applications: () => call<Application[]>("applications", "GET", "/applications"),
   application: (id: string) => call<Application>("application", "GET", `/applications/${id}`),
-  /** The company name comes from the signed-in account. */
-  submitApplication: (proposal: Proposal, siteId?: string) =>
-    call<Application>("application", "POST", "/applications", { proposal, site_id: siteId }),
+  /** Authority only: enter a request that arrived offline. */
+  recordApplication: (company: string, proposal: Proposal, siteId: string, landVerified: boolean, reference: string) =>
+    call<Application>("application", "POST", "/applications", { company, proposal, site_id: siteId, land_verified: landVerified, reference }),
+  /** Water and cooling options for this design at this place. */
+  choices: (p: Proposal) => http<Choice[]>("POST", "/choices", p),
+  sites: () => call<Record<string, unknown>[]>("sites", "GET", "/sites"),
   /** Pass `proposal` when approving a modified design (an applied fix); it replaces the submitted one. */
-  decideApplication: (id: string, status: Application["status"], conditions: string[] = [], proposal?: Proposal) =>
-    call<Application>("application", "PATCH", `/applications/${id}`, { status, conditions, proposal }),
+  decideApplication: (id: string, status: Application["status"], conditions: string[] = [], proposal?: Proposal, landVerified?: boolean) =>
+    call<Application>("application", "PATCH", `/applications/${id}`, { status, conditions, proposal, land_verified: landVerified }),
   publicView: (regionId: string) => call<PublicView>("public", "GET", `/public/${regionId}`),
   analystSummary: () => call<Record<string, unknown>>("analyst", "GET", "/analyst/summary"),
   feedback: (message: string, district?: string) =>

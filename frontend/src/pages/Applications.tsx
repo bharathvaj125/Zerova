@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
-import { useUser } from "../context/auth";
 import { useApi } from "../hooks/useApi";
 import { Card, EvidenceBadge, Gauge, StatusBadge, VerdictBadge } from "../components/ui";
 import type { Application, SimulateResult } from "../types";
@@ -25,7 +24,6 @@ const RESOURCE_LABEL: Record<string, string> = {
 };
 
 function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => void }) {
-  const isAuthority = useUser().role === "authority";
   const [sim, setSim] = useState<SimulateResult | null>(null);
   const [simLoading, setSimLoading] = useState(true);
 
@@ -183,7 +181,7 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
             to={`/authority?app=${app.id}`}
             className="rounded-lg border border-black/15 px-4 py-2 text-xs font-semibold text-ink hover:bg-gray-50"
           >
-            {isAuthority ? "Review and decide in 3D" : "See it in 3D"}
+            Review and decide in 3D
           </Link>
         </div>
       </div>
@@ -192,8 +190,6 @@ function ApplicationDrawer({ app, onClose }: { app: Application; onClose: () => 
 }
 
 export default function Applications() {
-  const user = useUser();
-  const isCompany = user.role === "company";
   const { data, loading, error } = useApi(() => api.applications());
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [query, setQuery] = useState("");
@@ -230,18 +226,12 @@ export default function Applications() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink">{isCompany ? "My requests" : "Incoming requests"}</h1>
-          <p className="text-sm text-muted">
-            {isCompany
-              ? `Only requests sent by ${user.organisation}. The authority decides each one.`
-              : "Every proposal sent by companies. Open one in the 3D simulator to decide."}
-          </p>
+          <h1 className="text-2xl font-bold text-ink">Requests register</h1>
+          <p className="text-sm text-muted">Requests received offline and what was decided. An approved site is marked sold and is no longer suggested.</p>
         </div>
-        {isCompany && (
-          <Link to="/company" className="rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95">
-            + New requirement wizard
-          </Link>
-        )}
+        <Link to="/authority?new=1" className="rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95">
+          + Record a request
+        </Link>
       </div>
 
       <Card>
@@ -351,9 +341,7 @@ export default function Applications() {
                 {filtered.length === 0 && (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-sm text-muted">
-                      {isCompany && (data?.length ?? 0) === 0
-                        ? "You have not sent a request yet. Start with your requirements, then send a recommended site."
-                        : "No requests match the selected filter."}
+                      No requests match the selected filter.
                     </td>
                   </tr>
                 )}

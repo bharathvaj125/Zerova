@@ -210,10 +210,29 @@ class Session(BaseModel):
     user: User
 
 
+class Choice(BaseModel):
+    """One water or cooling option for a facility at a place."""
+    key: str
+    kind: Literal["design", "water", "cooling"]
+    label: str
+    proposal: Proposal
+    score: Optional[float]
+    verdict: Verdict
+    binding: Optional[str] = None
+    checks: list[ResourceCheck]
+    freshwater_mld: float
+    reclaimed_mld: float
+    peak_mw: float
+    note: Optional[str] = None
+    recommended: bool = False
+
+
 class Application(BaseModel):
     id: str
     company: str
-    owner: Optional[str] = None  # username of the company account that sent it
+    # the request arrives offline; the authority records what it has checked
+    land_verified: bool = False
+    reference: Optional[str] = None  # the authority's file or document number
     site_id: Optional[str]
     proposal: Proposal
     status: Literal["submitted", "under_review", "approved", "conditional", "rejected"] = "submitted"
@@ -226,7 +245,10 @@ class Application(BaseModel):
 
 
 class ApplicationCreate(BaseModel):
-    # the company name always comes from the signed-in account, never from the request
+    """A request the authority received offline and is entering."""
+    company: str = Field(min_length=2, max_length=120)
+    land_verified: bool = False
+    reference: Optional[str] = Field(default=None, max_length=80)
     site_id: Optional[str] = None
     proposal: Proposal
 
@@ -234,6 +256,7 @@ class ApplicationCreate(BaseModel):
 class ApplicationDecision(BaseModel):
     status: Literal["under_review", "approved", "conditional", "rejected"]
     conditions: list[str] = []
+    land_verified: Optional[bool] = None  # set when the authority has checked the land purchase
     # the design being approved, when it differs from what the company submitted (for example an applied fix)
     proposal: Optional[Proposal] = None
 

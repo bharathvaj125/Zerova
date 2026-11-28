@@ -19,6 +19,10 @@ export interface PilotColumn {
   pressure: number | null;
 }
 
+const PILOT_LABEL_OFFSET: Record<string, [number, number]> = {
+  "tg-sangareddy": [-46, -14], "tg-medchal": [6, -58], "tg-rangareddy": [-34, 38], "tg-yadadri-bhongiri": [74, 4],
+};
+
 export const columnHeight = (p: number | null) => Math.min(p ?? 0.08, 1.6) * 14000;
 
 export interface LayerInput {
@@ -33,6 +37,8 @@ export interface LayerInput {
   industrial: FeatureCollection | null;
   datacentres: FeatureCollection | null;
   sites: SiteVerification[];
+  /** Sites already approved for someone: shown, never suggested. */
+  sold: FeatureCollection | null;
   topIds: string[];
   selectedSite: SiteVerification | null;
   selectedDistrict: string | null;
@@ -96,7 +102,9 @@ export function exploreLayers(input: LayerInput): Layer[] {
       id: "pilot-labels",
       data: input.pilotColumns,
       getPosition: (c) => [c.centroid[0], c.centroid[1], columnHeight(c.pressure) + 600],
-      getText: (c) => `${c.name}\n${c.pressure === null ? "Unknown" : `${Math.round(c.pressure * 100)}% used`}`,
+      getText: (c) => `${c.name} ${c.pressure === null ? "?" : `${Math.round(c.pressure * 100)}%`}`,
+      // fixed offsets, because the four pilot districts sit close together
+      getPixelOffset: (c) => PILOT_LABEL_OFFSET[c.region_id] ?? [0, 0],
       getSize: 13,
       fontWeight: 700,
       getColor: [15, 23, 42, 255],
@@ -202,6 +210,14 @@ export function exploreLayers(input: LayerInput): Layer[] {
     }));
   }
 
+  if (input.sold && input.sold.features.length && (mode === "sites" || mode === "land")) {
+    layers.push(new ScatterplotLayer<Feature>({
+      id: "sold", data: features(input.sold), getPosition: point, radiusUnits: "pixels", getRadius: 8,
+      getFillColor: [30, 41, 59, 255], stroked: true, getLineColor: [248, 113, 113, 255], lineWidthUnits: "pixels",
+      getLineWidth: 3, pickable: true, parameters: ON_TOP,
+    }));
+  }
+
   // ---- candidate sites, drawn last so they stay on top ----
   const radius = (s: SiteVerification) => (s.site_id === selectedSite?.site_id ? 13 : input.topIds.includes(s.site_id) ? 11 : 7.5);
   const fill = (s: SiteVerification): Rgba =>
@@ -243,23 +259,6 @@ export function exploreLayers(input: LayerInput): Layer[] {
       getColor: [255, 255, 255, 255],
       parameters: ON_TOP,
       updateTriggers: { getText: input.topIds },
-    }));
-  }
-
-  // connection labels go above everything, pushed away from the site so a short line stays readable
-  if (selectedSite && input.connections.length) {
-    const west = (c: NearbyFeature) => c.lon < selectedSite.lon;
-    const south = (c: NearbyFeature) => c.lat < selectedSite.lat;
-    layers.push(new TextLayer<NearbyFeature>({
-      id: "connection-labels", data: input.connections, getPosition: (c) => [c.lon, c.lat],
-      getText: (c) => `${CONNECTION_STYLE[c.kind].label.replace("Sewage treatment plant", "Sewage plant")} ${c.km} km`,
-      getSize: 12, fontWeight: 700, getColor: (c) => CONNECTION_STYLE[c.kind].colour, background: true,
-      getBackgroundColor: [255, 255, 255, 242], backgroundPadding: [6, 3],
-      getBorderColor: (c) => CONNECTION_STYLE[c.kind].colour, getBorderWidth: 1,
-      getTextAnchor: (c) => (west(c) ? "end" : "start"),
-      getPixelOffset: (c) => [west(c) ? -14 : 14, south(c) ? 22 : -22],
-      parameters: ON_TOP,
-      updateTriggers: { getTextAnchor: selectedSite.site_id, getPixelOffset: selectedSite.site_id },
     }));
   }
 

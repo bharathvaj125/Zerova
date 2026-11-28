@@ -52,7 +52,8 @@
         "value": null,
         "evidence": "unknown"
       }
-    }
+    },
+    "sold": false
   },
   {
     "id": "demo-site-b",
@@ -107,7 +108,8 @@
         "value": null,
         "evidence": "unknown"
       }
-    }
+    },
+    "sold": true
   },
   {
     "id": "demo-site-c",
@@ -162,7 +164,8 @@
         "value": null,
         "evidence": "unknown"
       }
-    }
+    },
+    "sold": true
   },
   {
     "id": "demo-site-d",
@@ -217,7 +220,8 @@
         "value": null,
         "evidence": "unknown"
       }
-    }
+    },
+    "sold": false
   },
   {
     "id": "tg-chandanvelly",
@@ -243,7 +247,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "tg-mirkhanpet",
@@ -269,7 +274,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "tg-raviryala",
@@ -295,7 +301,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "tg-shamshabad",
@@ -321,7 +328,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "tg-maheshwaram",
@@ -347,7 +355,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "tg-budvel",
@@ -373,7 +382,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-way-236037100",
@@ -398,7 +408,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-way-320004388",
@@ -423,7 +434,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-way-846711081",
@@ -448,7 +460,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-way-1357185941",
@@ -473,7 +486,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-way-1465001209",
@@ -498,7 +512,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-relation-11901694",
@@ -523,7 +538,8 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   },
   {
     "id": "osm-relation-21227456",
@@ -548,6 +564,7 @@
       }
     },
     "water": {},
-    "power": {}
+    "power": {},
+    "sold": false
   }
 ]

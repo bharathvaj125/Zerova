@@ -71,12 +71,12 @@
 @keyframes zv-slide { to { background-position: -220% 0; } }
 
 /* ---------------- motion for the working pages ---------------- */
-.zv-page > * > * { animation: zv-rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.zv-page > * > * { animation: zv-rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .zv-page > * > *:nth-child(2) { animation-delay: 0.07s; }
 .zv-page > * > *:nth-child(3) { animation-delay: 0.14s; }
 .zv-page > * > *:nth-child(4) { animation-delay: 0.21s; }
 .zv-page > * > *:nth-child(n + 5) { animation-delay: 0.28s; }
-@keyframes zv-rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes zv-rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .zv-card { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
 .zv-card:hover { border-color: rgba(22, 163, 74, 0.35); box-shadow: 0 14px 34px -18px rgba(6, 78, 59, 0.38); }

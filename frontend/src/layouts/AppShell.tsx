@@ -21,13 +21,12 @@ const NAV: Record<Role, { to: string; label: string; icon: IconName }[]> = {
     { to: "/compare", label: "Compare sites", icon: "compass" },
     { to: "/map", label: "3D map", icon: "map" },
     { to: "/authority", label: "3D impact preview", icon: "cube" },
-    { to: "/applications", label: "My requests", icon: "file" },
     { to: "/land-route", label: "Land route", icon: "pin" },
     { to: "/glossary", label: "Help & glossary", icon: "book" },
   ],
   authority: [
     { to: "/", label: "Home", icon: "home" },
-    { to: "/applications", label: "Incoming requests", icon: "file" },
+    { to: "/applications", label: "Requests register", icon: "file" },
     { to: "/authority", label: "Impact simulator", icon: "cube" },
     { to: "/map", label: "3D map", icon: "map" },
     { to: "/public", label: "District view", icon: "pin" },
@@ -127,11 +126,10 @@ function pageTitle(pathname: string, role: Role) {
 }
 
 const NOTICE_STATUSES: Partial<Record<Role, Application["status"][]>> = {
-  company: ["submitted", "under_review", "approved", "conditional", "rejected"],
   authority: ["submitted", "under_review"],
 };
 
-/** A company's latest requests, or what is waiting for the authority. */
+/** What is waiting for the authority. */
 function Notifications({ role }: { role: Role }) {
   const [open, setOpen] = useState(false);
   const { data, error, loading } = useApi<Application[]>(() => (open ? api.applications() : Promise.resolve([])), [open]);
@@ -147,14 +145,14 @@ function Notifications({ role }: { role: Role }) {
       </Tooltip>
       {open && (
         <div className="fixed right-3 top-[68px] z-50 w-[min(20rem,calc(100vw-1.5rem))] rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
-          <p className="text-sm font-semibold text-ink">{role === "authority" ? "Waiting for a decision" : "Your latest requests"}</p>
+          <p className="text-sm font-semibold text-ink">Waiting for a decision</p>
           {loading && <p className="mt-2 text-sm text-muted">Loading…</p>}
           {error && <p className="mt-2 text-sm text-rose-700">Could not load requests.</p>}
           {!loading && !error && items.length === 0 && <p className="mt-2 text-sm text-muted">Nothing new.</p>}
           <ul className="mt-2 space-y-1">
             {items.map((a) => (
               <li key={a.id}>
-                <Link to={role === "authority" ? `/authority?app=${a.id}` : `/report/${a.id}`} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
+                <Link to={`/authority?app=${a.id}`} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50">
                   <span className="block font-medium text-ink">{a.company}</span>
                   <span className="block text-xs text-muted">{a.id} · {a.status.replace("_", " ")} · {a.proposal.it_mw} MW</span>
                 </Link>
@@ -249,7 +247,7 @@ export default function AppShell() {
       </AnimatePresence>
 
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between gap-3 border-b border-emerald-900/10 bg-white/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between gap-3 border-b border-emerald-900/10 bg-white px-4 shadow-sm sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button type="button" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation menu" className="rounded-lg p-2 text-muted hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden">
               <Icon name="menu" />

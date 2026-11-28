@@ -93,3 +93,8 @@ def setting(key: str, make) -> str:
         value = make()
         c.execute("INSERT INTO settings VALUES (?,?)", (key, value))
         return value
+
+
+def sold_sites() -> dict[str, Application]:
+    """Sites with an approved data centre (with or without conditions). They are no longer offered."""
+    return {a.site_id: a for a in list_applications() if a.site_id and a.status in ("approved", "conditional")}

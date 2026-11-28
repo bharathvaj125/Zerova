@@ -4,7 +4,7 @@ import type { Requirements } from "../types";
 
 const KEY = "zerova.requirements";
 
-export const DEFAULT_REQUIREMENTS: Requirements = { min_acres: 25, max_price_cr: 40, it_mw: 50 };
+export const DEFAULT_REQUIREMENTS: Requirements = { min_acres: 25, it_mw: 50 };
 
 export function saveRequirements(requirements: Requirements): void {
   try {
@@ -18,7 +18,8 @@ export function loadRequirements(): Requirements | null {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : null;
-    return parsed && typeof parsed === "object" ? (parsed as Requirements) : null;
+    // answers saved before the budget question was removed must not keep filtering by it
+    return parsed && typeof parsed === "object" ? { ...(parsed as Requirements), max_price_cr: null } : null;
   } catch {
     return null;
   }
@@ -31,7 +32,6 @@ export function describeRequirements(r: Requirements, regionName?: string): stri
   return [
     regionName ?? (r.region ? titleCase(r.region.replace(/^tg-/, "").replaceAll("-", " ")) : "All districts"),
     r.min_acres ? `${r.min_acres} acres` : null,
-    r.max_price_cr ? `budget INR ${r.max_price_cr} crore` : null,
     r.it_mw ? `${r.it_mw} MW IT` : null,
     r.water_mld ? `${r.water_mld} MLD water` : null,
     r.start_year ? `needed by ${r.start_year}` : null,

@@ -123,7 +123,6 @@ function validateStep(step: number, requirements: Requirements, availabilityDate
   if (step === 0 && !requirements.region) errors.region = "Choose a district, or search all of Telangana.";
   if (step === 1) {
     if (!requirements.min_acres || requirements.min_acres <= 0) errors.min_acres = "Enter a land area greater than zero acres.";
-    if (!requirements.max_price_cr || requirements.max_price_cr <= 0) errors.max_price_cr = "Enter a budget greater than zero.";
     if (!requirements.tenure) errors.tenure = "Choose buy, lease, or both.";
   }
   if (step === 2) {
@@ -268,7 +267,7 @@ export default function CompanyWizard() {
                 <h2 id="wizard-step-title" className="mt-1 text-xl font-semibold text-ink sm:text-2xl">
                   {[
                     "Choose a region",
-                    "Set your land requirements",
+                    "Set your land requirement",
                     "Define power capacity",
                     "Set water requirements",
                     "Choose facility and cooling",
@@ -306,16 +305,11 @@ export default function CompanyWizard() {
 
               {step === 1 && (
                 <div className="space-y-6">
-                  <div className="grid gap-5 md:grid-cols-2">
+                  <div className="max-w-sm">
                     <div>
                       <label htmlFor="land-area" className="block text-sm font-semibold text-ink">Required land area <span className="font-normal text-muted">(acres)</span></label>
                       <input id="land-area" type="number" min="0.1" step="0.1" inputMode="decimal" value={requirements.min_acres ?? ""} onChange={(event) => updateRequirement("min_acres", event.target.value ? Number(event.target.value) : undefined)} className={INPUT_CLASS} aria-invalid={Boolean(errors.min_acres)} aria-describedby={errors.min_acres ? "land-area-error" : undefined} />
                       {errors.min_acres && <p id="land-area-error" className={ERROR_CLASS} role="alert">{errors.min_acres}</p>}
-                    </div>
-                    <div>
-                      <label htmlFor="budget" className="block text-sm font-semibold text-ink">Budget <span className="font-normal text-muted">(INR crore)</span></label>
-                      <input id="budget" type="number" min="0.1" step="0.1" inputMode="decimal" value={requirements.max_price_cr ?? ""} onChange={(event) => updateRequirement("max_price_cr", event.target.value ? Number(event.target.value) : undefined)} className={INPUT_CLASS} aria-invalid={Boolean(errors.max_price_cr)} aria-describedby={errors.max_price_cr ? "budget-error" : undefined} />
-                      {errors.max_price_cr && <p id="budget-error" className={ERROR_CLASS} role="alert">{errors.max_price_cr}</p>}
                     </div>
                   </div>
                   <ChoiceGroup
@@ -400,7 +394,6 @@ export default function CompanyWizard() {
                     </ReviewSection>
                     <ReviewSection title="Land" onEdit={() => goToStep(1)}>
                       <ReviewRow label="Required area" value={formatNumber(requirements.min_acres, "acres")} />
-                      <ReviewRow label="Budget" value={formatNumber(requirements.max_price_cr, "INR crore")} />
                       <ReviewRow label="Preference" value={requirements.tenure ? TENURE_LABELS[requirements.tenure] : "Not provided"} />
                     </ReviewSection>
                     <ReviewSection title="Power" onEdit={() => goToStep(2)}>

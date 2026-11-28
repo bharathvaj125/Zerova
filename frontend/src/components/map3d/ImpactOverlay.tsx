@@ -172,10 +172,6 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
       const t = (phase + step) % 1;
       return { kind: f.kind, position: [f.lon + (coord[0] - f.lon) * t, f.lat + (coord[1] - f.lat) * t] as Coord2 };
     }));
-    const need = (f: NearbyFeature) => (!footprint ? "" : power(f.kind)
-      ? `\n${footprint.peak_mw.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW needed`
-      : f.kind === "reservoir" ? `\n${footprint.freshwater_mld.toFixed(3)} MLD needed`
-        : footprint.reclaimed_mld > 0 ? `\n${footprint.reclaimed_mld.toFixed(3)} MLD needed` : "\nNot used here");
     layers = [
       new PathLayer<NearbyFeature>({
         id: "sim-lines", data: shown, getPath: (f) => [[f.lon, f.lat], coord],
@@ -195,17 +191,6 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
         id: "sim-centre", data: [{ position: coord }], getPosition: (d) => d.position, radiusUnits: "pixels", getRadius: 13,
         getFillColor: [colour[0], colour[1], colour[2], 255], stroked: true, getLineColor: [255, 255, 255, 255],
         lineWidthUnits: "pixels", getLineWidth: 4, parameters: onTop,
-      }),
-      new TextLayer<NearbyFeature>({
-        id: "sim-line-labels", data: shown, getPosition: (f) => [f.lon, f.lat],
-        getText: (f) => `${CONNECTION_STYLE[f.kind].label.replace("Sewage treatment plant", "Sewage plant")} ${f.km} km${need(f)}`,
-        getSize: 12, fontWeight: 700, getColor: (f) => CONNECTION_STYLE[f.kind].colour, background: true,
-        getBackgroundColor: [255, 255, 255, 242], backgroundPadding: [7, 4],
-        getBorderColor: (f) => CONNECTION_STYLE[f.kind].colour, getBorderWidth: 1,
-        getTextAnchor: (f) => (f.lon < coord[0] ? "end" : "start"),
-        getPixelOffset: (f) => [f.lon < coord[0] ? -15 : 15, f.lat < coord[1] ? 24 : -24],
-        parameters: onTop,
-        updateTriggers: { getText: footprint, getTextAnchor: coord, getPixelOffset: coord },
       }),
     ];
   }

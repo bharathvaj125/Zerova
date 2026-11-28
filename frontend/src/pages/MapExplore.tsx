@@ -38,7 +38,7 @@ type Selection =
   | null;
 
 const FEATURE_TITLES: Record<string, string> = {
-  reservoirs: "Reservoir", stp: "Sewage treatment plant", substations: "Substation", power_lines: "Transmission line",
+  sold: "Sold site (no longer offered)", reservoirs: "Reservoir", stp: "Sewage treatment plant", substations: "Substation", power_lines: "Transmission line",
   power_plants: "Power plant", industrial_areas: "Mapped industrial area", datacentres: "Existing data centre",
 };
 
@@ -103,6 +103,10 @@ export default function MapExplore() {
   const [saved] = useState(loadRequirements);
   const recs = useApi<SiteVerification[]>(() => (planner ? api.recommend(saved ?? EXAMPLE_REQUIREMENTS) : Promise.resolve([])), []);
   const summary = useApi(() => api.analystSummary(), []);
+  const allSites = useApi(() => (planner ? api.layer("sites") : Promise.resolve(null)), []);
+  const soldSites = useMemo(() => (allSites.data
+    ? { ...allSites.data, features: allSites.data.features.filter((f) => f.properties.sold) }
+    : null), [allSites.data]);
   const regions = useApi(() => api.regions(), []);
   const districts = useLayer("districts", true);
   const groundwater = useLayer("groundwater", mode === "water");
@@ -252,7 +256,7 @@ export default function MapExplore() {
   const layers = exploreLayers({
     mode, districts, groundwater, reservoirs, stp, substations: mainSubstations, powerLines: mainLines,
     powerPlants: mainPlants, industrial, datacentres,
-    sites: mode === "impact" ? [] : shownSites, topIds, selectedSite, selectedDistrict: selectedDistrictId,
+    sold: soldSites, sites: mode === "impact" ? [] : shownSites, topIds, selectedSite, selectedDistrict: selectedDistrictId,
     connections, pilotColumns,
   });
 
@@ -287,6 +291,7 @@ export default function MapExplore() {
             <KeyRow swatch={GROUP_STYLE.viable.swatch} label={GROUP_STYLE.viable.label} />
             <KeyRow swatch={GROUP_STYLE.to_confirm.swatch} label={GROUP_STYLE.to_confirm.label} />
             <KeyRow swatch={GROUP_STYLE.needs_change.swatch} label={GROUP_STYLE.needs_change.label} />
+            <KeyRow swatch="bg-slate-800 border-2 border-red-400" label="Sold: approved for another project" />
             <KeyRow swatch={GROUP_STYLE.excluded.swatch} label="Show unsuitable sites" checked={show.unsuitable} onToggle={() => flip("unsuitable")} />
             <KeyRow swatch="bg-violet-500" label="Show existing data centres" checked={show.datacentres} onToggle={() => flip("datacentres")} />
           </ul>
@@ -383,9 +388,14 @@ export default function MapExplore() {
     </>
   );
 
+  const purpose = planner
+    ? "Use it before choosing land: see which sites fit, what water, power and land surround them, and how full each district already is."
+    : "See what surrounds your district: water, power, existing data centres and how much of each district's limits is already used.";
+
   return (
     <div>
       <PageHeader title="3D regional map">
+        <p className="text-sm text-ink">{purpose}</p>
         <p className="text-sm text-muted">Choose a question, then click {planner ? "a site or district" : "a district"}. Drag to move, scroll to zoom, right-drag to tilt and turn.</p>
       </PageHeader>
 

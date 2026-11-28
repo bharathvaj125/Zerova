@@ -29,12 +29,13 @@ const GROUP_STYLE: Record<SiteVerification["group"], string> = {
   excluded: "bg-red-100 text-red-800",
 };
 
-function NumRow({ label, num, fallback = "Unknown" }: { label: string; num: Num; fallback?: string }) {
+function NumRow({ label, num }: { label: string; num: Num }) {
+  if (num.value === null) return null; // unpublished figures are left out rather than shown as "Unknown"
   return (
     <div className="flex items-center justify-between gap-2 py-1 text-xs">
       <span className="text-muted">{label}</span>
       <span className="flex items-center gap-1.5 font-medium text-ink">
-        <span>{num.value !== null ? `${num.value} ${num.unit}` : fallback}</span>
+        <span>{num.value} {num.unit}</span>
         <EvidenceBadge evidence={num.evidence} />
       </span>
     </div>

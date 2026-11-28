@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import auth, store
 from .constants import COOLING_PRESETS, DC_TYPE_PRESETS, FACTORS, LITRES_PER_PERSON_PER_DAY
 from .data_loader import get_region, get_site, list_regions, list_sites, load
+from .engine.choices import choices
 from .engine.footprint import footprint
 from .engine.ledger import committed, committed_region, summarise
 from .engine.montecarlo import sensitivity
@@ -18,12 +19,12 @@ from .engine.recommend import recommend
 from .engine.simulate import simulate
 from .engine.suggest_ai import advise, ai_enabled
 from .engine.verify import groundwater_category, nearby, region_at, route_for_site, verify_point, verify_site
-from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
+from .schemas import (Application, ApplicationCreate, Choice, ApplicationDecision, Feedback, Footprint, FixOption,
                       ProjectionRequest, Proposal, Requirements, Session, SignIn, SignUp, SimulateResult,
                       SiteVerification, User)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="1.0.0")
+app = FastAPI(title="Zerova API", version="1.1.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -86,7 +87,8 @@ def facilities(region_id: str | None = None):
 
 @app.get("/api/sites")
 def sites():
-    return list_sites()
+    sold = store.sold_sites()
+    return [{**s, "sold": s["id"] in sold} for s in list_sites()]
 
 
 def _points(items, keys):
@@ -98,8 +100,10 @@ def _points(items, keys):
 @app.get("/api/layers/{name}")
 def layer(name: str):
     if name == "sites":
-        return _points([{**s, "ownership": s["land"]["ownership"], "zoning": s["land"]["zoning"]} for s in list_sites()],
-                       ("id", "name", "region_id", "district", "ownership", "zoning", "evidence"))
+        sold = store.sold_sites()
+        return _points([{**s, "ownership": s["land"]["ownership"], "zoning": s["land"]["zoning"],
+                         "sold": s["id"] in sold} for s in list_sites()],
+                       ("id", "name", "region_id", "district", "ownership", "zoning", "evidence", "sold"))
     if name == "groundwater":
         stages = {r["id"]: r.get("groundwater_stage_pct") or {} for r in list_regions()}
         return {"type": "FeatureCollection", "features": [
@@ -127,7 +131,13 @@ def post_footprint(p: Proposal):
 
 @app.post("/api/recommend", response_model=list[SiteVerification], dependencies=[PLANNERS])
 def post_recommend(req: Requirements):
-    return recommend(req, region_of=_region_lookup())
+    return recommend(req, region_of=_region_lookup(), sold=frozenset(store.sold_sites()))
+
+
+@app.post("/api/choices", response_model=list[Choice], dependencies=[PLANNERS])
+def post_choices(p: Proposal):
+    _check_region(p)
+    return choices(p, region_of=_region_lookup(p))
 
 
 @app.get("/api/sites/{site_id}/verify", dependencies=[PLANNERS])
@@ -221,31 +231,39 @@ def post_sensitivity(p: Proposal):
     return sensitivity(p)
 
 
-def _may_see(a: Application, user: User) -> bool:
-    return user.role == "authority" or (user.role == "company" and a.owner == user.username)
+# Requests reach the authority offline, after the land and capacity procedures. Only the authority
+# enters, reads and decides them; companies get site advice and do not apply through this platform.
+AUTHORITY_ONLY = [Depends(auth.require("authority"))]
 
 
-@app.get("/api/applications", response_model=list[Application])
-def list_applications(user: User = Depends(auth.require("company", "authority"))):
-    return [a for a in store.list_applications() if _may_see(a, user)]
+def _refuse_if_sold(site_id: str | None, own_id: str | None = None) -> None:
+    holder = store.sold_sites().get(site_id) if site_id else None
+    if holder is not None and holder.id != own_id:
+        raise HTTPException(409, f"This site is already sold: {holder.company} was approved on it ({holder.id})")
 
 
-@app.get("/api/applications/{app_id}", response_model=Application)
-def get_application(app_id: str, user: User = Depends(auth.require("company", "authority"))):
+@app.get("/api/applications", response_model=list[Application], dependencies=AUTHORITY_ONLY)
+def list_applications():
+    return store.list_applications()
+
+
+@app.get("/api/applications/{app_id}", response_model=Application, dependencies=AUTHORITY_ONLY)
+def get_application(app_id: str):
     a = store.get_application(app_id)
-    # another company's request looks the same as one that does not exist
-    if a is None or not _may_see(a, user):
+    if a is None:
         raise HTTPException(404, "Unknown application")
     return a
 
 
-@app.post("/api/applications", response_model=Application)
-def create_application(body: ApplicationCreate, user: User = Depends(auth.require("company"))):
+@app.post("/api/applications", response_model=Application, dependencies=AUTHORITY_ONLY)
+def create_application(body: ApplicationCreate):
     _check_region(body.proposal)
-    sim = simulate(body.proposal, land_route=route_for_site(body.site_id or body.proposal.site_id),
-                   region_of=_region_lookup())
-    a = Application(id=store.next_id(), company=user.organisation, owner=user.username, site_id=body.site_id,
-                    proposal=body.proposal, status="submitted", score=sim.score, verdict=sim.verdict,
+    site_id = body.site_id or body.proposal.site_id
+    _refuse_if_sold(site_id)
+    sim = simulate(body.proposal, land_route=route_for_site(site_id), region_of=_region_lookup())
+    a = Application(id=store.next_id(), company=body.company.strip(), site_id=site_id, proposal=body.proposal,
+                    land_verified=body.land_verified, reference=(body.reference or "").strip() or None,
+                    status="submitted", score=sim.score, verdict=sim.verdict,
                     submitted_at=datetime.now(timezone.utc).isoformat())
     return store.save_application(a)
 
@@ -257,13 +275,18 @@ def decide_application(app_id: str, body: ApplicationDecision,
     if a is None:
         raise HTTPException(404, "Unknown application")
     approving = body.status in ("approved", "conditional")
+    land_verified = a.land_verified if body.land_verified is None else body.land_verified
+    if approving and not land_verified:
+        raise HTTPException(422, "Confirm that the land purchase has been verified before approving")
     changed = approving and body.proposal is not None and body.proposal != a.proposal
     proposal = body.proposal if changed else a.proposal
     if changed and get_region(proposal.region_id)["id"] != get_region(a.proposal.region_id)["id"]:
         raise HTTPException(422, "A move to another area needs a new application with a chosen site")
     site_id = (proposal.site_id if changed else None) or a.site_id
+    if approving:
+        _refuse_if_sold(site_id, own_id=a.id)
     sim = simulate(proposal, land_route=route_for_site(site_id), region_of=_region_lookup(exclude_id=a.id))
-    update = {"status": body.status, "conditions": body.conditions, "score": sim.score, "verdict": sim.verdict,
+    update = {"land_verified": land_verified, "status": body.status, "conditions": body.conditions, "score": sim.score, "verdict": sim.verdict,
               "proposal": proposal, "site_id": site_id}
     if changed:
         update["submitted_proposal"] = a.submitted_proposal or a.proposal

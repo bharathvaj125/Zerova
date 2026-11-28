@@ -4,13 +4,11 @@
  * the buildings are an illustration whose count follows the IT load and cooling type, with heights doubled.
  */
 import type { Layer } from "@deck.gl/core";
-import { ColumnLayer, PolygonLayer, TextLayer } from "@deck.gl/layers";
+import { ColumnLayer, PolygonLayer } from "@deck.gl/layers";
 import type { Footprint, Proposal } from "../../types";
 
 type Rgba = [number, number, number, number];
 type Coord = [number, number];
-
-const ON_TOP = { depthCompare: "always" } as const;
 
 /** A point `east` and `north` metres from the origin. */
 export function offset([lon, lat]: Coord, east: number, north: number): Coord {
@@ -33,7 +31,6 @@ export function campusSide(footprint: Footprint | null): number {
 
 interface Block { polygon: Coord[]; height: number; colour: Rgba }
 interface Tank { position: Coord; radius: number; height: number; colour: Rgba }
-interface Label { position: [number, number, number]; text: string }
 
 const darker = ([r, g, b]: Rgba, by: number): Rgba => [Math.round(r * by), Math.round(g * by), Math.round(b * by), 255];
 
@@ -89,13 +86,6 @@ export function campusLayers({ coord, footprint, proposal, colour }: {
     tanks.push({ position: offset(coord, side * 0.33, -side * 0.02), radius: side * 0.065, height: 16, colour: [56, 189, 248, 255] });
   }
 
-  const number = (v: number, digits = 1) => v.toLocaleString(undefined, { maximumFractionDigits: digits });
-  const labels: Label[] = footprint ? [
-    { position: [...offset(coord, -side * 0.22, side * 0.34), 95], text: `Server halls\n${number(proposal.it_mw)} MW IT` },
-    { position: [...offset(coord, side * 0.45, -side * 0.62), 30], text: `Substation\n${number(footprint.peak_mw)} MW peak` },
-    { position: [...offset(coord, side * 0.42, side * 0.3), 90], text: `Cooling and water\n${number(footprint.site_water_mld, 3)} MLD` },
-  ] : [];
-
   return [
     new PolygonLayer<{ polygon: Coord[] }>({
       id: "campus-ground",
@@ -129,22 +119,6 @@ export function campusLayers({ coord, footprint, proposal, colour }: {
       radiusUnits: "meters",
       diskResolution: 20,
       extruded: true,
-    }),
-    new TextLayer<Label>({
-      id: "campus-labels",
-      data: labels,
-      getPosition: (d) => d.position,
-      getText: (d) => d.text,
-      getSize: 12,
-      fontWeight: 700,
-      getColor: [15, 23, 42, 255],
-      background: true,
-      getBackgroundColor: [255, 255, 255, 236],
-      backgroundPadding: [7, 4],
-      getBorderColor: [15, 122, 79, 120],
-      getBorderWidth: 1,
-      billboard: true,
-      parameters: ON_TOP,
     }),
   ];
 }

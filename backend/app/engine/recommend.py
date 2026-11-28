@@ -89,7 +89,7 @@ def _design_change(proposal: Proposal, region_of, route) -> Optional[object]:
     return next((o for o in options if o.proposal.it_mw == proposal.it_mw), options[0])
 
 
-def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]:
+def recommend(req: Requirements, region_of=get_region, sold: frozenset = frozenset()) -> list[SiteVerification]:
     wanted = None
     if req.region:
         try:
@@ -98,6 +98,8 @@ def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]
             wanted = None
     results = []
     for site in list_sites():
+        if site["id"] in sold:  # an approved site is no longer for sale, so it is never suggested
+            continue
         in_region = not req.region or req.region in (site["region_id"], site["district"])
         distance = None
         if wanted and wanted.get("centroid"):

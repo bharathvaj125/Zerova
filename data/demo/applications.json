@@ -22,7 +22,8 @@
       "start_year": 2027,
       "phases": 1
     },
-    "owner": "democo-a"
+    "land_verified": true,
+    "reference": "OFFLINE-001"
   },
   {
     "id": "APP-002",
@@ -49,7 +50,8 @@
       "start_year": 2027,
       "phases": 1
     },
-    "owner": null
+    "land_verified": true,
+    "reference": "OFFLINE-002"
   },
   {
     "id": "APP-003",
@@ -74,7 +76,8 @@
       "start_year": 2028,
       "phases": 2
     },
-    "owner": "democo-c"
+    "land_verified": true,
+    "reference": "OFFLINE-003"
   },
   {
     "id": "APP-004",
@@ -102,7 +105,8 @@
       "start_year": 2027,
       "phases": 2
     },
-    "owner": null
+    "land_verified": true,
+    "reference": "OFFLINE-004"
   },
   {
     "id": "APP-005",
@@ -129,7 +133,8 @@
       "start_year": 2027,
       "phases": 1
     },
-    "owner": null
+    "land_verified": true,
+    "reference": "OFFLINE-005"
   },
   {
     "id": "APP-006",
@@ -154,6 +159,7 @@
       "start_year": 2027,
       "phases": 1
     },
-    "owner": null
+    "land_verified": true,
+    "reference": "OFFLINE-006"
   }
 ]

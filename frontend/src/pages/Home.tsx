@@ -7,6 +7,7 @@ import { Emblem, JOURNEY, JourneyIcon, Sky } from "../components/brand/Brand";
 import { useUser } from "../context/auth";
 import { useApi } from "../hooks/useApi";
 import { ROLE_LABEL, ROLE_PROMISE } from "../lib/access";
+import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
 import type { Application, PublicView, Role, User } from "../types";
 
 interface Stat { label: string; value: number | null; suffix?: string; note?: string }
@@ -15,12 +16,12 @@ const ACTIONS: Record<Role, { to: string; title: string; text: string }[]> = {
   company: [
     { to: "/company", title: "Enter your requirements", text: "Land, power and water your data centre needs." },
     { to: "/recommendations", title: "See recommended sites", text: "Checked for land, water and power, then ranked." },
-    { to: "/map", title: "Explore the 3D map", text: "See what each site would connect to." },
-    { to: "/applications", title: "Follow your requests", text: "Status, conditions and the decision report." },
+    { to: "/authority", title: "See the impact in 3D", text: "What your facility does to the area, with water and cooling choices." },
+    { to: "/map", title: "Explore the 3D map", text: "Land, water and power around each site." },
   ],
   authority: [
-    { to: "/applications", title: "Review incoming requests", text: "Every proposal sent by companies." },
-    { to: "/authority", title: "Open the 3D simulator", text: "See the impact, try fixes and decide." },
+    { to: "/authority?new=1", title: "Record a request", text: "Enter one that arrived offline." },
+    { to: "/applications", title: "Open the register", text: "Every recorded request and decision." },
     { to: "/map?view=impact", title: "District pressure in 3D", text: "How full each pilot district already is." },
     { to: "/analyst", title: "Compare districts", text: "Burden against benefit." },
   ],
@@ -42,21 +43,26 @@ function count(apps: Application[], ...statuses: Application["status"][]) {
 }
 
 async function loadStats(user: User): Promise<Stat[]> {
-  if (user.role === "company" || user.role === "authority") {
+  if (user.role === "company") {
+    const saved = loadRequirements();
+    const sites = await api.recommend(saved ?? DEFAULT_REQUIREMENTS);
+    const of = (...groups: string[]) => sites.filter((s) => groups.includes(s.group)).length;
+    const note = saved ? "For your requirements" : "For example requirements";
+    return [
+      { label: "Sites ready to pursue", value: of("viable"), note },
+      { label: "Sites with evidence to confirm", value: of("to_confirm"), note },
+      { label: "Sites that work with a design change", value: of("needs_change"), note },
+      { label: "Sites not suitable", value: of("excluded"), note },
+    ];
+  }
+  if (user.role === "authority") {
     const apps = await api.applications();
-    return user.role === "company"
-      ? [
-          { label: "Requests you have sent", value: apps.length },
-          { label: "Waiting for the authority", value: count(apps, "submitted", "under_review") },
-          { label: "Approved, with or without conditions", value: count(apps, "approved", "conditional") },
-          { label: "Rejected", value: count(apps, "rejected") },
-        ]
-      : [
-          { label: "Waiting for your decision", value: count(apps, "submitted", "under_review") },
-          { label: "Approved", value: count(apps, "approved") },
-          { label: "Approved with conditions", value: count(apps, "conditional") },
-          { label: "Rejected", value: count(apps, "rejected") },
-        ];
+    return [
+      { label: "Waiting for your decision", value: count(apps, "submitted", "under_review") },
+      { label: "Sites marked sold", value: apps.filter((a) => a.site_id && (a.status === "approved" || a.status === "conditional")).length },
+      { label: "Approved, with or without conditions", value: count(apps, "approved", "conditional") },
+      { label: "Rejected", value: count(apps, "rejected") },
+    ];
   }
   if (user.role === "public") {
     const view: PublicView = await api.publicView(user.district_id ?? "tg-rangareddy");

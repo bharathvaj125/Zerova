@@ -1,12 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState, type FormEvent } from "react";
-import { useUser } from "../context/auth";
+import { useMemo } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { DEFAULT_REQUIREMENTS, describeRequirements, loadRequirements } from "../lib/requirements";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge, VerdictBadge } from "../components/ui";
-import type { Application, Evidence, Num, Requirements, SiteVerification, Status } from "../types";
+import type { Evidence, Num, Requirements, SiteVerification, Status } from "../types";
 
 const GROUPS: {
   id: SiteVerification["group"];
@@ -17,7 +16,7 @@ const GROUPS: {
   { id: "viable", title: "Ready to apply", description: "Meets every requirement that can be checked.", status: "ok" },
   { id: "to_confirm", title: "To confirm", description: "Usable, but some land, water or power evidence still has to be confirmed.", status: "warning" },
   { id: "needs_change", title: "Works with a design change", description: "Over a resource limit as requested. The change shown on each card makes it pass.", status: "warning" },
-  { id: "excluded", title: "Not suitable", description: "Zoning, area, budget or a resource limit rules these out.", status: "breach" },
+  { id: "excluded", title: "Not suitable", description: "Zoning, area or a resource limit rules these out.", status: "breach" },
 ];
 
 const GROUP_LABELS: Record<SiteVerification["group"], string> = {
@@ -116,7 +115,7 @@ function Results({ sites, pickedDistrict }: { sites: SiteVerification[]; pickedD
 
       {best ? <BestMatch site={best} /> : (
         <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="status">
-          No listed site meets these requirements. Try a smaller area, a higher budget or a smaller IT load.
+          No listed site meets these requirements. Try a smaller area or a smaller IT load.
         </p>
       )}
 
@@ -234,7 +233,7 @@ function SiteCard({ site }: { site: SiteVerification }) {
           <p className="text-sm font-semibold text-ink">Change needed: {site.changes.join("; ")}</p>
           <p className="mt-1 text-xs leading-5 text-amber-900">
             As you asked for it, the result is {site.requested_score == null ? "not scored" : `${Math.round(site.requested_score)} of 100`} (reject).
-            The figures below are for the changed design, and Send to Authority sends that design.
+            The figures below are for the changed design.
           </p>
         </div>
       )}
@@ -296,6 +295,8 @@ function SiteCard({ site }: { site: SiteVerification }) {
         </div>
       )}
 
+      <NotPublished site={site} />
+
       <FootprintPreview site={site} />
 
       <div className="border-t border-slate-100 pt-4">
@@ -315,7 +316,7 @@ function SiteCard({ site }: { site: SiteVerification }) {
         {site.group === "excluded" && displayReasons.length === 0 && <p className="mt-2 text-sm font-medium text-rose-800">No exclusion reason was provided by the API.</p>}
       </div>
 
-      <SendToAuthority site={site} />
+      <NextSteps site={site} />
     </Card>
     </div>
   );
@@ -352,83 +353,42 @@ function FitBreakdown({ site }: { site: SiteVerification }) {
   );
 }
 
-function SendToAuthority({ site }: { site: SiteVerification }) {
-  const [open, setOpen] = useState(false);
-  const user = useUser();
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState<Application | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const canSend = site.group !== "excluded" && site.proposal !== null;
-
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!site.proposal) return;
-    setSending(true);
-    setError(null);
-    try {
-      setSent(await api.submitApplication(site.proposal, site.site_id));
-    } catch (err) {
-      setError(`The application was not sent. ${err instanceof Error ? err.message : "Try again."}`);
-    } finally {
-      setSending(false);
-    }
-  };
-
+function NextSteps({ site }: { site: SiteVerification }) {
   return (
     <div className="mt-5 border-t border-slate-100 pt-4">
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Link
-          to={`/map?site=${site.site_id}`}
-          className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg border border-brand px-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
+        <Link to={`/authority?site=${site.site_id}`} className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">
+          See the impact in 3D
+        </Link>
+        <Link to={`/map?site=${site.site_id}`} className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg border border-brand px-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-light">
           View on 3D Map
         </Link>
-        {!sent && !open && (
-          <button
-            type="button"
-            disabled={!canSend}
-            onClick={() => setOpen(true)}
-            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
-          >
-            Send to Authority
-          </button>
-        )}
       </div>
-
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <Link to={`/compare?sites=${site.site_id}`} className="font-semibold text-brand hover:underline">Compare this site</Link>
-        <Link to={`/land-route${site.land.ownership === "unknown" ? "" : `?route=${site.land.ownership}`}`} className="font-semibold text-brand hover:underline">
-          How to get this land
-        </Link>
+        <Link to={`/land-route${site.land.ownership === "unknown" ? "" : `?route=${site.land.ownership}`}`} className="font-semibold text-brand hover:underline">How to get this land</Link>
         <Link to="/glossary" className="text-muted hover:underline">What do these terms mean?</Link>
       </div>
-
-      {!sent && open && (
-        <form onSubmit={submit} noValidate className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <p className="text-sm text-ink">Send this site and design as <strong>{user.organisation}</strong>? The authority will see it. Other companies and the public will not, unless the authority takes it up.</p>
-          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-            <button type="submit" disabled={sending} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
-              {sending ? "Sending…" : "Submit application"}
-            </button>
-            <button type="button" onClick={() => { setOpen(false); setError(null); }} className="min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-ink">
-              Cancel
-            </button>
-          </div>
-          {error && <p className="mt-1.5 text-sm text-rose-700" role="alert">{error}</p>}
-        </form>
-      )}
-
-      {sent && (
-        <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900" role="status">
-          {USE_MOCK ? "Mock mode: nothing was saved. " : `Sent to the authority as ${sent.id}. `}
-          <Link to="/applications" className="font-semibold underline">Follow it in My requests</Link>
-        </p>
-      )}
-
       <p className="mt-2 text-xs leading-5 text-muted">
-        {canSend ? "Sending shares your company name and this design with the authority." : "Excluded sites cannot be sent. See the reasons above."}
+        To build here, buy the land and complete the government procedures offline. The authority then reviews your request.
       </p>
     </div>
+  );
+}
+
+/** One line for what nobody has published, instead of a row of "Unknown" for each item. */
+function NotPublished({ site }: { site: SiteVerification }) {
+  const missing = ([
+    ["site area", site.land.area_acres.value],
+    ["land price", site.land.price_cr.value],
+    ["spare treated water", site.water.treated_surplus_mld.value],
+    ["district generation", site.power.district_generation_mw.value],
+  ] as [string, number | null][]).filter(([, value]) => value === null).map(([name]) => name);
+  if (!missing.length) return null;
+  return (
+    <p className="mb-4 rounded-lg bg-slate-50 px-3 py-2 text-xs leading-5 text-muted">
+      <span className="font-semibold text-ink">Not published for this site:</span> {missing.join(", ")}. Confirm with the land provider or utility.
+    </p>
   );
 }
 
@@ -444,6 +404,7 @@ function DataGroup({ title, children }: { title: string; children: React.ReactNo
 function EvidenceValue({ label, value, detail }: { label: string; value: Num | null | undefined; detail?: string | null }) {
   const evidence: Evidence = value?.evidence ?? "unknown";
   const numericValue = value?.value;
+  if (numericValue === null || numericValue === undefined) return null; // listed once under "Not published"
   const formattedValue = typeof numericValue === "number" && Number.isFinite(numericValue)
     ? `${numericValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}${value?.unit ? ` ${value.unit}` : ""}`
     : "Unknown";

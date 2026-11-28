@@ -2,8 +2,8 @@
 the web app only hides what the server would refuse anyway.
 
 Roles
-  company    sends proposals and sees only its own
-  authority  sees every proposal and is the only role that can decide
+  company    gets site advice and previews the impact; it does not apply through this platform
+  authority  enters requests received offline and is the only role that can see or decide them
   public     sees district information only
   analyst    sees district comparisons only
 

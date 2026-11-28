@@ -224,9 +224,29 @@ export interface DemoAccount {
   blurb: string;
 }
 
+/** One water or cooling option for a facility at a place. */
+export interface Choice {
+  key: string;
+  kind: "design" | "water" | "cooling";
+  label: string;
+  proposal: Proposal;
+  score: number | null;
+  verdict: Verdict;
+  binding?: string | null;
+  checks: ResourceCheck[];
+  freshwater_mld: number;
+  reclaimed_mld: number;
+  peak_mw: number;
+  note?: string | null;
+  recommended: boolean;
+}
+
 export interface Application {
   id: string;
-  owner?: string | null;
+  /** The authority has checked the land purchase. Needed before approval. */
+  land_verified?: boolean;
+  /** The authority's file or document number for the offline request. */
+  reference?: string | null;
   company: string;
   site_id: string | null;
   proposal: Proposal;
