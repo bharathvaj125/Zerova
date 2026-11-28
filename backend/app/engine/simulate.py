@@ -59,6 +59,8 @@ def simulate(p: Proposal, include_pending: bool = False, land_route: Optional[st
 
     jobs = region.get("jobs_per_project") or {}
     notes = []
+    if land_route == "not_permitted":
+        notes.append("Land zoning does not permit a data centre on this site.")
     committed = region.get("committed")
     if committed:
         notes.append(f"Baseline includes already-approved applications: {', '.join(committed['applications'])}.")

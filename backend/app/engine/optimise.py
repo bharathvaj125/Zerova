@@ -42,7 +42,7 @@ def _fresh(checks) -> float:
     return c.pressure_after if c and c.pressure_after is not None else 9.9
 
 
-def optimise(base: Proposal, limit: int = 3, region_of=get_region) -> list[FixOption]:
+def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: str | None = None) -> list[FixOption]:
     cache: dict[str, dict] = {}
 
     def region(rid):
@@ -68,7 +68,11 @@ def optimise(base: Proposal, limit: int = 3, region_of=get_region) -> list[FixOp
         # Phase 1 of a 2-phase build only draws half the capacity at first
         eval_p = cand.model_copy(update={"it_mw": cand.it_mw / 2}) if phases == 2 else cand
         checks, _ = checks_for(eval_p, region(region_id), include_pending=False)
-        v = verdict([c.status for c in checks])
+        moved = region_id != base.region_id
+        if moved:  # a different area means a different, not yet chosen site
+            cand = cand.model_copy(update={"site_id": None})
+        # no design change can fix the zoning of the current site
+        v = verdict([c.status for c in checks], None if moved else land_route)
         if v not in ("approve", "conditional"):
             continue
         score = overall_score([c.score for c in checks]) or 0.0

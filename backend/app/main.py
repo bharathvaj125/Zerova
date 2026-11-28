@@ -22,7 +22,7 @@ from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedb
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.4.0")
+app = FastAPI(title="Zerova API", version="0.5.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -121,13 +121,14 @@ def _check_region(p: Proposal):
 @app.post("/api/simulate", response_model=SimulateResult)
 def post_simulate(p: Proposal, include_pending: bool = False):
     _check_region(p)
-    return simulate(p, include_pending=include_pending, region_of=_region_lookup(p))
+    return simulate(p, include_pending=include_pending, land_route=route_for_site(p.site_id),
+                    region_of=_region_lookup(p))
 
 
 @app.post("/api/optimise", response_model=list[FixOption])
 def post_optimise(p: Proposal):
     _check_region(p)
-    return optimise(p, region_of=_region_lookup(p))
+    return optimise(p, region_of=_region_lookup(p), land_route=route_for_site(p.site_id))
 
 
 @app.post("/api/suggest")
@@ -135,8 +136,9 @@ def post_suggest(p: Proposal):
     """Fix options plus AI-written advice for the authority (template text when AI is off)."""
     _check_region(p)
     lookup = _region_lookup(p)
-    sim = simulate(p, region_of=lookup)
-    options = optimise(p, region_of=lookup)
+    route = route_for_site(p.site_id)
+    sim = simulate(p, land_route=route, region_of=lookup)
+    options = optimise(p, region_of=lookup, land_route=route)
     return {"simulation": sim, "options": options, "advice": advise(sim, options)}
 
 

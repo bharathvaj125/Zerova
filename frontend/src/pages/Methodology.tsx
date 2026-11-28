@@ -14,94 +14,112 @@ interface SourceRow {
 
 const SOURCES: SourceRow[] = [
   {
-    name: "CEA CO₂ Baseline Database (v22, FY2025–26)",
-    url: "https://cea.nic.in/",
+    name: "CEA CO₂ Baseline Database, User Guide v22.0",
+    url: "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82",
     domain: "cea.nic.in",
-    date: "FY 2025–26",
-    licence: "Public Govt Data",
+    date: "Aug 2026 (FY 2025–26)",
+    licence: "Government of India",
     evidence: "reported",
     usage: "Grid carbon factor (0.675 t CO₂/MWh weighted average)",
   },
   {
-    name: "Invest Telangana & TGIIC Industrial Parks",
-    url: "https://tgiic.telangana.gov.in/",
-    domain: "tgiic.telangana.gov.in",
-    date: "2026-11",
-    licence: "Public Govt Portal",
+    name: "CGWB Dynamic Ground Water Resources of Telangana State",
+    url: "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+    domain: "cgwb.gov.in",
+    date: "2024 assessment",
+    licence: "Government of India",
     evidence: "reported",
-    usage: "Telangana industrial park leads (Chandanvelly, Future City, Raviryala, etc.)",
+    usage: "District stage of groundwater extraction (Annexure-II) for all 33 districts",
   },
   {
-    name: "India Industrial Land Bank (IILB)",
-    url: "https://iis.ncog.gov.in/IndustrialLandBank/",
-    domain: "iis.ncog.gov.in",
-    date: "2026-11",
-    licence: "Public Govt GIS",
-    evidence: "reported",
-    usage: "Industrial land bank boundaries, zoning and enquiry links",
-  },
-  {
-    name: "CGWB 2025 IN-GRES Groundwater Assessment",
-    url: "https://ingres.iith.ac.in/",
-    domain: "ingres.iith.ac.in",
-    date: "2025",
-    licence: "Public Govt Data",
-    evidence: "reported",
-    usage: "Block/district groundwater extraction stage & category",
-  },
-  {
-    name: "India-WRIS & HMWSSB STP List",
-    url: "https://indiawris.gov.in/",
-    domain: "indiawris.gov.in",
-    date: "2025–2026",
-    licence: "Public Govt Data",
-    evidence: "estimated",
-    usage: "Reservoirs, surface water proximity, treated wastewater plant surplus",
-  },
-  {
-    name: "OpenStreetMap Power & Water Infrastructure",
-    url: "https://www.openstreetmap.org/",
-    domain: "openstreetmap.org",
-    date: "2026-11",
-    licence: "ODbL",
-    evidence: "estimated",
-    usage: "Substation locations, voltage tags, transmission lines, water bodies",
-  },
-  {
-    name: "geoBoundaries ADM2 (Telangana Districts)",
+    name: "geoBoundaries gbOpen IND ADM1 / ADM2",
     url: "https://www.geoboundaries.org/",
     domain: "geoboundaries.org",
-    date: "2024",
-    licence: "CC BY 4.0",
+    date: "2021 boundaries",
+    licence: "ODbL 1.0",
     evidence: "reported",
-    usage: "District polygon boundaries for 3D map extrusion & spatial joins",
+    usage: "Telangana state and district polygons",
   },
   {
-    name: "NREL / UNU-INWEH Generation Intensity Proxies",
-    url: "https://www.nrel.gov/",
-    domain: "nrel.gov",
-    date: "2024",
-    licence: "Public Research",
-    evidence: "assumed",
-    usage: "Upstream generation water (2.4 m³/MWh) and land (0.00153 ha-yr/MWh) proxies",
+    name: "OpenStreetMap (© OpenStreetMap contributors)",
+    url: "https://www.openstreetmap.org/copyright",
+    domain: "openstreetmap.org",
+    date: "Retrieved 2026-11-28",
+    licence: "ODbL 1.0",
+    evidence: "reported",
+    usage: "Substations, power plants and lines, reservoirs, sewage treatment plants, data centres, named industrial estates. Site distances are straight-line estimates; coverage varies",
   },
   {
-    name: "WorldPop Population Grids",
-    url: "https://www.worldpop.org/",
+    name: "India data centre research inventory (pdez90/india-datacentre-ej)",
+    url: "https://github.com/pdez90/india-datacentre-ej",
+    domain: "github.com",
+    date: "Retrieved 2026-11-28",
+    licence: "CC BY-NC 4.0",
+    evidence: "reported",
+    usage: "Telangana data centres: operator, status, location, published MW",
+  },
+  {
+    name: "India AI Data Center Tracker (Pantina Rajesh)",
+    url: "https://github.com/PantinaRajesh/india-ai-datacenter-tracker",
+    domain: "github.com",
+    date: "Retrieved 2026-11-28",
+    licence: "MIT",
+    evidence: "reported",
+    usage: "Announced AI data centre projects not already in the inventory",
+  },
+  {
+    name: "WorldPop R2025A population counts (1 km)",
+    url: "https://hub.worldpop.org/geodata/summary?id=77684",
     domain: "worldpop.org",
-    date: "2024",
+    date: "2025",
     licence: "CC BY 4.0",
     evidence: "estimated",
-    usage: "District population context for public impact view",
+    usage: "Modelled district population",
   },
   {
-    name: "Service-Area Resource Limits (Demo Pilot)",
+    name: "WRI Aqueduct 4.0",
+    url: "https://www.wri.org/data/aqueduct-global-maps-40-data",
+    domain: "wri.org",
+    date: "Released 2023",
+    licence: "CC BY 4.0",
+    evidence: "reported",
+    usage: "District baseline water stress (area-weighted). A risk indicator, not an allocable water volume",
+  },
+  {
+    name: "ESA WorldCover v200 (© ESA WorldCover project 2021)",
+    url: "https://esa-worldcover.org/en/data-access",
+    domain: "esa-worldcover.org",
+    date: "2021",
+    licence: "CC BY 4.0",
+    evidence: "estimated",
+    usage: "Land cover within 500 m of a site. Raises to-confirm flags only; not legal zoning or ownership",
+  },
+  {
+    name: "Team land-lead sheet (TGIIC / Invest Telangana)",
+    url: "https://tgiic.telangana.gov.in/",
+    domain: "tgiic.telangana.gov.in",
+    date: "Checked 2026-11-28",
+    licence: "Public portals",
+    evidence: "reported",
+    usage: "Six land leads entered by hand. Links are portal home pages; area and price are not published; confirm each lead with the authority",
+  },
+  {
+    name: "NREL / UNU-INWEH generation intensity proxies",
+    url: "https://data.openei.org/submissions/390",
+    domain: "data.openei.org",
+    date: "Research values",
+    licence: "Public research",
+    evidence: "assumed",
+    usage: "Generation water (2.4 m³/MWh, US context) and land (0.00153 ha-yr/MWh, global proxy)",
+  },
+  {
+    name: "Service-area resource limits (demo pilot)",
     url: "https://ipass.telangana.gov.in/",
-    domain: "Simulated / Utility confirmation pending",
+    domain: "Simulated / utility confirmation pending",
     date: "2026-11",
-    licence: "Simulated Pilot",
+    licence: "Simulated pilot",
     evidence: "simulated",
-    usage: "Modeled grid MW & freshwater/reclaimed MLD caps until utility headroom is disclosed",
+    usage: "Grid, freshwater, treated-water and land limits for the 4 pilot districts. Not real utility figures",
   },
 ];
 
@@ -111,7 +129,7 @@ export default function Methodology() {
       <div>
         <h1 className="text-2xl font-bold text-ink">Methodology &amp; data sources</h1>
         <p className="text-sm text-muted">
-          Every calculation in Zerova lives in one deterministic backend engine (<code className="rounded bg-gray-100 px-1">constants.py</code>).
+          Calculations run in one deterministic backend engine; factors and thresholds are set in <code className="rounded bg-gray-100 px-1">constants.py</code>.
           No UI component invents or overrides numbers.
         </p>
       </div>
@@ -204,16 +222,17 @@ export default function Methodology() {
             <div>
               <h3 className="mb-1.5 font-semibold text-ink">Authority verdict rules</h3>
               <ul className="space-y-1.5 text-muted">
-                <li className="flex items-center gap-2"><VerdictBadge verdict="approve" /> All known pressures &lt;80%, land permitted, no essential unknown.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="conditional" /> Any pressure 80–&lt;100%, or land/water/power &ldquo;to confirm&rdquo;.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="reject" /> Any pressure ≥100%, or non-industrial land zoning.</li>
-                <li className="flex items-center gap-2"><VerdictBadge verdict="unconfirmed" /> An essential resource limit is unknown (score greyed out).</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="approve" /> All known pressures &lt;80%, no unknown resource limit, land status not pending.</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="conditional" /> Any pressure 80–&lt;100%, or the land status is &ldquo;to confirm&rdquo;. Water and power checks to confirm are listed on the site card.</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="reject" /> Any pressure ≥100%, or agricultural, residential or conservation zoning.</li>
+                <li className="flex items-center gap-2"><VerdictBadge verdict="unconfirmed" /> No breach, but at least one resource limit is unknown.</li>
               </ul>
             </div>
 
             <div className="rounded-lg border border-black/10 bg-gray-50 p-2.5 text-[11px] text-muted">
-              <strong>Monte Carlo &amp; Horizon:</strong> 2026–2055 projection with 5,000 seeded samples (seed 42) across
-              low / base / high growth, reporting P10 / P50 / P90 uncertainty bands.
+              <strong>Projection &amp; uncertainty:</strong> 2026–2055. Low / base / high are separate scenarios with assumed
+              yearly baseline growth of 2% / 5% / 8%. A seeded Monte Carlo (5,000 samples, seed 42) varies only the
+              facility&apos;s utilisation, PUE and WUE by ±10% to draw a P10–P90 band. It is a sensitivity check, not a forecast.
             </div>
           </div>
         </Card>

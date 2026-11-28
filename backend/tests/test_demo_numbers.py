@@ -151,6 +151,22 @@ def test_company_water_need_and_mixed_source_are_used():
     assert footprint(p).freshwater_mld == pytest.approx(0.45)
 
 
+def test_simulator_rejects_non_permitted_zoning():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    client = TestClient(app)
+    body = {**DEMO.model_dump(), "region_id": "tg-yadadri-bhongiri", "site_id": "demo-site-d", "it_mw": 5,
+            "campus_acres": 5}
+    data = client.post("/api/suggest", json=body).json()
+    assert data["simulation"]["verdict"] == "reject"
+    assert "zoning" in data["advice"]["text"]
+    # any fix that is offered has to move elsewhere and must not carry the rejected site along
+    for option in data["options"]:
+        assert option["proposal"]["region_id"] != "tg-yadadri-bhongiri"
+        assert option["proposal"]["site_id"] is None
+    assert client.post("/api/simulate", json=body).json()["verdict"] == "reject"
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

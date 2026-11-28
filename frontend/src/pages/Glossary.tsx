@@ -38,7 +38,7 @@ const TERMS: TermItem[] = [
   {
     term: "Groundwater Categories (CGWB)",
     category: "Water",
-    plain: "Safe (≤70% of annual recharge pumped), Semi-critical (70–90%), Critical (90–100%), and Over-exploited (>100%). Critical/over-exploited blocks should avoid borewells.",
+    plain: "Safe (≤70% of annual extractable groundwater pumped), Semi-critical (70–90%), Critical (90–100%), and Over-exploited (>100%). Critical/over-exploited blocks should avoid borewells.",
   },
   {
     term: "Treated / Reclaimed Water (STP)",
@@ -63,14 +63,14 @@ const TERMS: TermItem[] = [
   {
     term: "Monte Carlo Bands (P10 / P50 / P90)",
     category: "Modelling",
-    plain: "5,000 seeded simulations varying utilisation, PUE, WUE, and growth from 2026–2055 to show optimistic (P10), median (P50), and high-stress (P90) years.",
+    plain: "5,000 seeded samples that vary utilisation, PUE and WUE by ±10%. P10 and P90 mark the lower and upper edge of the band; P50 is the middle. Low, base and high growth are separate scenarios. A sensitivity check, not a forecast.",
   },
 ];
 
 const FAQS: [string, string][] = [
   [
     "Why not just ask ChatGPT or an AI search tool?",
-    "AI search cannot run a repeatable, versioned resource ledger or enforce binding-constraint math across 5,000 Monte Carlo draws. Zerova separates deterministic engineering math from AI explanations that only quote verified JSON outputs.",
+    "Zerova gives a repeatable calculation with listed sources, a shared ledger of approved demand and comparable reports. The engine does all the maths; the AI, when switched on, is instructed to explain using only the engine's numbers.",
   ],
   [
     "Does GIS proximity to a substation or reservoir guarantee capacity?",
@@ -78,7 +78,7 @@ const FAQS: [string, string][] = [
   ],
   [
     "Why does a rejected site get 'Approve with conditions' after switching to treated wastewater?",
-    "When freshwater pressure exceeds 100% (e.g., 113.4%, score 10), switching cooling to 100% treated wastewater from a nearby STP removes the freshwater breach and raises the lowest resource score above the rejection threshold.",
+    "When freshwater pressure exceeds 100% (e.g., 113.4%, score 10), switching cooling to 100% treated wastewater removes the freshwater breach. Rejection comes from any resource reaching 100% of its limit (or zoning that is not permitted), not from a score cut-off. The treated-water supply, quality and pipeline still have to be confirmed.",
   ],
   [
     "Why are some jobs or investment numbers shown as 'Not disclosed'?",

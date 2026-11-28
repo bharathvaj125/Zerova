@@ -44,6 +44,11 @@ def ai_enabled() -> bool:
 
 
 def _template_advice(sim, options) -> str:
+    if sim.verdict == "reject" and not any(c.status == "breach" for c in sim.checks):
+        text = "This site is rejected because its land zoning does not permit a data centre. No design change can fix that."
+        if options:
+            text += f" Option for another area: {options[0].label.lower()}. A permitted site there still has to be chosen."
+        return text
     if not options:
         return ("No combination of cooling, treated water, size, phasing or nearby areas passes every known limit. "
                 "Consider a different region or a much smaller facility.")
