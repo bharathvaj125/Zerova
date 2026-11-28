@@ -126,6 +126,31 @@ const SOURCES: SourceRow[] = [
     evidence: "simulated",
     usage: "Grid, freshwater, treated-water and land limits for the 4 pilot districts. Not real utility figures",
   },
+  {
+    name: "Zerova estimates for the other 29 districts",
+    url: "https://github.com/bharathvaj125/Zerova/blob/main/data/scripts/build_frozen.py",
+    domain: "Estimated by Zerova, not official",
+    date: "2026-11-29",
+    licence: "Our assumptions",
+    evidence: "estimated",
+    usage: "Grid, freshwater and treated-water limits and existing use. Formulas are in the District estimates tab. Land is not estimated",
+  },
+  {
+    name: "TGIIC district-wise vacant plots",
+    url: "https://tgiic.telangana.gov.in/PMVacantPlots/DistWisePMVacantData",
+    domain: "tgiic.telangana.gov.in",
+    date: "Checked 2026-11-29 (the table prints no date)",
+    licence: "Public portal",
+    evidence: "reported",
+    usage: "Vacant plot area in industrial parks for 21 districts. Shown beside the limits, never used as a land limit",
+  },
+];
+
+const ESTIMATES = [
+  { title: "Grid power", formula: "limit = mapped substations × assumed MVA × 0.9", detail: "Assumed transformer capacity: 400 kV and above 630 MVA, 220 kV 300 MVA, 132 kV 100 MVA. Lower or untagged voltages count as zero. 70% is assumed already in use. Many mapped substations carry no voltage, and districts with none tagged 132 kV or higher get no figure." },
+  { title: "Freshwater", formula: "limit = 1% × CGWB groundwater available for future use", detail: "CGWB's figure is real; the 1% open to large new users is our assumption. Half of it is assumed already in use. It is not a drinking water supply or an allotment." },
+  { title: "Treated water", formula: "limit = population × 135 L/day × 80% × 10%", detail: "80% of water used is assumed to become sewage, and 10% of that to be treated and free for reuse. 20% is assumed already in use. It is a potential, not what treatment plants supply today." },
+  { title: "Land", formula: "not estimated", detail: "No source says how much land a district can give to data centres. TGIIC vacant plot area is shown on its own. With land unknown, these districts can be rejected on another limit but never approved." },
 ];
 
 const panel = "zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
@@ -133,7 +158,8 @@ const panel = "zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-s
 const TABS = [
   { id: "footprint", label: "1. Footprint calculator" },
   { id: "score", label: "2. Score and verdict" },
-  { id: "sources", label: "3. Data sources" },
+  { id: "estimates", label: "3. District estimates" },
+  { id: "sources", label: "4. Data sources" },
 ] as const;
 
 export default function Methodology() {
@@ -162,9 +188,29 @@ export default function Methodology() {
         <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
           {tab === "footprint" && <Calculator />}
           {tab === "score" && <ScoreRules />}
+          {tab === "estimates" && <Estimates />}
           {tab === "sources" && <Sources />}
         </motion.div>
       </AnimatePresence>
+    </div>
+  );
+}
+
+function Estimates() {
+  return (
+    <div className="space-y-3">
+      <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <strong>Estimated by Zerova, not official.</strong> We found no complete official capacity figures, so the 29 districts outside the pilot use these rules. Change an assumption and the result changes with it.
+      </p>
+      <div className="grid gap-3 md:grid-cols-2">
+        {ESTIMATES.map((e) => (
+          <section key={e.title} className={panel}>
+            <h2 className="font-semibold text-ink">{e.title}</h2>
+            <p className="mt-2 rounded-lg bg-slate-100 px-3 py-2 font-mono text-xs text-ink">{e.formula}</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{e.detail}</p>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

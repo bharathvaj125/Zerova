@@ -67,10 +67,18 @@ async function loadStats(user: User): Promise<Stat[]> {
   if (user.role === "public") {
     const view: PublicView = await api.publicView(user.district_id ?? "tg-rangareddy");
     const used = (v: number | null | undefined) => (v == null ? null : Math.round(v * 100));
+    const spare = (r?: { used: number | null; limit: number | null }) => (r?.used == null || r.limit == null ? null : Math.round(r.limit - r.used));
     return [
       { label: `Data centre projects listed in ${view.district ?? view.name}`, value: view.projects.length },
-      { label: "Of the district's power limit in use", value: used(view.resources.grid_mw?.pressure), suffix: "%", note: "Limit is simulated" },
-      { label: "Of the district's freshwater limit in use", value: used(view.resources.freshwater_mld?.pressure), suffix: "%", note: "Limit is simulated" },
+      // estimated districts all start from the same assumed share in use, so show the room left instead
+      ...(view.pilot
+        ? [
+            { label: "Of the district's power limit in use", value: used(view.resources.grid_mw?.pressure), suffix: "%", note: "Limit is simulated" },
+            { label: "Of the district's freshwater limit in use", value: used(view.resources.freshwater_mld?.pressure), suffix: "%", note: "Limit is simulated" },
+          ]
+        : [
+            { label: "MW of spare grid power", value: spare(view.resources.grid_mw), note: "Zerova estimate, not official" },
+          ]),
       { label: "Jobs publicly disclosed", value: view.jobs_disclosed },
     ];
   }

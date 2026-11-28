@@ -4,6 +4,7 @@ Reads the frozen OpenStreetMap layers and district boundaries; writes
 frontend/src/data/districtFacts.json. A zero means "none mapped", not "none exists".
 Run from repo root:  backend/.venv/Scripts/python data/scripts/build_district_facts.py
 """
+import csv
 import json
 import re
 from pathlib import Path
@@ -47,6 +48,33 @@ def main():
             row[key] += 1
     for row, props in rows("industrial_areas"):
         row["industrial_estates"] += bool(ESTATE.search(props.get("name") or ""))
+
+    # real published figures that are shown beside the limits, never used as limits
+    ids = {p["name"].lower(): p["id"] for p, _ in shapes}
+
+    def sheet(name):
+        with (ROOT / "data" / "templates" / name).open(encoding="utf-8-sig", newline="") as fh:
+            for r in csv.DictReader(fh):
+                yield facts[ids[r["district"].strip().lower()]], r
+
+    for row in facts.values():
+        row.update(groundwater_available_mld=None, vacant_plot_ha=None, vacant_plots=None)
+    for row, r in sheet("groundwater_manual.csv"):
+        row["groundwater_available_mld"] = round(float(r["net_availability_ham"]) * 10 / 365, 1)
+    for row, r in sheet("tgiic_vacant_plots.csv"):
+        row["vacant_plot_ha"] = round(float(r["area_sqm"]) / 10000, 2)
+        row["vacant_plots"] = int(r["vacant_plots"])
+
+    # spare room in the estimated districts (limit minus assumed use, before any approvals)
+    for region in json.loads((FROZEN / "regions.json").read_text(encoding="utf-8")):
+        row = facts[region["id"]]
+        row["estimated"] = not region["pilot"]
+        for key, res in region["resources"].items():
+            if key == "land_ha":
+                continue
+            limit, base = res["limit"]["value"], res["baseline"]["value"]
+            known = row["estimated"] and limit is not None and base is not None
+            row[f"spare_{key}"] = round(limit - base, 2) if known else None
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(facts, indent=1), encoding="utf-8")

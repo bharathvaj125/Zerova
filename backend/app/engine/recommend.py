@@ -144,7 +144,8 @@ def recommend(req: Requirements, region_of=get_region, sold: frozenset = frozens
         if water.groundwater in ("critical", "over_exploited") and group != "excluded":
             reasons.append(f"Groundwater is {water.groundwater.replace('_', '-')}: use bulk or treated water, not borewells")
         if sim.verdict == "unconfirmed" and group != "excluded":
-            reasons.append("This district has no published resource limits, so the impact cannot be scored yet")
+            missing = [NAMES.get(c.resource, c.resource) for c in sim.checks if c.status == "unknown"]
+            reasons.append(f"No limit is known for {', '.join(missing)}, so the result cannot be confirmed")
         if group == "viable" and ("to_confirm" in (land.route, power.connection, water.bulk_supply)
                                   or "unknown" in (water.groundwater, power.connection) or sim.verdict == "unconfirmed"):
             group = "to_confirm"

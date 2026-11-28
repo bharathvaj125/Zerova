@@ -24,7 +24,7 @@ from .schemas import (Application, ApplicationCreate, Choice, ApplicationDecisio
                       SiteVerification, User)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="1.1.0")
+app = FastAPI(title="Zerova API", version="1.2.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -337,7 +337,9 @@ def public_view(region_id: str):
             "committed": current.get("committed"),
             "jobs_disclosed": sum(jobs_known) if jobs_known else None,
             "litres_per_person_per_day": LITRES_PER_PERSON_PER_DAY,
-            "note": "Pilot-area limits are simulated. Jobs and investment shown only where publicly disclosed."}
+            "note": ("This pilot district's limits are simulated. " if region.get("pilot") else
+                     "This district's limits are estimated by Zerova and are not official. ")
+                    + "Jobs and investment shown only where publicly disclosed."}
 
 
 @app.get("/api/analyst/summary")
@@ -371,7 +373,7 @@ def analyst_summary(user: User = Depends(auth.current_user)):
             row[key] = pressure((res.get("baseline") or {}).get("value"), (res.get("limit") or {}).get("value"))
         rows.append(row)
     return {"regions": rows, "evidence": "mixed",
-            "note": "Pressures exist only for pilot areas (simulated limits). Other districts show unknown."}
+            "note": "Limits are simulated for the four pilot districts and estimated by Zerova elsewhere. None are official."}
 
 
 @app.post("/api/feedback")

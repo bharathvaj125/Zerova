@@ -320,7 +320,7 @@
    19.53591
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 35.72,
    "evidence": "reported",
@@ -344,32 +344,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 360.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 252.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.73,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.87,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.89,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.38,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -397,7 +403,7 @@
    17.91266
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 31.69,
    "evidence": "reported",
@@ -421,32 +427,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5922.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4145.4,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 19.21,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.61,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 18.87,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.77,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -474,7 +486,7 @@
    17.41437
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 102.79,
    "evidence": "reported",
@@ -498,32 +510,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1350.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 945.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 0.24,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 0.12,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 38.79,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.76,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -551,7 +569,7 @@
    18.80723
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 40.22,
    "evidence": "reported",
@@ -575,32 +593,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 900.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 630.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 8.07,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.03,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 14.97,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.99,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -628,7 +652,7 @@
    17.82022
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 57.8,
    "evidence": "reported",
@@ -652,32 +676,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1944.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1360.8,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.01,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 8.47,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.69,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -705,7 +735,7 @@
    18.51805
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 43.0,
    "evidence": "reported",
@@ -729,32 +759,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1377.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 963.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.44,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.22,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.09,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.02,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -782,7 +818,7 @@
    16.08733
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 34.65,
    "evidence": "reported",
@@ -806,32 +842,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 990.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 693.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.32,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.16,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.94,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.19,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -859,7 +901,7 @@
    18.31442
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 52.28,
    "evidence": "reported",
@@ -883,32 +925,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1530.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1071.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.95,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.89,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.98,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -936,7 +984,7 @@
    18.40662
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 27.73,
    "evidence": "reported",
@@ -960,32 +1008,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1917.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1341.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 17.67,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 8.83,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 16.99,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.4,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1013,7 +1067,7 @@
    17.19011
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 45.45,
    "evidence": "reported",
@@ -1037,32 +1091,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1467.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1026.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 14.23,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.11,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 18.57,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.71,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1090,7 +1150,7 @@
    19.3332
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 15.92,
    "evidence": "reported",
@@ -1114,32 +1174,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 360.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 252.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 13.62,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.81,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.18,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.44,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1167,7 +1233,7 @@
    17.72899
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 54.19,
    "evidence": "reported",
@@ -1191,32 +1257,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1080.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 756.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.08,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.54,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.24,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.85,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1244,7 +1316,7 @@
    16.72514
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 70.57,
    "evidence": "reported",
@@ -1268,32 +1340,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1710.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1197.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.56,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.28,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 11.47,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.29,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1321,7 +1399,7 @@
    18.98456
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 28.19,
    "evidence": "reported",
@@ -1345,32 +1423,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1557.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1089.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 15.99,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.99,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 11.63,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.33,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1398,7 +1482,7 @@
    17.94955
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 63.47,
    "evidence": "reported",
@@ -1422,32 +1506,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1287.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 900.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.71,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.36,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.28,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.86,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1475,7 +1565,7 @@
    18.30448
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 23.4,
    "evidence": "reported",
@@ -1499,32 +1589,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 360.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 252.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 10.68,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.34,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 0.6,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1552,7 +1648,7 @@
    16.41502
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 43.65,
    "evidence": "reported",
@@ -1576,32 +1672,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4338.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3036.6,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 11.4,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.7,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.5,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1629,7 +1731,7 @@
    16.86401
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 52.35,
    "evidence": "reported",
@@ -1653,32 +1755,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4041.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2828.7,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 14.96,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.48,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 23.6,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.72,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1706,7 +1814,7 @@
    16.68905
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 43.39,
    "evidence": "reported",
@@ -1740,22 +1848,26 @@
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.92,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.96,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.59,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.12,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1783,7 +1895,7 @@
    19.09307
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 36.42,
    "evidence": "reported",
@@ -1807,32 +1919,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1197.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 837.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 11.14,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.57,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 8.06,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.61,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1860,7 +1978,7 @@
    18.71545
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 55.83,
    "evidence": "reported",
@@ -1884,32 +2002,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3924.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2746.8,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.89,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.95,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 17.57,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.51,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -1937,7 +2061,7 @@
    18.62737
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 45.38,
    "evidence": "reported",
@@ -1961,32 +2085,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3888.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2721.6,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.82,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.41,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 13.14,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.63,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2014,7 +2144,7 @@
    18.43504
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 62.02,
    "evidence": "reported",
@@ -2038,32 +2168,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1197.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 837.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.74,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.37,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.54,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.51,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2091,7 +2227,7 @@
    18.037
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 67.33,
    "evidence": "reported",
@@ -2115,32 +2251,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3501.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2450.7,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.53,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.77,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 14.75,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.95,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2168,7 +2310,7 @@
    17.0816
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 36.83,
    "evidence": "reported",
@@ -2192,32 +2334,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1737.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1215.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 9.75,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 4.87,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 14.29,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.86,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2245,7 +2393,7 @@
    17.26886
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 41.83,
    "evidence": "reported",
@@ -2269,32 +2417,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1530.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1071.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.58,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.79,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 11.43,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.29,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2322,7 +2476,7 @@
    16.27371
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 40.56,
    "evidence": "reported",
@@ -2346,32 +2500,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1827.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1278.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 7.39,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.7,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 6.38,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.28,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2399,7 +2559,7 @@
    17.92744
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 54.96,
    "evidence": "reported",
@@ -2423,32 +2583,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 900.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 630.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.75,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.87,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 8.54,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1.71,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {
@@ -2476,7 +2642,7 @@
    18.02908
   ],
   "pilot": false,
-  "evidence": "unknown",
+  "evidence": "estimated",
   "groundwater_stage_pct": {
    "value": 60.39,
    "evidence": "reported",
@@ -2500,32 +2666,38 @@
   "resources": {
    "grid_mw": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2367.0,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 1656.9,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "freshwater_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 5.53,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 2.77,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "reclaimed_mld": {
     "limit": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 15.14,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     },
     "baseline": {
-     "value": null,
-     "evidence": "unknown"
+     "value": 3.03,
+     "evidence": "estimated",
+     "source_id": "Estimated by Zerova, not official"
     }
    },
    "land_ha": {

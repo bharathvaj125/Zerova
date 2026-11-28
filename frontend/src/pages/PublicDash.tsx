@@ -275,9 +275,15 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
         )}
       </div>
 
+      {!data.pilot && keys.length > 0 && (
+        <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <strong>Estimated by Zerova, not official.</strong> We worked these out from public data and our own assumptions. Land capacity is not estimated.{" "}
+          <Link to="/glossary" className="underline">Terms</Link>
+        </p>
+      )}
       {keys.length === 0 ? (
         <div className={panel}>
-          <p className="text-sm text-ink">{LIMIT_NOTE} See one of them:</p>
+          <p className="text-sm text-ink">No capacity figure is available for this district. The pilot districts have simulated ones:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {districts.filter((d) => d.pilot).map((d) => (
               <button key={d.id} type="button" onClick={() => onPick(d.id)} className="rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand hover:bg-brand-light">{d.district} →</button>
@@ -292,9 +298,20 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
             return (
               <motion.div key={key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className={`${panel} flex flex-col items-center text-center`} data-limit={key}>
                 <p className="text-sm font-semibold text-ink">{t(`resource.${key}`)}</p>
-                <div className="my-2"><Ring ratio={ratio} label={t(`resource.${key}`)} /></div>
-                <p className="text-sm text-ink"><strong>{number(item.used as number)}</strong> / {number(item.limit as number)} {RESOURCE_UNITS[key]}</p>
-                <div className="mt-2 flex items-center gap-1.5"><StatusBadge status={item.status} /><EvidenceBadge evidence={item.evidence} /></div>
+                {data.pilot ? (
+                  <>
+                    <div className="my-2"><Ring ratio={ratio} label={t(`resource.${key}`)} /></div>
+                    <p className="text-sm text-ink"><strong>{number(item.used as number)}</strong> / {number(item.limit as number)} {RESOURCE_UNITS[key]}</p>
+                  </>
+                ) : (
+                  // every estimate starts from the same assumed share in use, so the room left is what differs
+                  <>
+                    <p className="mt-3 text-3xl font-bold tabular-nums text-brand"><CountUp value={Math.max(0, (item.limit as number) - (item.used as number))} digits={2} /></p>
+                    <p className="text-sm text-ink">{RESOURCE_UNITS[key]} spare</p>
+                    <p className="mt-1 text-xs text-muted">of about {number(item.limit as number, 2)} {RESOURCE_UNITS[key]}</p>
+                  </>
+                )}
+                <div className="mt-2 flex items-center gap-1.5">{data.pilot && <StatusBadge status={item.status} />}<EvidenceBadge evidence={item.evidence} /></div>
               </motion.div>
             );
           })}
@@ -313,6 +330,10 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
 function OnTheGround({ regionId }: { regionId: string }) {
   const facts = DISTRICT_FACTS[regionId];
   if (!facts) return null;
+  const published: string[] = [
+    facts.groundwater_available_mld != null ? `Groundwater available for future use: ${facts.groundwater_available_mld.toLocaleString()} MLD (CGWB 2024; not an allotment).` : "",
+    facts.vacant_plot_ha != null ? `Vacant TGIIC industrial plots: ${facts.vacant_plot_ha.toLocaleString()} ha in ${facts.vacant_plots} plots (TGIIC, checked 29 Nov 2026).` : "",
+  ].filter(Boolean);
   const tiles: { label: string; value: number; note?: string }[] = [
     { label: "Substations", value: facts.substations, note: facts.max_kv ? `Up to ${facts.max_kv} kV` : undefined },
     { label: "Power plants", value: facts.power_plants },
@@ -331,6 +352,9 @@ function OnTheGround({ regionId }: { regionId: string }) {
           </motion.div>
         ))}
       </div>
+      {published.length > 0 && (
+        <ul className={`${panel} mt-3 space-y-1 text-sm text-ink`}>{published.map((line) => <li key={line}>{line}</li>)}</ul>
+      )}
       <p className="mt-2 text-xs text-muted">Counted from OpenStreetMap across {Math.round(facts.area_km2).toLocaleString()} km². A zero means none is mapped, not that none exists, and none of this shows spare capacity. <Link to="/map" className="font-semibold text-brand hover:underline">See them on the 3D map →</Link></p>
     </section>
   );

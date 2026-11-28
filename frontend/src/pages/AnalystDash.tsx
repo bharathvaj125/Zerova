@@ -90,6 +90,7 @@ function downloadCsv(regions: RegionSummary[]) {
     { label: "District", value: (region) => region.district ?? region.name },
     { label: "Region ID", value: (region) => region.region_id },
     { label: "Pilot area", value: (region) => region.pilot },
+    { label: "Limit basis", value: (region) => (region.pilot ? "Simulated pilot" : "Estimated by Zerova, not official") },
     { label: "Recorded facilities", value: (region) => region.facilities },
     { label: "Applications", value: (region) => region.applications },
     { label: "Reported IT capacity (MW)", value: (region) => region.reported_it_mw },
@@ -106,6 +107,11 @@ function downloadCsv(regions: RegionSummary[]) {
     { label: "Power plants mapped", value: (region) => DISTRICT_FACTS[region.region_id]?.power_plants ?? null },
     { label: "Reservoirs mapped", value: (region) => DISTRICT_FACTS[region.region_id]?.reservoirs ?? null },
     { label: "Sewage plants mapped", value: (region) => DISTRICT_FACTS[region.region_id]?.stp ?? null },
+    { label: "Groundwater available for future use (MLD, CGWB)", value: (region) => DISTRICT_FACTS[region.region_id]?.groundwater_available_mld ?? null },
+    { label: "Vacant TGIIC plot area (ha)", value: (region) => DISTRICT_FACTS[region.region_id]?.vacant_plot_ha ?? null },
+    { label: "Estimated spare grid power (MW)", value: (region) => DISTRICT_FACTS[region.region_id]?.spare_grid_mw ?? null },
+    { label: "Estimated spare freshwater (MLD)", value: (region) => DISTRICT_FACTS[region.region_id]?.spare_freshwater_mld ?? null },
+    { label: "Estimated spare treated water (MLD)", value: (region) => DISTRICT_FACTS[region.region_id]?.spare_reclaimed_mld ?? null },
   ];
   const rows = [
     columns.map((column) => csvCell(column.label)).join(","),
@@ -214,7 +220,7 @@ export default function AnalystDash() {
                   <button key={m.key} type="button" aria-pressed={metric.key === m.key} onClick={() => { setMetricKey(m.key); setShowAll(false); }} className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${metric.key === m.key ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}>{m.label}</button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-muted">{metric.help} Source: {metric.source}.{metric.limit ? ` ${LIMIT_NOTE}` : ""}</p>
+              <p className="mt-2 text-xs text-muted">{metric.help} Source: {metric.source}.{metric.limit || metric.estimate ? ` ${LIMIT_NOTE}` : ""}</p>
               <ul className="mt-3 space-y-1.5">
                 <AnimatePresence initial={false} mode="popLayout">
                   {visible.map(({ region, value }, i) => {
@@ -265,7 +271,7 @@ export default function AnalystDash() {
 
 /** One district's burden, water background and whatever has been published in return. */
 function CompareCard({ region, colour, onRemove }: { region: RegionSummary; colour: string; onRemove: () => void }) {
-  const rings = ([["Grid", region.grid_mw], ["Freshwater", region.freshwater_mld], ["Treated", region.reclaimed_mld], ["Land", region.land_ha]] as const).filter((r) => r[1] !== null);
+  const rings = !region.pilot ? [] : ([["Grid", region.grid_mw], ["Freshwater", region.freshwater_mld], ["Treated", region.reclaimed_mld], ["Land", region.land_ha]] as const).filter((r) => r[1] !== null);
   const facts = [
     region.groundwater_stage_pct !== null ? ["Groundwater", `${region.groundwater_stage_pct}% · ${groundwaterClass(region.groundwater_stage_pct).label}`] : null,
     region.water_stress_label ? ["Water stress", region.water_stress_label] : null,
@@ -275,6 +281,12 @@ function CompareCard({ region, colour, onRemove }: { region: RegionSummary; colo
     region.facilities ? ["Data centres", String(region.facilities)] : null,
     region.reported_it_mw ? ["Reported capacity", `${region.reported_it_mw} MW`] : null,
     region.approved_count ? ["Approved here", `${region.approved_count} · ${Number((region.approved_mw ?? 0).toFixed(1))} MW peak`] : null,
+    ...(([
+      ["Spare grid (est.)", DISTRICT_FACTS[region.region_id]?.spare_grid_mw, "MW"],
+      ["Spare freshwater (est.)", DISTRICT_FACTS[region.region_id]?.spare_freshwater_mld, "MLD"],
+      ["Spare treated water (est.)", DISTRICT_FACTS[region.region_id]?.spare_reclaimed_mld, "MLD"],
+      ["Vacant TGIIC plots", DISTRICT_FACTS[region.region_id]?.vacant_plot_ha, "ha"],
+    ] as const).map(([label, value, unit]) => (value == null ? null : [label, `${value.toLocaleString()} ${unit}`]))),
     region.jobs_disclosed !== null ? ["Published jobs", region.jobs_disclosed.toLocaleString()] : null,
     region.investment_notes.length ? ["Published investment", region.investment_notes.join("; ")] : null,
   ].filter((fact): fact is string[] => fact !== null);
@@ -295,7 +307,7 @@ function CompareCard({ region, colour, onRemove }: { region: RegionSummary; colo
           ))}
         </div>
       ) : (
-        <p className="mt-2 text-xs text-muted">Capacity limits are not published for this district.</p>
+        <p className="mt-2 rounded-lg bg-amber-50 px-2 py-1.5 text-xs text-amber-900">Capacity figures below marked "est." are Zerova's estimates, not official.</p>
       )}
       <dl className="mt-3 space-y-1 text-sm">
         {facts.map(([label, value]) => (

@@ -272,7 +272,7 @@ export default function Report() {
         <p className="text-[11px] leading-relaxed text-muted">
           <strong>Boundary &amp; Data Honesty Notice:</strong> This report is a partial operational environmental screening
           (facility + attributable grid generation). Construction embodied carbon and hardware lifecycle are excluded.
-          Public GIS proximity and simulated service-area limits do not constitute utility allocation or legal land
+          Public GIS proximity and simulated or Zerova-estimated limits do not constitute utility allocation or legal land
           clearance; final power headroom and water allocation must be confirmed with TSTRANSCO / HMWSSB and TGIIC.
         </p>
       </Card>

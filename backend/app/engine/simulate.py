@@ -72,6 +72,9 @@ def simulate(p: Proposal, include_pending: bool = False, land_route: Optional[st
         notes.append(f"Baseline includes already-approved applications: {', '.join(committed['applications'])}.")
     if any(c.limit.evidence == "simulated" for c in checks):
         notes.append("Regional limits are simulated for the demo; confirm with the utility before any decision.")
+    if any(c.limit.evidence == "estimated" for c in checks):
+        notes.append("District limits here are estimated by Zerova from public data and our own assumptions. "
+                     "They are not official; confirm with the utility before any decision.")
     return SimulateResult(
         proposal=p, footprint=fp, checks=checks, binding=binding,
         score=None if score is None else round(score, 1),

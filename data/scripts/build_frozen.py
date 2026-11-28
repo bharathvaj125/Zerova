@@ -24,6 +24,39 @@ FROZEN, DEMO, TEMPLATES = ROOT / "frozen", ROOT / "demo", ROOT / "templates"
 PILOT = {"hyd-south": "tg-rangareddy", "hyd-north": "tg-medchal",
          "west-cluster": "tg-sangareddy", "east-cluster": "tg-yadadri-bhongiri"}
 UNKNOWN = {"value": None, "evidence": "unknown"}
+
+# ---- Zerova's estimates for the districts outside the pilot. Not official figures.
+# Every number below is our own assumption; the Methodology page states the same formulas.
+ESTIMATE_SOURCE = "Estimated by Zerova, not official"
+ASSUMED_MVA = {400: 630, 220: 300, 132: 100}   # transformer capacity by the highest voltage class reached
+POWER_FACTOR = 0.9
+GRID_IN_USE = 0.70               # share of that capacity assumed already loaded
+FRESHWATER_SHARE = 0.01          # share of CGWB groundwater for future use assumed open to large new users
+FRESHWATER_IN_USE = 0.50
+LITRES_PER_PERSON = 135
+SEWAGE_RETURN = 0.80             # share of water used that becomes sewage
+REUSABLE_SHARE = 0.10            # share of that sewage assumed treated and free for reuse
+RECLAIMED_IN_USE = 0.20
+
+
+def _estimate(limit, in_use):
+    if not limit:
+        return {"limit": UNKNOWN, "baseline": UNKNOWN}
+    tag = {"evidence": "estimated", "source_id": ESTIMATE_SOURCE}
+    return {"limit": {"value": round(limit, 2), **tag}, "baseline": {"value": round(limit * in_use, 2), **tag}}
+
+
+def estimated_resources(substation_kv, gw_available_ham, population):
+    """Limit and existing use for one district. A missing input leaves that limit unknown.
+    Land is never estimated: no source says how much land a district can give to data centres."""
+    mva = sum(next((cap for floor, cap in ASSUMED_MVA.items() if (kv or 0) >= floor), 0) for kv in substation_kv)
+    fresh = gw_available_ham * 10 / 365 * FRESHWATER_SHARE if gw_available_ham else None  # 1 ha-m = 10 million litres
+    reuse = population * LITRES_PER_PERSON * SEWAGE_RETURN * REUSABLE_SHARE / 1e6 if population else None
+    return {"grid_mw": _estimate(mva * POWER_FACTOR, GRID_IN_USE),
+            "freshwater_mld": _estimate(fresh, FRESHWATER_IN_USE),
+            "reclaimed_mld": _estimate(reuse, RECLAIMED_IN_USE),
+            "land_ha": {"limit": UNKNOWN, "baseline": UNKNOWN}}
+
 # CGWB "Dynamic Ground Water Resources of Telangana State, 2024": state stage of extraction 45.91%.
 # Used only for districts whose own figure has not been entered in groundwater_manual.csv.
 STATE_GW = {"value": 45.91, "evidence": "reported", "scope": "state average",
@@ -66,9 +99,11 @@ def main():
         return by_name.get(n) or next((p for k, p in by_name.items() if n and (n in k or k in n)), None)
 
     # ---- groundwater (CGWB, manual sheet) ----
-    gw = {}
+    gw, gw_available = {}, {}
     for r in read_csv("groundwater_manual.csv"):
         d = match_district(r.get("district"))
+        if d and num(r.get("net_availability_ham")) is not None:
+            gw_available[d["id"]] = num(r.get("net_availability_ham"))
         stage = num(r.get("stage_of_extraction_pct"))
         if d and stage is not None:
             gw[d["id"]] = {"value": stage, "evidence": "reported", "scope": "district",
@@ -87,6 +122,11 @@ def main():
     # ---- regions: one per district; pilot districts carry simulated limits ----
     demo_regions = {r["id"]: r for r in json.loads((DEMO / "regions.json").read_text(encoding="utf-8"))}
     pilot_by_district = {v: k for k, v in PILOT.items()}
+    substation_kv = {p["id"]: [] for p, _ in shapes}
+    for f in load_geo("substations.geojson")["features"]:
+        d = district_of(*f["geometry"]["coordinates"])
+        if d:
+            substation_kv[d["id"]].append(f["properties"].get("kv"))
     regions = []
     for p, s in shapes:
         demo = demo_regions.get(pilot_by_district.get(p["id"], ""), None)
@@ -94,11 +134,11 @@ def main():
             resources = demo["resources"]
             name = f"{p['name']} pilot service area"
         else:
-            resources = {k: {"limit": UNKNOWN, "baseline": UNKNOWN} for k in
-                         ("grid_mw", "freshwater_mld", "reclaimed_mld", "land_ha")}
+            resources = estimated_resources(substation_kv[p["id"]], gw_available.get(p["id"]),
+                                            pop.get(p["id"], {}).get("population"))
             name = p["name"]
         regions.append({"id": p["id"], "name": name, "district": p["name"], "centroid": p["centroid"],
-                        "pilot": bool(demo), "evidence": "simulated" if demo else "unknown",
+                        "pilot": bool(demo), "evidence": "simulated" if demo else "estimated",
                         "groundwater_stage_pct": gw.get(p["id"], STATE_GW),
                         "population": ({"value": pop[p["id"]]["population"], "year": 2025, "evidence": "estimated",
                                         "source_id": "WorldPop R2025A"} if p["id"] in pop else UNKNOWN),

@@ -281,7 +281,7 @@ export default function MapExplore() {
       if (layer.id === "groundwater") text = `${name}\nGroundwater ${String(p.category).replace("_", "-")}${p.stage_pct != null ? ` (${p.stage_pct}% used)` : ""}`;
       else if (layer.id === "district-columns") {
         const column = districtColumns.find((c) => c.region_id === p.region_id);
-        text = `${column?.name ?? name}\n${measure.label}: ${column?.text || "no limit for this district"}`;
+        text = `${column?.name ?? name}\n${measure.label}: ${column?.text || "no figure for this district"}`;
       } else if (layer.id === "districts") text = `${name} district`;
       else text = [name, p.kv ? `${p.kv} kV` : null, p.output_mw ? `${p.output_mw} MW` : null, p.operator].filter(Boolean).join("\n");
     }
@@ -400,15 +400,18 @@ export default function MapExplore() {
         <>
           <label htmlFor="impact-measure" className="mt-3 block text-[11px] font-semibold uppercase tracking-wider text-gray-500">Columns show</label>
           <select id="impact-measure" value={measure.key} onChange={(e) => setMeasureKey(e.target.value as MeasureKey)} className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-ink">
-            <optgroup label="All 33 districts">
-              {MEASURES.filter((m) => !m.limit).map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}
+            <optgroup label="Published or mapped figures">
+              {MEASURES.filter((m) => !m.limit && !m.estimate).map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}
             </optgroup>
-            <optgroup label="Capacity limits (4 pilot districts, simulated)">
+            <optgroup label="Zerova estimates, not official (29 districts)">
+              {MEASURES.filter((m) => m.estimate).map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}
+            </optgroup>
+            <optgroup label="Share of limit used (4 pilot, simulated)">
               {MEASURES.filter((m) => m.limit).map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}
             </optgroup>
           </select>
           <p className="mt-2 text-[11px] leading-4 text-gray-600">{measure.help} Source: {measure.source}.</p>
-          {measure.limit && <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] leading-4 text-amber-900">{LIMIT_NOTE} The other districts stay flat and grey.</p>}
+          {(measure.limit || measure.estimate) && <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] leading-4 text-amber-900">{LIMIT_NOTE} Flat grey districts have no figure here.</p>}
           <ul className="mt-3 max-h-80 space-y-1 overflow-y-auto pr-1">
             {districtColumns.filter((c) => c.value !== null).map((c) => (
               <li key={c.region_id}>
@@ -502,7 +505,7 @@ export default function MapExplore() {
       </div>
 
       <p className="mt-2 text-[11px] leading-4 text-gray-500">
-        OSM © OpenStreetMap contributors (ODbL 1.0). Boundaries © geoBoundaries (ODbL 1.0). Groundwater: CGWB 2024. Pilot district limits are simulated.
+        OSM © OpenStreetMap contributors (ODbL 1.0). Boundaries © geoBoundaries (ODbL 1.0). Groundwater: CGWB 2024. District limits are simulated (pilot) or estimated by Zerova.
       </p>
     </div>
   );

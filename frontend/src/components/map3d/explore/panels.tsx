@@ -214,15 +214,25 @@ export function DistrictDetails({ row, canOpenDistrict }: { row: DistrictRow; ca
     ["Reservoirs and lakes mapped", facts?.reservoirs],
     ["Sewage plants mapped", facts?.stp],
     ["Listed data centres", row.facilities ?? 0],
-    ["Grid limit used", used(row.grid_mw)],
-    ["Freshwater limit used", used(row.freshwater_mld)],
-    ["Treated water limit used", used(row.reclaimed_mld)],
-    ["Land limit used", used(row.land_ha)],
+    ["Groundwater left for new use (CGWB)", facts?.groundwater_available_mld != null ? `${facts.groundwater_available_mld.toLocaleString()} MLD` : null],
+    ["Vacant TGIIC plots", facts?.vacant_plot_ha != null ? `${facts.vacant_plot_ha.toLocaleString()} ha` : null],
+    ...(facts?.estimated
+      ? ([
+          ["Spare grid power (our estimate)", facts.spare_grid_mw != null ? `${facts.spare_grid_mw.toLocaleString()} MW` : null],
+          ["Spare freshwater (our estimate)", facts.spare_freshwater_mld != null ? `${facts.spare_freshwater_mld} MLD` : null],
+          ["Spare treated water (our estimate)", facts.spare_reclaimed_mld != null ? `${facts.spare_reclaimed_mld} MLD` : null],
+        ] as [string, string | null][])
+      : ([
+          ["Grid limit used (simulated)", used(row.grid_mw)],
+          ["Freshwater limit used (simulated)", used(row.freshwater_mld)],
+          ["Treated water limit used (simulated)", used(row.reclaimed_mld)],
+          ["Land limit used (simulated)", used(row.land_ha)],
+        ] as [string, string | null][])),
   ];
   return (
     <div>
       <h2 className="text-base font-semibold text-ink">{row.district ?? row.name}</h2>
-      <p className="mb-2 text-xs text-gray-500">{row.pilot ? "Pilot district: it also has simulated capacity limits" : "Capacity limits are not published for this district"}</p>
+      <p className="mb-2 text-xs text-gray-500">{row.pilot ? "Pilot district: capacity limits are simulated" : "Capacity figures are estimated by Zerova and are not official"}</p>
       <div className="rounded-lg bg-gray-50 px-2 py-1">
         {rows.filter(([, v]) => v !== null && v !== undefined).map(([label, v]) => <Row key={label} label={label} value={v as string | number} />)}
       </div>

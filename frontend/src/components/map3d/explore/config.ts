@@ -24,7 +24,7 @@ export const MODES: { id: Mode; label: string; question: string; explanation: st
   },
   {
     id: "impact", label: "Districts (3D)", question: "How do the 33 districts compare?",
-    explanation: "Pick a measure: each district rises and takes its colour from it. Capacity limits are the one exception, simulated for four pilot districts.",
+    explanation: "Pick a measure: each district rises and takes its colour from it. Capacity figures are not official: simulated for four pilot districts, estimated by Zerova elsewhere.",
   },
 ];
 

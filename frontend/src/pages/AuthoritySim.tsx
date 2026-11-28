@@ -1305,7 +1305,7 @@ export default function AuthoritySim() {
           <button type="submit" className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700">Re-run</button>
           <p className="min-w-0 flex-1 text-xs text-gray-500">
             AI / GPU at {Math.round(whatIf.proposal.utilization * 100)}% use.
-            {whatIf.check && !whatIf.check.pilot && " This district has no pilot limits, so the verdict stays unconfirmed."}
+            {whatIf.check && !whatIf.check.pilot && " Limits here are Zerova estimates and no land limit is known, so it cannot be approved on these figures."}
             {whatIf.check && " Land at a clicked spot is not verified."}
           </p>
         </form>

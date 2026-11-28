@@ -7,7 +7,14 @@
   "power_plants": 0,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 973.3,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 108.0,
+  "spare_freshwater_mld": 4.86,
+  "spare_reclaimed_mld": 5.51
  },
  "tg-bhadradri": {
   "area_km2": 10921.2,
@@ -17,7 +24,14 @@
   "power_plants": 15,
   "reservoirs": 6,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1921.3,
+  "vacant_plot_ha": 1.65,
+  "vacant_plots": 5,
+  "estimated": true,
+  "spare_grid_mw": 1776.6,
+  "spare_freshwater_mld": 9.6,
+  "spare_reclaimed_mld": 15.1
  },
  "tg-hyderabad": {
   "area_km2": 279.5,
@@ -27,7 +41,14 @@
   "power_plants": 1,
   "reservoirs": 9,
   "stp": 6,
-  "industrial_estates": 1
+  "industrial_estates": 1,
+  "groundwater_available_mld": 23.6,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 405.0,
+  "spare_freshwater_mld": 0.12,
+  "spare_reclaimed_mld": 31.03
  },
  "tg-jagtial": {
   "area_km2": 2823.4,
@@ -37,7 +58,14 @@
   "power_plants": 2,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 806.9,
+  "vacant_plot_ha": 46.0,
+  "vacant_plots": 71,
+  "estimated": true,
+  "spare_grid_mw": 270.0,
+  "spare_freshwater_mld": 4.04,
+  "spare_reclaimed_mld": 11.98
  },
  "tg-jangaon": {
   "area_km2": 2392.6,
@@ -47,7 +75,14 @@
   "power_plants": 9,
   "reservoirs": 12,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 400.7,
+  "vacant_plot_ha": 24.53,
+  "vacant_plots": 428,
+  "estimated": true,
+  "spare_grid_mw": 583.2,
+  "spare_freshwater_mld": 2.01,
+  "spare_reclaimed_mld": 6.78
  },
  "tg-jayashankar": {
   "area_km2": 2877.1,
@@ -57,7 +92,14 @@
   "power_plants": 2,
   "reservoirs": 2,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 643.8,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 413.1,
+  "spare_freshwater_mld": 3.22,
+  "spare_reclaimed_mld": 4.07
  },
  "tg-jogulamba": {
   "area_km2": 2489.9,
@@ -67,7 +109,14 @@
   "power_plants": 9,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 632.0,
+  "vacant_plot_ha": 1.07,
+  "vacant_plots": 15,
+  "estimated": true,
+  "spare_grid_mw": 297.0,
+  "spare_freshwater_mld": 3.16,
+  "spare_reclaimed_mld": 4.75
  },
  "tg-kamareddy": {
   "area_km2": 3592.4,
@@ -77,7 +126,14 @@
   "power_plants": 24,
   "reservoirs": 6,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 789.8,
+  "vacant_plot_ha": 178.45,
+  "vacant_plots": 218,
+  "estimated": true,
+  "spare_grid_mw": 459.0,
+  "spare_freshwater_mld": 3.95,
+  "spare_reclaimed_mld": 7.91
  },
  "tg-karimnagar": {
   "area_km2": 2126.6,
@@ -87,7 +143,14 @@
   "power_plants": 1,
   "reservoirs": 3,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1766.9,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 575.1,
+  "spare_freshwater_mld": 8.84,
+  "spare_reclaimed_mld": 13.59
  },
  "tg-khammam": {
   "area_km2": 4638.8,
@@ -97,7 +160,14 @@
   "power_plants": 2,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1422.9,
+  "vacant_plot_ha": 2.63,
+  "vacant_plots": 5,
+  "estimated": true,
+  "spare_grid_mw": 440.1,
+  "spare_freshwater_mld": 7.12,
+  "spare_reclaimed_mld": 14.86
  },
  "tg-komaram-bheem": {
   "area_km2": 4516.4,
@@ -107,7 +177,14 @@
   "power_plants": 0,
   "reservoirs": 2,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1361.6,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 108.0,
+  "spare_freshwater_mld": 6.81,
+  "spare_reclaimed_mld": 5.74
  },
  "tg-mahabubabad": {
   "area_km2": 3572.7,
@@ -117,7 +194,14 @@
   "power_plants": 4,
   "reservoirs": 3,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 707.7,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 324.0,
+  "spare_freshwater_mld": 3.54,
+  "spare_reclaimed_mld": 7.39
  },
  "tg-mahabubnagar": {
   "area_km2": 2817.3,
@@ -127,7 +211,14 @@
   "power_plants": 38,
   "reservoirs": 4,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 255.7,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 513.0,
+  "spare_freshwater_mld": 1.28,
+  "spare_reclaimed_mld": 9.18
  },
  "tg-mancherial": {
   "area_km2": 3771.2,
@@ -137,7 +228,14 @@
   "power_plants": 12,
   "reservoirs": 3,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1598.9,
+  "vacant_plot_ha": 147.0,
+  "vacant_plots": 196,
+  "estimated": true,
+  "spare_grid_mw": 467.1,
+  "spare_freshwater_mld": 8.0,
+  "spare_reclaimed_mld": 9.3
  },
  "tg-medak": {
   "area_km2": 2803.5,
@@ -147,7 +245,14 @@
   "power_plants": 20,
   "reservoirs": 4,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 471.1,
+  "vacant_plot_ha": 5.9,
+  "vacant_plots": 6,
+  "estimated": true,
+  "spare_grid_mw": 386.1,
+  "spare_freshwater_mld": 2.35,
+  "spare_reclaimed_mld": 7.42
  },
  "tg-medchal": {
   "area_km2": 1058.9,
@@ -157,7 +262,14 @@
   "power_plants": 5,
   "reservoirs": 21,
   "stp": 5,
-  "industrial_estates": 4
+  "industrial_estates": 4,
+  "groundwater_available_mld": 102.3,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": false,
+  "spare_grid_mw": null,
+  "spare_freshwater_mld": null,
+  "spare_reclaimed_mld": null
  },
  "tg-mulugu": {
   "area_km2": 3018.2,
@@ -167,7 +279,14 @@
   "power_plants": 0,
   "reservoirs": 5,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1068.2,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 108.0,
+  "spare_freshwater_mld": 5.34,
+  "spare_reclaimed_mld": 2.4
  },
  "tg-nagarkurnool": {
   "area_km2": 6113.5,
@@ -177,7 +296,14 @@
   "power_plants": 14,
   "reservoirs": 0,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1140.4,
+  "vacant_plot_ha": 103.58,
+  "vacant_plots": 102,
+  "estimated": true,
+  "spare_grid_mw": 1301.4,
+  "spare_freshwater_mld": 5.7,
+  "spare_reclaimed_mld": 7.6
  },
  "tg-nalgonda": {
   "area_km2": 7126.2,
@@ -187,7 +313,14 @@
   "power_plants": 22,
   "reservoirs": 2,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1496.1,
+  "vacant_plot_ha": 7.09,
+  "vacant_plots": 22,
+  "estimated": true,
+  "spare_grid_mw": 1212.3,
+  "spare_freshwater_mld": 7.48,
+  "spare_reclaimed_mld": 18.88
  },
  "tg-narayanpet": {
   "area_km2": 2274.1,
@@ -197,7 +330,14 @@
   "power_plants": 7,
   "reservoirs": 1,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 392.1,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": null,
+  "spare_freshwater_mld": 1.96,
+  "spare_reclaimed_mld": 4.47
  },
  "tg-nirmal": {
   "area_km2": 3742.5,
@@ -207,7 +347,14 @@
   "power_plants": 5,
   "reservoirs": 4,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 1114.3,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 359.1,
+  "spare_freshwater_mld": 5.57,
+  "spare_reclaimed_mld": 6.45
  },
  "tg-nizamabad": {
   "area_km2": 4320.9,
@@ -217,7 +364,14 @@
   "power_plants": 6,
   "reservoirs": 4,
   "stp": 3,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 989.3,
+  "vacant_plot_ha": 0.15,
+  "vacant_plots": 1,
+  "estimated": true,
+  "spare_grid_mw": 1177.2,
+  "spare_freshwater_mld": 4.94,
+  "spare_reclaimed_mld": 14.06
  },
  "tg-peddapalli": {
   "area_km2": 2328.3,
@@ -227,7 +381,14 @@
   "power_plants": 12,
   "reservoirs": 4,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 682.2,
+  "vacant_plot_ha": 0.7,
+  "vacant_plots": 37,
+  "estimated": true,
+  "spare_grid_mw": 1166.4,
+  "spare_freshwater_mld": 3.41,
+  "spare_reclaimed_mld": 10.51
  },
  "tg-rajanna-sircilla": {
   "area_km2": 1813.8,
@@ -237,7 +398,14 @@
   "power_plants": 6,
   "reservoirs": 7,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 473.5,
+  "vacant_plot_ha": 58.09,
+  "vacant_plots": 77,
+  "estimated": true,
+  "spare_grid_mw": 359.1,
+  "spare_freshwater_mld": 2.37,
+  "spare_reclaimed_mld": 6.03
  },
  "tg-rangareddy": {
   "area_km2": 5042.9,
@@ -247,7 +415,14 @@
   "power_plants": 16,
   "reservoirs": 49,
   "stp": 4,
-  "industrial_estates": 3
+  "industrial_estates": 3,
+  "groundwater_available_mld": 514.4,
+  "vacant_plot_ha": 44.99,
+  "vacant_plots": 23,
+  "estimated": false,
+  "spare_grid_mw": null,
+  "spare_freshwater_mld": null,
+  "spare_reclaimed_mld": null
  },
  "tg-sangareddy": {
   "area_km2": 4377.9,
@@ -257,7 +432,14 @@
   "power_plants": 32,
   "reservoirs": 11,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 511.6,
+  "vacant_plot_ha": 35.08,
+  "vacant_plots": 103,
+  "estimated": false,
+  "spare_grid_mw": null,
+  "spare_freshwater_mld": null,
+  "spare_reclaimed_mld": null
  },
  "tg-siddipet": {
   "area_km2": 3715.2,
@@ -267,7 +449,14 @@
   "power_plants": 11,
   "reservoirs": 8,
   "stp": 2,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 553.3,
+  "vacant_plot_ha": 82.01,
+  "vacant_plots": 578,
+  "estimated": true,
+  "spare_grid_mw": 1050.3,
+  "spare_freshwater_mld": 2.76,
+  "spare_reclaimed_mld": 11.8
  },
  "tg-suryapet": {
   "area_km2": 3451.4,
@@ -277,7 +466,14 @@
   "power_plants": 10,
   "reservoirs": 4,
   "stp": 1,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 974.6,
+  "vacant_plot_ha": 0.7,
+  "vacant_plots": 4,
+  "estimated": true,
+  "spare_grid_mw": 521.1,
+  "spare_freshwater_mld": 4.88,
+  "spare_reclaimed_mld": 11.43
  },
  "tg-vikarabad": {
   "area_km2": 3589.6,
@@ -287,7 +483,14 @@
   "power_plants": 16,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 758.5,
+  "vacant_plot_ha": 127.82,
+  "vacant_plots": 605,
+  "estimated": true,
+  "spare_grid_mw": 459.0,
+  "spare_freshwater_mld": 3.79,
+  "spare_reclaimed_mld": 9.14
  },
  "tg-wanaparthy": {
   "area_km2": 2240.9,
@@ -297,7 +500,14 @@
   "power_plants": 6,
   "reservoirs": 12,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 739.1,
+  "vacant_plot_ha": null,
+  "vacant_plots": null,
+  "estimated": true,
+  "spare_grid_mw": 548.1,
+  "spare_freshwater_mld": 3.69,
+  "spare_reclaimed_mld": 5.1
  },
  "tg-warangal-r": {
   "area_km2": 2033.4,
@@ -307,7 +517,14 @@
   "power_plants": 0,
   "reservoirs": 1,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 574.8,
+  "vacant_plot_ha": 112.23,
+  "vacant_plots": 132,
+  "estimated": true,
+  "spare_grid_mw": 270.0,
+  "spare_freshwater_mld": 2.88,
+  "spare_reclaimed_mld": 6.83
  },
  "tg-warangal-u": {
   "area_km2": 1009.8,
@@ -317,7 +534,14 @@
   "power_plants": 0,
   "reservoirs": 7,
   "stp": 5,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 553.3,
+  "vacant_plot_ha": 31.0,
+  "vacant_plots": 70,
+  "estimated": true,
+  "spare_grid_mw": 710.1,
+  "spare_freshwater_mld": 2.76,
+  "spare_reclaimed_mld": 12.11
  },
  "tg-yadadri-bhongiri": {
   "area_km2": 3414.3,
@@ -327,6 +551,13 @@
   "power_plants": 16,
   "reservoirs": 14,
   "stp": 0,
-  "industrial_estates": 0
+  "industrial_estates": 0,
+  "groundwater_available_mld": 832.8,
+  "vacant_plot_ha": 0.65,
+  "vacant_plots": 2,
+  "estimated": false,
+  "spare_grid_mw": null,
+  "spare_freshwater_mld": null,
+  "spare_reclaimed_mld": null
  }
 }
