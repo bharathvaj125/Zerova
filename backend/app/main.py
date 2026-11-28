@@ -21,7 +21,8 @@ from .engine.verify import route_for_site, verify_site
 from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
-app = FastAPI(title="Zerova API", version="0.2.0")
+# Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
+app = FastAPI(title="Zerova API", version="0.3.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()

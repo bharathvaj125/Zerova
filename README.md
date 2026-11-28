@@ -14,7 +14,8 @@ and sustainability analysts see what is coming to their district.
 - **API:** https://zerova-api.onrender.com/api/health (docs: https://zerova-api.onrender.com/docs)
 
 The API runs on Render's free plan and sleeps when idle: open it once a minute before a demo.
-Every push to `main` redeploys both the API (Render) and the app (Vercel) automatically.
+Every push to `main` redeploys the app (Vercel). The API (Render) redeploys only when something under `backend/`
+changes: after a data-only change in `data/`, bump the API version in `backend/app/main.py` (or use Manual Deploy in Render).
 
 ## Run it
 
