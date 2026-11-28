@@ -54,3 +54,5 @@ confirmation, actual facility water and energy use, and local benefit figures. T
 "to confirm" or "unknown". Pilot-area limits are simulated so the demo can show the full decision flow.
 
 **Ledger:** approved and conditionally approved applications are added to their region's baseline before the next proposal is tested. Listed real data centres are summarised per district (de-duplicated by campus) but not added to the simulated pilot baselines, because most publish no MW. Approvals live in the API database; on Render's free plan a restart or redeploy resets them to the six demo applications.
+
+**Site leads:** from the OpenStreetMap industrial layer, only names that denote an industrial estate or park become site leads. OSM also tags occupied businesses (depots, farms, dairies, godowns) as industrial; those stay on the map layer but are not offered as land.

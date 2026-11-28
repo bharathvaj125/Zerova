@@ -136,11 +136,17 @@ def main():
                      "area_acres": ev(r.get("area_acres")), "price_cr": ev(r.get("price_cr"))},
             "water": {}, "power": {},
         })
-    # Named industrial estates mapped in OpenStreetMap: zoned industrial, everything else to confirm
+    # Named industrial estates mapped in OpenStreetMap: tagged industrial, everything else to confirm
+    # Only names that denote an industrial estate or park. OSM also tags occupied businesses
+    # (depots, farms, dairies, godowns) as industrial; those are not land a developer can get.
+    import re
+    estate = re.compile(r"industrial (area|estate|park|development|zone|cluster)|\bIDA\b|\bSEZ\b|\bTGIIC\b|\bTSIIC\b|"
+                        r"\bAPIIC\b|(tech|science|pharma|it|software|electronics|hardware|textile|food|logistics) "
+                        r"(park|city)|genome valley", re.I)
     seen = {s["name"].lower() for s in sites}
     for f in load_geo("industrial_areas.geojson")["features"]:
         name = f["properties"].get("name")
-        if not name or name.lower() in seen:
+        if not name or name.lower() in seen or not estate.search(name):
             continue
         lon, lat = f["geometry"]["coordinates"]
         d = district_of(lon, lat)
