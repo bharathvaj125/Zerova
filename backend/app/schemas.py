@@ -1,7 +1,7 @@
 """API contract (Pydantic). Mirrors frontend/src/types.ts — change both together."""
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Evidence = Literal["reported", "estimated", "assumed", "simulated", "unknown"]
 Status = Literal["ok", "warning", "breach", "unknown"]
@@ -139,6 +139,11 @@ class SiteVerification(BaseModel):
     group: Literal["viable", "to_confirm", "excluded"]
     rank_score: Optional[float]
     reasons: list[str]
+    # preliminary engine screening of this company's facility on this site (not an authority decision)
+    verdict: Verdict = "unconfirmed"
+    score: Optional[float] = None
+    score_evidence: Evidence = "unknown"
+    proposal: Optional[Proposal] = None
 
 
 class Requirements(BaseModel):
@@ -172,7 +177,13 @@ class Application(BaseModel):
 
 
 class ApplicationCreate(BaseModel):
-    company: str
+    company: str = Field(min_length=2, max_length=120)
+
+    @field_validator("company", mode="before")
+    @classmethod
+    def strip_company(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
     site_id: Optional[str] = None
     proposal: Proposal
 

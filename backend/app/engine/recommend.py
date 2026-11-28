@@ -22,6 +22,13 @@ def proposal_from(req: Requirements, site: dict) -> Proposal:
                     campus_acres=req.min_acres or 25)
 
 
+def _score_evidence(sim) -> str:
+    """A score is only as strong as the weakest limit behind it."""
+    if sim.score is None:
+        return "unknown"
+    return "simulated" if any(c.limit.evidence == "simulated" for c in sim.checks) else "estimated"
+
+
 def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]:
     results = []
     prices = [s["land"]["price_cr"]["value"] for s in list_sites() if s["land"].get("price_cr", {}).get("value")]
@@ -40,7 +47,8 @@ def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]
         if req.max_price_cr and land.price_cr.value is not None and land.price_cr.value > req.max_price_cr:
             group = "excluded"
             reasons.append(f"Price INR {land.price_cr.value:g} cr is above budget")
-        sim = simulate(proposal_from(req, site), land_route=land.route, region_of=region_of)
+        proposal = proposal_from(req, site)
+        sim = simulate(proposal, land_route=land.route, region_of=region_of)
         if sim.verdict == "reject" and group != "excluded":
             group = "excluded"
             reasons.append(f"Regional {NAMES.get(sim.binding, sim.binding)} limit would be breached "
@@ -81,6 +89,8 @@ def recommend(req: Requirements, region_of=get_region) -> list[SiteVerification]
         results.append(SiteVerification(site_id=site["id"], name=site["name"], region_id=site["region_id"],
                                         district=site["district"], lat=site["lat"], lon=site["lon"],
                                         land=land, water=water, power=power, group=group,
-                                        rank_score=rank, reasons=reasons))
+                                        rank_score=rank, reasons=reasons,
+                                        verdict=sim.verdict, score=sim.score, score_evidence=_score_evidence(sim),
+                                        proposal=proposal))
     order = {"viable": 0, "to_confirm": 1, "excluded": 2}
     return sorted(results, key=lambda r: (order[r.group], -(r.rank_score or 0)))

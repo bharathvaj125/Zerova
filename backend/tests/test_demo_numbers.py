@@ -203,6 +203,33 @@ def test_open_checks_name_what_is_missing():
     assert "water supply" in site_open_checks("demo-site-a")[1]
 
 
+def test_recommendation_can_be_submitted_as_an_application(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from app import store
+    from app.main import app
+    monkeypatch.setattr(store, "DB_PATH", tmp_path / "apply.db")
+    store.init()
+    client = TestClient(app)
+    sites = client.post("/api/recommend", json={"region": "tg-medchal", "min_acres": 25, "it_mw": 50}).json()
+    viable = next(s for s in sites if s["group"] == "viable")
+    assert viable["verdict"] in ("approve", "conditional")
+    assert viable["score"] is not None and viable["score_evidence"] == "simulated"
+    assert viable["proposal"]["site_id"] == viable["site_id"]
+    body = {"company": "  Test Co  ", "site_id": viable["site_id"], "proposal": viable["proposal"]}
+    made = client.post("/api/applications", json=body).json()
+    assert made["company"] == "Test Co" and made["status"] == "submitted"
+    # the application's screening matches what the company saw on the card
+    assert (made["verdict"], made["score"]) == (viable["verdict"], viable["score"])
+    assert client.post("/api/applications", json={**body, "company": "   "}).status_code == 422
+
+    def public_names():
+        return [p["name"] for p in client.get("/api/public/tg-medchal").json()["projects"]]
+
+    assert "Test Co" not in public_names()  # private while only submitted
+    client.patch(f"/api/applications/{made['id']}", json={"status": "under_review"})
+    assert "Test Co" in public_names()
+
+
 def test_unknown_limit_stays_unknown():
     r = simulate(DEMO.model_copy(update={"region_id": "tg-yadadri-bhongiri"}))
     grid = next(c for c in r.checks if c.resource == "grid_mw")

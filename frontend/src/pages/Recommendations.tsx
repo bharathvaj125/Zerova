@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useState, type FormEvent } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge, VerdictBadge } from "../components/ui";
-import type { Evidence, Num, Requirements, SiteVerification, Status } from "../types";
+import type { Application, Evidence, Num, Requirements, SiteVerification, Status } from "../types";
 
 const DEFAULT_REQUIREMENTS: Requirements = { min_acres: 25, max_price_cr: 40, it_mw: 50 };
 
@@ -107,22 +108,31 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
     <Card title={site.name || "Unnamed site"} className="h-full" actions={
       <div className="flex flex-wrap justify-end gap-2">
         <StatusBadge status={groupStatus} />
-        <span title="The recommendation response does not provide a site-level verdict."><VerdictBadge verdict="unconfirmed" /></span>
+        {(site.group !== "excluded" || site.verdict === "reject") && (
+          <span title="Preliminary engine screening, not an authority decision"><VerdictBadge verdict={site.verdict} /></span>
+        )}
       </div>
     }>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <p className="text-sm text-muted">{site.district || "District not provided"}</p>
         {isFirstListed && site.group !== "excluded" && <Chip>First listed in group</Chip>}
       </div>
-      {site.rank_score !== null && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 py-3 text-sm">
-          <span className="text-muted">Recommendation rank score</span>
-          <span className="font-semibold tabular-nums text-ink">{site.rank_score.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span>
-          <EvidenceBadge evidence="unknown" />
-          <span className="text-xs text-muted">The API does not attach evidence metadata to this score.</span>
+      {site.group !== "excluded" && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-100 py-3 text-sm">
+          <span className="flex items-center gap-2">
+            <span className="text-muted">Impact score</span>
+            <span className="font-semibold tabular-nums text-ink">{site.score === null ? "Unknown" : `${Math.round(site.score)} / 100`}</span>
+            <EvidenceBadge evidence={site.score_evidence} />
+          </span>
+          {site.rank_score !== null && (
+            <span className="flex items-center gap-2">
+              <span className="text-muted">Rank score</span>
+              <span className="font-semibold tabular-nums text-ink">{site.rank_score.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span>
+            </span>
+          )}
         </div>
       )}
-      <p className="mt-3 text-xs text-muted">No site-level verdict is provided in the recommendation response; the verdict is unconfirmed.</p>
+      <p className="mt-3 text-xs text-muted">Screening results are preliminary engine checks for your facility on this site. Only the authority can approve or reject.</p>
 
       <div className="grid gap-4 py-4 sm:grid-cols-3">
         <DataGroup title="Land">
@@ -171,7 +181,6 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
               <li key={`${index}-${reason}`} className="flex flex-wrap items-start gap-2">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 <span className="min-w-0 flex-1">{reason}</span>
-                {/[0-9]/.test(reason) && <EvidenceBadge evidence="unknown" />}
               </li>
             ))}
           </ul>
@@ -181,26 +190,94 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
         {site.group === "excluded" && displayReasons.length === 0 && <p className="mt-2 text-sm font-medium text-rose-800">No exclusion reason was provided by the API.</p>}
       </div>
 
-      <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-4 sm:flex-row">
+      <SendToAuthority site={site} />
+    </Card>
+  );
+}
+
+function SendToAuthority({ site }: { site: SiteVerification }) {
+  const [open, setOpen] = useState(false);
+  const [company, setCompany] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState<Application | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const canSend = site.group !== "excluded" && site.proposal !== null;
+  const inputId = `company-${site.site_id}`;
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!site.proposal) return;
+    if (company.trim().length < 2) {
+      setError("Enter your company name.");
+      return;
+    }
+    setSending(true);
+    setError(null);
+    try {
+      setSent(await api.submitApplication(company.trim(), site.proposal, site.site_id));
+    } catch (err) {
+      setError(`The application was not sent. ${err instanceof Error ? err.message : "Try again."}`);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="mt-5 border-t border-slate-100 pt-4">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <Link
           to="/map"
           className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg border border-brand px-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           View on 3D Map
         </Link>
-        <button
-          type="button"
-          disabled
-          aria-describedby={`send-unavailable-${site.site_id}`}
-          title="A Proposal and company identity are required by the existing submission API."
-          className="inline-flex min-h-10 flex-1 cursor-not-allowed items-center justify-center rounded-lg bg-slate-200 px-3 text-sm font-semibold text-slate-500"
-        >
-          Send to Authority
-        </button>
+        {!sent && !open && (
+          <button
+            type="button"
+            disabled={!canSend}
+            onClick={() => setOpen(true)}
+            className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f5859] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+          >
+            Send to Authority
+          </button>
+        )}
       </div>
-      <p className="mt-2 text-xs leading-5 text-muted">The map opens its regional view; focusing it on this selected site is not supported yet.</p>
-      <p id={`send-unavailable-${site.site_id}`} className="mt-2 text-xs leading-5 text-muted">Submission is unavailable: recommendations provide site verification, while the existing API requires a full proposal and company name.</p>
-    </Card>
+
+      {!sent && open && (
+        <form onSubmit={submit} noValidate className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <label htmlFor={inputId} className="block text-sm font-semibold text-ink">Company name</label>
+          <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+            <input
+              id={inputId}
+              type="text"
+              maxLength={120}
+              autoFocus
+              value={company}
+              onChange={(event) => { setCompany(event.target.value); setError(null); }}
+              className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+            />
+            <button type="submit" disabled={sending} className="min-h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-[#0f5859] disabled:opacity-60">
+              {sending ? "Sending…" : "Submit application"}
+            </button>
+            <button type="button" onClick={() => { setOpen(false); setError(null); }} className="min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-ink">
+              Cancel
+            </button>
+          </div>
+          {error && <p className="mt-1.5 text-sm text-rose-700" role="alert">{error}</p>}
+        </form>
+      )}
+
+      {sent && (
+        <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-900" role="status">
+          {USE_MOCK ? "Mock mode: nothing was saved. " : `Sent to the authority as ${sent.id}. `}
+          <Link to="/applications" className="font-semibold underline">View applications</Link>
+        </p>
+      )}
+
+      <p className="mt-2 text-xs leading-5 text-muted">
+        {canSend ? "The map opens its regional view; focusing it on this selected site is not supported yet." : "Excluded sites cannot be sent. See the reasons above."}
+      </p>
+    </div>
   );
 }
 

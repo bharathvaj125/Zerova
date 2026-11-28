@@ -136,6 +136,12 @@ export interface SiteVerification {
   group: "viable" | "to_confirm" | "excluded";
   rank_score: number | null;
   reasons: string[];
+  /** Preliminary engine screening of this facility on this site. Not an authority decision. */
+  verdict: Verdict;
+  score: number | null;
+  score_evidence: Evidence;
+  /** The proposal that was screened; send it with api.submitApplication. */
+  proposal: Proposal | null;
 }
 
 export interface Requirements {

@@ -439,26 +439,6 @@
       "source_url": "https://www.datacenterdynamics.com/en/news/state-data-center-hit-by-outage-in-hyderabad-india/"
     },
     {
-      "name": "Demo Company A",
-      "operator": "Demo Company A",
-      "status": "application submitted",
-      "it_mw": 50.0,
-      "jobs": null,
-      "investment_cr": null,
-      "evidence": "simulated",
-      "people_equivalent": 5689
-    },
-    {
-      "name": "Demo Company F",
-      "operator": "Demo Company F",
-      "status": "application submitted",
-      "it_mw": 8.0,
-      "jobs": null,
-      "investment_cr": null,
-      "evidence": "simulated",
-      "people_equivalent": 114
-    },
-    {
       "name": "Demo Company C",
       "operator": "Demo Company C",
       "status": "application under_review",

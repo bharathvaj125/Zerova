@@ -22,7 +22,7 @@ from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedb
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.7.0")
+app = FastAPI(title="Zerova API", version="0.8.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -210,7 +210,8 @@ def public_view(region_id: str):
                  "source_id": f.get("source_id"), "source_url": f.get("source_url")}
                 for f in load("facilities.json") if f.get("region_id") == region_id]
     for a in store.list_applications():
-        if a.proposal.region_id == region_id and a.status in ("approved", "conditional", "under_review", "submitted"):
+        # "submitted" proposals are private until the authority takes them up
+        if a.proposal.region_id == region_id and a.status in ("approved", "conditional", "under_review"):
             sim = simulate(a.proposal)
             projects.append({"name": a.company, "operator": a.company, "status": f"application {a.status}",
                              "it_mw": a.proposal.it_mw, "jobs": None, "investment_cr": None, "evidence": "simulated",
