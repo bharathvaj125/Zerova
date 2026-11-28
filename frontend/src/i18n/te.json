@@ -1,3 +1,12 @@
 {
-  "_todo": "Owner: Lingesh — add Telugu translations for every key in en.json"
+  "nav.myDistrict": "నా జిల్లా",
+  "public.title": "మీ జిల్లాకు రానున్న ప్రాజెక్టులు",
+  "public.projects": "డేటా సెంటర్ ప్రాజెక్టులు",
+  "public.jobs": "ప్రకటించిన ఉద్యోగాలు",
+  "public.notDisclosed": "వెల్లడించలేదు",
+  "public.waterEquivalent": "ప్రతిరోజూ సుమారు {people} మంది ఉపయోగించేంత నీటిని వాడుతుంది",
+  "status.ok": "పరిమితుల్లోనే ఉంది",
+  "status.warning": "పరిమితికి దగ్గరగా ఉంది",
+  "status.breach": "పరిమితికి మించి ఉంది",
+  "status.unknown": "తెలియదు"
 }
