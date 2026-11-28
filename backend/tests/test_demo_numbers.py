@@ -138,8 +138,10 @@ def test_unknown_price_or_area_is_never_a_pass_or_a_bargain():
     for r in recommend(Requirements(min_acres=25, max_price_cr=40, it_mw=50)):
         if r.land.price_cr.value is None or r.land.area_acres.value is None:
             assert r.group != "viable", r.name
-        if r.land.price_cr.value is None and r.rank_score is not None:
-            assert any("environmental score only" in x for x in r.reasons), r.name
+            # price is a budget filter, not a ranking bonus, and a missing value lowers "evidence known"
+            assert r.fit.evidence_known < 100, r.name
+            if r.group != "excluded":
+                assert any("Not published" in x for x in r.reasons), r.name
 
 
 def test_buy_or_lease_preference_is_a_note_not_a_filter():
@@ -315,3 +317,60 @@ def test_availability_year_and_footprint_on_recommendations(monkeypatch, tmp_pat
     rows = client.post("/api/recommend", json={"it_mw": 50, "start_year": 2029}).json()
     assert all(r["proposal"]["start_year"] == 2029 for r in rows)
     assert all(r["footprint"]["peak_mw"] > 0 for r in rows)
+
+
+def test_every_district_leads_to_a_suggestion():
+    from app.data_loader import list_regions
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    for region in list_regions():
+        rows = recommend(Requirements(region=region["id"], min_acres=25, max_price_cr=40, it_mw=50, water_mld=1))
+        assert any(r.group != "excluded" for r in rows), region["id"]
+        # the chosen district's sites always come first
+        flags = [r.in_region for r in rows]
+        assert flags == sorted(flags, reverse=True)
+        assert all(r.distance_km is not None for r in rows)
+
+
+def test_needs_change_sites_pass_with_the_change_they_name():
+    from app.engine.recommend import recommend
+    from app.engine.simulate import simulate
+    from app.schemas import Requirements
+    rows = recommend(Requirements(region="tg-rangareddy", it_mw=50, water_mld=1, cooling="hybrid"))
+    changed = [r for r in rows if r.group == "needs_change"]
+    assert changed, "Rangareddy sites should pass with a design change"
+    for r in changed:
+        assert r.changes and r.requested_verdict == "reject" and r.verdict in ("approve", "conditional")
+        again = simulate(r.proposal)
+        assert (again.verdict, again.score) == (r.verdict, r.score), r.name
+        assert r.proposal.site_id == r.site_id and r.proposal.region_id == r.region_id
+
+
+def test_hard_requirements_are_never_fixed_by_a_design_change():
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    for r in recommend(Requirements(min_acres=25, max_price_cr=40, it_mw=50)):
+        too_small = r.land.area_acres.value is not None and r.land.area_acres.value < 25
+        too_dear = r.land.price_cr.value is not None and r.land.price_cr.value > 40
+        if too_small or too_dear or r.land.route == "not_permitted":
+            assert r.group == "excluded" and r.rank_score is None and not r.changes, r.name
+
+
+def test_sites_in_one_district_are_ranked_by_real_differences():
+    from app.engine.recommend import recommend
+    from app.schemas import Requirements
+    rows = recommend(Requirements(region="tg-medchal", it_mw=50, water_mld=1))
+    ranked = [r.rank_score for r in rows if r.in_region and r.group == "to_confirm" and r.rank_score is not None]
+    assert len(set(ranked)) > 1 and ranked == sorted(ranked, reverse=True)
+    assert all(r.fit and r.fit.evidence_known is not None for r in rows)
+
+
+def test_nearby_features_have_positions(monkeypatch, tmp_path):
+    client = _fresh_client(monkeypatch, tmp_path)
+    real = client.get("/api/sites/tg-chandanvelly/nearby").json()
+    kinds = {f["kind"] for f in real["features"]}
+    assert {"substation", "reservoir", "stp"} <= kinds and not real["card_uses_simulated"]
+    assert all(76 < f["lon"] < 82 and 15 < f["lat"] < 20.5 and f["km"] >= 0 for f in real["features"])
+    assert client.get("/api/sites/demo-site-a/nearby").json()["card_uses_simulated"]
+    assert client.get("/api/verify-point", params={"lat": 17.14, "lon": 78.41}).json()["nearby"]
+    assert client.get("/api/sites/nope/nearby").status_code == 404

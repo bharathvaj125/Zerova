@@ -17,12 +17,12 @@ from .engine.projection import projection
 from .engine.recommend import recommend
 from .engine.simulate import simulate
 from .engine.suggest_ai import advise, ai_enabled
-from .engine.verify import groundwater_category, region_at, route_for_site, verify_point, verify_site
+from .engine.verify import groundwater_category, nearby, region_at, route_for_site, verify_point, verify_site
 from .schemas import (Application, ApplicationCreate, ApplicationDecision, Feedback, Footprint, FixOption,
                       ProjectionRequest, Proposal, Requirements, SimulateResult, SiteVerification)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="0.10.0")
+app = FastAPI(title="Zerova API", version="0.11.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -118,7 +118,20 @@ def get_verify_point(lat: float, lon: float):
     land, water, power = verify_point(lon, lat, region["id"])
     return {"region_id": region["id"], "district": region.get("district") or region.get("name"),
             "lat": lat, "lon": lon, "pilot": region.get("pilot", False),
-            "land": land, "water": water, "power": power}
+            "land": land, "water": water, "power": power, "nearby": nearby(lon, lat)}
+
+
+@app.get("/api/sites/{site_id}/nearby")
+def get_site_nearby(site_id: str):
+    try:
+        site = get_site(site_id)
+    except KeyError:
+        raise HTTPException(404, "Unknown site")
+    # some demo sites carry hand-entered (simulated) distances, which differ from the mapped features
+    simulated = any(key in site.get(part, {}) for part, key in
+                    (("power", "substation_km"), ("water", "reservoir_km"), ("water", "stp_km")))
+    return {"site_id": site_id, "lat": site["lat"], "lon": site["lon"],
+            "features": nearby(site["lon"], site["lat"]), "card_uses_simulated": simulated}
 
 
 def _region_lookup(proposal: Proposal | None = None, exclude_id: str | None = None):

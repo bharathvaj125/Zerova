@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { Chip, Tooltip } from "../components/ui";
 import type { Application, Role } from "../types";
 import { api, USE_MOCK } from "../api/client";
@@ -238,9 +238,15 @@ function Notifications({ role }: { role: Role }) {
 }
 
 export default function AppShell() {
+  // Captured per render, so the page that is fading out keeps its own content. With <Outlet /> it would
+  // already show the next page, which then loaded twice.
+  const outlet = useOutlet();
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [role, setRole] = useState<Role>(ROLE_BY_PATH[pathname] ?? "company");
+  const [chosenRole, setRole] = useState<Role>(ROLE_BY_PATH[pathname] ?? "company");
+  // Decided during this render. Waiting for the effect below would build a new page twice (once with the
+  // old role), and the first copy's 3D map would be thrown away while still loading.
+  const role = ROLE_BY_PATH[pathname] ?? chosenRole;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
@@ -321,7 +327,7 @@ export default function AppShell() {
           <div className="mx-auto w-full max-w-7xl">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={`${role}:${pathname}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }}>
-                <Outlet />
+                {outlet}
               </motion.div>
             </AnimatePresence>
           </div>

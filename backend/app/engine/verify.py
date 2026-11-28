@@ -48,7 +48,7 @@ def nearest(layer: str, lon: float, lat: float, where=None) -> Optional[tuple[fl
             continue
         d = haversine_km(lon, lat, x, y)
         if best is None or d < best[0]:
-            best = (d, props)
+            best = (d, props, x, y)
     return best
 
 
@@ -165,6 +165,21 @@ def region_at(lon: float, lat: float) -> Optional[str]:
 def verify_point(lon: float, lat: float, region_id: str) -> tuple[LandCheck, WaterCheck, PowerCheck]:
     """Water and power around any point, computed from the map layers. Not cached; land stays unknown."""
     return _verify({"lon": lon, "lat": lat, "region_id": region_id})
+
+
+def nearby(lon: float, lat: float) -> list[dict]:
+    """The nearest mapped substation, reservoir, sewage plant and power plant, with positions, so the
+    map can draw what a site would connect to. Straight-line distances to OpenStreetMap features."""
+    found = (
+        ("substation", nearest("substations", lon, lat, where=lambda p: (p.get("kv") or 0) >= CONNECTION_MIN_KV)
+         or nearest("substations", lon, lat)),
+        ("reservoir", nearest("reservoirs", lon, lat)),
+        ("stp", nearest("stp", lon, lat)),
+        ("power_plant", nearest("power_plants", lon, lat, where=lambda p: bool(p.get("output_mw")))),
+    )
+    return [{"kind": kind, "name": hit[1].get("name"), "lon": hit[2], "lat": hit[3], "km": round(hit[0], 1),
+             "kv": hit[1].get("kv"), "output_mw": hit[1].get("output_mw"), "evidence": "estimated"}
+            for kind, hit in found if hit]
 
 
 def verify_site(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:

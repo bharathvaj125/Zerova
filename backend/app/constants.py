@@ -47,6 +47,12 @@ GROUNDWATER_CATEGORIES = [(70, "safe"), (90, "semi_critical"), (100, "critical")
 CONNECTION_MAX_KM = 10
 CONNECTION_MIN_KV = 132
 
+# Site fit used to rank sites (weights and distance curves are assumed, shown to the company as a breakdown)
+SITE_FIT_WEIGHTS = {"environment": 0.4, "power_access": 0.2, "water_access": 0.2, "evidence_known": 0.2}
+POWER_DISTANCE_POINTS = [(2, 100), (10, 60), (25, 0)]   # km to the nearest substation -> score
+WATER_DISTANCE_POINTS = [(2, 100), (10, 60), (30, 0)]   # km to the nearest reservoir or sewage plant -> score
+GROUNDWATER_FIT = {"safe": 100, "semi_critical": 70, "critical": 35, "over_exploited": 0}
+
 # Optimiser levers and change costs
 OPT_RECLAIMED_SHARES = [0.0, 0.25, 0.5, 0.75, 1.0]
 OPT_CAPACITY_FACTORS = [1.0, 0.8, 0.6]

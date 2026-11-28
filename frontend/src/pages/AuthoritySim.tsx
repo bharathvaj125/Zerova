@@ -6,16 +6,17 @@ import { Link, useSearchParams } from "react-router-dom";
 import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { api, DEMO_PROPOSAL } from "../api/client";
+import { api, DEMO_PROPOSAL, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import {
   Card, EvidenceBadge, Gauge, PageHeader, StatusBadge, VerdictBadge,
 } from "../components/ui";
-import ImpactOverlay, { type ImpactTab } from "../components/map3d/ImpactOverlay";
+import ImpactOverlay, { connectionsFor, type ImpactTab, type ViewMode } from "../components/map3d/ImpactOverlay";
+import { CONNECTION_STYLE } from "../components/map3d/explore/config";
 import LocationPicker from "../components/map3d/LocationPicker";
 import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
 import type {
-  Application, Evidence, FixOption, Footprint, LandCheck, PointCheck, PowerCheck, Projection,
+  Application, Evidence, FixOption, Footprint, LandCheck, Nearby, NearbyFeature, PointCheck, PowerCheck, Projection,
   Proposal, Resource, ResourceCheck, SimulateResult, SiteVerification,
   Suggestion, Verdict, WaterCheck,
 } from "../types";
@@ -45,6 +46,8 @@ interface WhatIf {
   point: [number, number] | null;   // null for a listed site: its position comes from the site layer
   check: PointCheck | null;
 }
+
+const NO_CONNECTIONS: NearbyFeature[] = [];
 
 const IMPACT_TABS: { id: ImpactTab; label: string; icon: string }[] = [
   { id: "overview",     label: "Overview",     icon: "🏢" },
@@ -845,7 +848,7 @@ export default function AuthoritySim() {
   const [whatIf, setWhatIf]       = useState<WhatIf | null>(null);
   const [picking, setPicking]     = useState(false);
   const [pickError, setPickError] = useState<string | null>(null);
-  const [mapMode, setMapMode]     = useState<"building" | "district">("building");
+  const [mapMode, setMapMode]     = useState<ViewMode>("campus");
   const [playing, setPlaying]     = useState(false);
 
   const subject: Application | null = useMemo(() => whatIf
@@ -869,7 +872,7 @@ export default function AuthoritySim() {
     setFixOptions(null);
     setAdvice(null);
     setActiveTab("overview");
-    setMapMode("building");
+    setMapMode("campus");
     setPicking(false);
     setPickError(null);
   }, []);
@@ -949,6 +952,12 @@ export default function AuthoritySim() {
     [siteId],
   );
 
+  // ── What the site would connect to ──────────────────────────────────────────
+  const nearbyData = useApi<Nearby | null>(
+    () => (siteId && !USE_MOCK ? api.nearby(siteId) : Promise.resolve(null)),
+    [siteId],
+  );
+
   // ── Fix options ─────────────────────────────────────────────────────────────
   const [fixOptions, setFixOptions]       = useState<FixOption[] | null>(null);
   const [advice, setAdvice]               = useState<Suggestion["advice"] | null>(null);
@@ -1002,28 +1011,15 @@ export default function AuthoritySim() {
     setPlaying((value) => !value);
   }, [playing, yearIndex, lastIndex]);
 
-  // ── Infrastructure layers (demand-loaded per tab) ─────────────────────────
-  const [tabLayersEnabled, setTabLayersEnabled] = useState<Partial<Record<ImpactTab, true>>>({});
-
+  // ── Map view ──────────────────────────────────────────────────────────────
   const [activeTab, setActiveTab] = useState<ImpactTab>("overview");
   const handleTabChange = useCallback((t: ImpactTab) => {
     setActiveTab(t);
-    setTabLayersEnabled((p) => ({ ...p, [t]: true }));
+    setMapMode(t === "water" || t === "electricity" ? "connections" : t === "environment" ? "district" : "campus");
   }, []);
 
-  const needWater  = !!(activeTab === "water"       || tabLayersEnabled.water);
-  const needElec   = !!(activeTab === "electricity" || tabLayersEnabled.electricity);
-  const needLand   = !!(activeTab === "land"        || tabLayersEnabled.land);
-  const needEnv    = !!(activeTab === "environment" || tabLayersEnabled.environment);
-
-  const reservoirsData     = useApi(() => api.layer("reservoirs"),       [needWater]);
-  const stpData            = useApi(() => api.layer("stp"),              [needWater]);
-  const substationsData    = useApi(() => api.layer("substations"),      [needElec]);
-  const powerLinesData     = useApi(() => api.layer("power_lines"),      [needElec]);
-  const powerPlantsData    = useApi(() => api.layer("power_plants"),     [needElec]);
-  const sitesData          = useApi(() => api.layer("sites"),            [needLand]);
-  const industrialData     = useApi(() => api.layer("industrial_areas"), [needLand]);
-  const districtsData      = useApi(() => api.layer("districts"),        [needEnv]);
+  const sitesData          = useApi(() => api.layer("sites"),            []);
+  const districtsData      = useApi(() => api.layer("districts"),        []);
 
   // ── Derived values ─────────────────────────────────────────────────────────
   // position comes from the site layer; with no known site, nothing is drawn rather than guessing a spot
@@ -1062,7 +1058,12 @@ export default function AuthoritySim() {
   // a clicked point has its own water and power screening
   const pointCheck = !siteId && !movedArea ? whatIf?.check ?? null : null;
   const verifyData = (pointCheck ?? verify.data ?? null) as SiteVerification | null;
+  // (a plain value, not a hook: this runs after the early returns above)
+  const connections = (siteId ? (nearbyData.data?.site_id === siteId ? nearbyData.data.features : null) : pointCheck?.nearby)
+    ?? NO_CONNECTIONS;
+  const simulatedDistances = Boolean(siteId && nearbyData.data?.site_id === siteId && nearbyData.data.card_uses_simulated);
   const bindingCheck = r?.checks.find((c) => c.resource === r.binding) ?? null;
+  const regionName = String(districtsData.data?.features.find((f) => f.properties.region_id === regionId)?.properties.name ?? "District");
   const districtPressure = timelineActive ? projPressure : bindingCheck?.pressure_after ?? null;
 
   return (
@@ -1088,107 +1089,90 @@ export default function AuthoritySim() {
           <AppSelector apps={apps} selectedId={selectedAppId} onSelect={handleSelectApp} />
         </div>
 
-        {/* Map container */}
-        <div className="h-[420px] lg:h-auto min-h-80 rounded-xl overflow-hidden shadow-sm border border-black/5 relative">
-          {picking ? (
-            <>
-              <LocationPicker districts={districtsData.data ?? null} sites={sitesData.data ?? null} onPick={handlePick} />
-              <p className="pointer-events-none absolute left-3 top-3 rounded-lg bg-white/95 border border-black/10 px-3 py-2 text-xs font-medium text-gray-700 shadow">
-                Click any spot in Telangana to place a data centre there
-              </p>
-            </>
-          ) : subject && coord ? (
-            <ImpactOverlay
-              mode={mapMode}
-              districtPressure={districtPressure}
-              coord={coord}
-              footprint={fp}
-              verdict={r?.verdict ?? "unconfirmed"}
-              projPressure={proj.data && timelineActive ? projPressure : null}
-              activeTab={activeTab}
-              regionId={regionId}
-              reservoirs={reservoirsData.data ?? null}
-              stpLayer={stpData.data ?? null}
-              substations={substationsData.data ?? null}
-              powerLines={powerLinesData.data ?? null}
-              powerPlants={powerPlantsData.data ?? null}
-              sites={sitesData.data ?? null}
-              industrialAreas={industrialData.data ?? null}
-              districts={districtsData.data ?? null}
-            />
-          ) : (
-            <div className="h-full flex items-center justify-center bg-gray-50 px-6 text-center text-sm text-gray-400">
-              {!subject ? "Select an application, or use Test any location"
-                : sitesData.loading ? "Loading site location…"
-                : movedArea ? "This option moves the project to another area. No site is chosen there yet, so nothing is drawn."
-                : "This application has no known site location, so nothing is drawn."}
-            </div>
-          )}
-
+        {/* Map: view buttons and explanation sit above it, so nothing covers the picture */}
+        <div className="flex min-w-0 flex-col gap-2">
           {!picking && subject && coord && (
-            <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-white/90 border border-black/10 px-2.5 py-1.5 text-[10px] text-gray-600 shadow">
-              <div className="mb-1 flex gap-1" role="group" aria-label="Map view">
-                {(["building", "district"] as const).map((mode) => (
+            <div className="rounded-xl border border-black/10 bg-white px-3 py-2 shadow-sm">
+              <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Map view">
+                {([["campus", "Campus"], ["connections", "Power and water"], ["district", "District"]] as const).map(([mode, label]) => (
                   <button
                     key={mode}
                     type="button"
-                    aria-pressed={mapMode === mode}
+                    role="tab"
+                    aria-selected={mapMode === mode}
                     onClick={() => setMapMode(mode)}
-                    className={`rounded px-2 py-0.5 font-semibold ${mapMode === mode ? "bg-teal-600 text-white" : "bg-gray-100 text-gray-600"}`}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${mapMode === mode ? "bg-teal-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
                   >
-                    {mode === "building" ? "Building view" : "District view"}
+                    {label}
                   </button>
                 ))}
+                {timelineActive && (
+                  <button type="button" onClick={() => { setPlaying(false); setTimelineActive(false); }} className="ml-auto text-xs font-semibold text-teal-700 underline">
+                    Back to verdict colours
+                  </button>
+                )}
               </div>
-              {timelineActive
-                ? `Colour and height: ${RESOURCE_LABEL[timelineResource]} pressure in ${proj.data?.years[yearIndex] ?? ""}`
-                : mapMode === "district"
-                  ? `District column: ${r?.binding ? RESOURCE_LABEL[r.binding] : "pressure"} after this project`
-                  : "Colour: verdict · height follows peak MW"}
-              {mapMode === "building" && <span className="block text-gray-400">Building not to scale · rings show water (blue) and power (amber) draw</span>}
-              {timelineActive && (
-                <button onClick={() => setTimelineActive(false)} className="mt-0.5 font-semibold text-teal-700 underline">
-                  Back to verdict view
-                </button>
+              <p className="mt-1.5 text-xs leading-5 text-gray-600">
+                {mapMode === "campus" && `The campus outline is to scale (${activeProposal.campus_acres} acres). Buildings are illustrative: halls follow the IT load, cooling follows the water use. Rings show water (blue) and power (amber) draw.`}
+                {mapMode === "connections" && (connectionsFor(activeTab, connections).length
+                  ? "Lines run to the nearest mapped sources, straight-line. Nearby does not mean capacity is allocated."
+                  : "Nearest sources are not available for this location.")}
+                {mapMode === "district" && `The district's column shows ${timelineActive ? RESOURCE_LABEL[timelineResource] : r?.binding ? RESOURCE_LABEL[r.binding] : "the tightest resource"} after this project. Green is below 80% of the limit, amber 80% to under 100%, red 100% or more.`}
+                {" "}
+                <span className="font-semibold">
+                  {timelineActive ? `Colour: pressure in ${proj.data?.years[yearIndex] ?? ""}.` : mapMode === "district" ? "" : "Colour: the verdict."}
+                </span>
+              </p>
+              {mapMode === "connections" && connectionsFor(activeTab, connections).length > 0 && (
+                <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  {connectionsFor(activeTab, connections).map((f) => (
+                    <li key={f.kind} className="flex items-center gap-1.5 text-xs text-gray-700">
+                      <span className={`h-2.5 w-2.5 rounded-full ${CONNECTION_STYLE[f.kind].swatch}`} />
+                      {f.name ?? CONNECTION_STYLE[f.kind].label}: <strong>{f.km} km</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {mapMode === "connections" && simulatedDistances && (
+                <p className="mt-1 rounded bg-amber-50 px-2 py-1 text-[11px] text-amber-900">
+                  This demo site's figures below use simulated distances. These lines show the real mapped features, so they differ.
+                </p>
               )}
             </div>
           )}
 
-          {/* Legend overlay — stays on top of map canvas */}
-          {!picking && subject && coord && mapMode === "building" && activeTab !== "overview" && (
-            <div className="absolute bottom-3 left-3 rounded-lg bg-white/90 backdrop-blur border border-black/10 px-2.5 py-2 text-[10px] shadow pointer-events-none">
-              {activeTab === "water" && (
-                <div className="space-y-1">
-                  <p className="font-semibold text-gray-600">Water</p>
-                  <LegendDot color="bg-sky-400"  label="Reservoir" />
-                  <LegendDot color="bg-cyan-500" label="STP" />
-                </div>
-              )}
-              {activeTab === "electricity" && (
-                <div className="space-y-1">
-                  <p className="font-semibold text-gray-600">Electricity</p>
-                  <LegendLine color="bg-orange-500" label="≥ 400 kV" />
-                  <LegendLine color="bg-yellow-400" label="220 kV" />
-                  <LegendDot  color="bg-yellow-300" label="Substation" />
-                </div>
-              )}
-              {activeTab === "land" && (
-                <div className="space-y-1">
-                  <p className="font-semibold text-gray-600">Land</p>
-                  <LegendDot color="bg-amber-300"  label="Campus boundary" />
-                  <LegendDot color="bg-green-400"  label="Industrial area" />
-                  <LegendDot color="bg-teal-500"   label="Candidate site" />
-                </div>
-              )}
-              {activeTab === "environment" && (
-                <div className="space-y-1">
-                  <p className="font-semibold text-gray-600">Environment</p>
-                  <LegendDot color="bg-teal-600" label="This proposal's district" />
-                  <p className="max-w-40 text-gray-500">Height follows annual CO₂ (display scale only, not an impact rating)</p>
-                </div>
-              )}
-            </div>
-          )}
+          <div className="relative h-[460px] overflow-hidden rounded-xl border border-black/5 shadow-sm lg:h-[520px]">
+            {picking ? (
+              <>
+                <LocationPicker districts={districtsData.data ?? null} sites={sitesData.data ?? null} onPick={handlePick} />
+                <p className="pointer-events-none absolute left-3 top-3 rounded-lg bg-white/95 border border-black/10 px-3 py-2 text-xs font-medium text-gray-700 shadow">
+                  Click any spot in Telangana to place a data centre there
+                </p>
+              </>
+            ) : subject && coord ? (
+              <ImpactOverlay
+                coord={coord}
+                proposal={activeProposal}
+                footprint={fp}
+                verdict={r?.verdict ?? "unconfirmed"}
+                projPressure={proj.data && timelineActive ? projPressure : null}
+                mode={mapMode}
+                activeTab={activeTab}
+                regionId={regionId}
+                districts={districtsData.data ?? null}
+                districtPressure={districtPressure}
+                districtLabel={`${regionName}\n${(timelineActive ? RESOURCE_LABEL[timelineResource] : r?.binding ? RESOURCE_LABEL[r.binding] : "Pressure")}: ${districtPressure == null ? "unknown" : `${Math.round(districtPressure * 100)}% of limit`}`}
+                connections={connections}
+              />
+            ) : (
+              <div className="h-full flex items-center justify-center bg-gray-50 px-6 text-center text-sm text-gray-400">
+                {!subject ? "Select an application, or use Test any location"
+                  : sitesData.loading ? "Loading site location…"
+                  : movedArea ? "This option moves the project to another area. No site is chosen there yet, so nothing is drawn."
+                  : "This application has no known site location, so nothing is drawn."}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -1414,28 +1398,6 @@ export default function AuthoritySim() {
       {!subject && apps.length === 0 && (
         <Card><p className="text-sm text-gray-400">No applications found in the system.</p></Card>
       )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Tiny legend helpers (used inside the map overlay legend box)
-// ---------------------------------------------------------------------------
-
-function LegendDot({ color, label }: { color: string; label: string }) {
-  return (
-    <div className="flex items-center gap-1.5">
-      <span className={`h-2.5 w-2.5 rounded-full flex-shrink-0 ${color}`} />
-      <span className="text-gray-600">{label}</span>
-    </div>
-  );
-}
-
-function LegendLine({ color, label }: { color: string; label: string }) {
-  return (
-    <div className="flex items-center gap-1.5">
-      <span className={`h-1.5 w-5 rounded flex-shrink-0 ${color}`} />
-      <span className="text-gray-600">{label}</span>
     </div>
   );
 }

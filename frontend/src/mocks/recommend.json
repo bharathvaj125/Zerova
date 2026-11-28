@@ -95,10 +95,10 @@
       }
     },
     "group": "viable",
-    "rank_score": 30.9,
+    "rank_score": 58.8,
     "reasons": [
       "Groundwater is critical: use bulk or treated water, not borewells",
-      "Meets all selected requirements"
+      "Meets all your requirements"
     ],
     "verdict": "conditional",
     "score": 42.8,
@@ -131,156 +131,18 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "osm-way-320004388",
-    "name": "IDA Jeedimetla",
-    "region_id": "tg-medchal",
-    "district": "Medchal",
-    "lat": 17.5207163,
-    "lon": 78.4467991,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "unknown",
-      "listing": "lead",
-      "route": "to_confirm",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "built-up",
-        "shares": {
-          "tree cover": 0.117,
-          "shrubland": 0.003,
-          "grassland": 0.003,
-          "cropland": 0.006,
-          "built-up": 0.868,
-          "bare / sparse": 0.004
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
     },
-    "water": {
-      "groundwater": "semi_critical",
-      "groundwater_stage_pct": {
-        "value": 71.7,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 3.4,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Vennalagadda Cheruvu",
-      "stp_km": {
-        "value": 5.5,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Pragathi Nagar Sewage Treatment Plant",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
+    "fit": {
+      "environment": 42.8,
+      "power_access": 75.0,
+      "water_access": 50.0,
+      "evidence_known": 83.3
     },
-    "power": {
-      "substation_km": {
-        "value": 0.7,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Shapurnagar Sub station",
-      "district_generation_mw": {
-        "value": 15.0,
-        "unit": "MW",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "to_confirm",
-    "rank_score": 42.8,
-    "reasons": [
-      "Some evidence still needs confirmation with the authority or utility",
-      "Not published, confirm with the land provider: area, price",
-      "Ranked on environmental score only (price not published)"
-    ],
-    "verdict": "conditional",
-    "score": 42.8,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-medchal",
-      "site_id": "osm-way-320004388",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
+    "changes": [],
+    "requested_verdict": "conditional",
+    "requested_score": 42.8,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "osm-way-846711081",
@@ -393,11 +255,10 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 42.8,
+    "rank_score": 57.0,
     "reasons": [
       "Some evidence still needs confirmation with the authority or utility",
-      "Not published, confirm with the land provider: area, price",
-      "Ranked on environmental score only (price not published)"
+      "Not published, confirm with the land provider: area, price"
     ],
     "verdict": "conditional",
     "score": 42.8,
@@ -430,7 +291,177 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
+    },
+    "fit": {
+      "environment": 42.8,
+      "power_access": 97.5,
+      "water_access": 85.0,
+      "evidence_known": 16.7
+    },
+    "changes": [],
+    "requested_verdict": "conditional",
+    "requested_score": 42.8,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "osm-way-320004388",
+    "name": "IDA Jeedimetla",
+    "region_id": "tg-medchal",
+    "district": "Medchal",
+    "lat": 17.5207163,
+    "lon": 78.4467991,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "unknown",
+      "listing": "lead",
+      "route": "to_confirm",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.117,
+          "shrubland": 0.003,
+          "grassland": 0.003,
+          "cropland": 0.006,
+          "built-up": 0.868,
+          "bare / sparse": 0.004
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "semi_critical",
+      "groundwater_stage_pct": {
+        "value": 71.7,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 3.4,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Vennalagadda Cheruvu",
+      "stp_km": {
+        "value": 5.5,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Pragathi Nagar Sewage Treatment Plant",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 0.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shapurnagar Sub station",
+      "district_generation_mw": {
+        "value": 15.0,
+        "unit": "MW",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "to_confirm",
+    "rank_score": 56.8,
+    "reasons": [
+      "Some evidence still needs confirmation with the authority or utility",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 42.8,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-medchal",
+      "site_id": "osm-way-320004388",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "hybrid",
+      "pue_annual": 1.35,
+      "pue_peak": 1.45,
+      "wue": 0.8,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 473040.00000000006,
+      "peak_mw": 72.5,
+      "carbon_t": 319302.00000000006,
+      "site_water_m3": 280320.0,
+      "site_water_mld": 0.768,
+      "freshwater_mld": 0.768,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 1135296.0,
+      "generation_water_mld": 3.1104000000000003,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 723.7512
+    },
+    "fit": {
+      "environment": 42.8,
+      "power_access": 100.0,
+      "water_access": 81.5,
+      "evidence_known": 16.7
+    },
+    "changes": [],
+    "requested_verdict": "conditional",
+    "requested_score": 42.8,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "osm-relation-11901694",
@@ -542,11 +573,10 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 42.8,
+    "rank_score": 56.8,
     "reasons": [
       "Some evidence still needs confirmation with the authority or utility",
-      "Not published, confirm with the land provider: area, price",
-      "Ranked on environmental score only (price not published)"
+      "Not published, confirm with the land provider: area, price"
     ],
     "verdict": "conditional",
     "score": 42.8,
@@ -579,7 +609,18 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
+    },
+    "fit": {
+      "environment": 42.8,
+      "power_access": 96.5,
+      "water_access": 85.0,
+      "evidence_known": 16.7
+    },
+    "changes": [],
+    "requested_verdict": "conditional",
+    "requested_score": 42.8,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "osm-relation-21227456",
@@ -692,11 +733,10 @@
       }
     },
     "group": "to_confirm",
-    "rank_score": 42.8,
+    "rank_score": 42.9,
     "reasons": [
       "Some evidence still needs confirmation with the authority or utility",
-      "Not published, confirm with the land provider: area, price",
-      "Ranked on environmental score only (price not published)"
+      "Not published, confirm with the land provider: area, price"
     ],
     "verdict": "conditional",
     "score": 42.8,
@@ -729,7 +769,18 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
+    },
+    "fit": {
+      "environment": 42.8,
+      "power_access": 44.0,
+      "water_access": 85.0,
+      "evidence_known": 0.0
+    },
+    "changes": [],
+    "requested_verdict": "conditional",
+    "requested_score": 42.8,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "osm-way-1465001209",
@@ -843,6 +894,7 @@
     "rank_score": null,
     "reasons": [
       "Groundwater is over-exploited: use bulk or treated water, not borewells",
+      "This district has no published resource limits, so the impact cannot be scored yet",
       "Some evidence still needs confirmation with the authority or utility",
       "Not published, confirm with the land provider: area, price"
     ],
@@ -877,7 +929,18 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
+    },
+    "fit": {
+      "environment": null,
+      "power_access": 96.0,
+      "water_access": 46.8,
+      "evidence_known": 16.7
+    },
+    "changes": [],
+    "requested_verdict": "unconfirmed",
+    "requested_score": null,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "demo-site-a",
@@ -974,13 +1037,14 @@
         "scope": null
       }
     },
-    "group": "excluded",
-    "rank_score": null,
+    "group": "needs_change",
+    "rank_score": 65.8,
     "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)"
     ],
-    "verdict": "reject",
-    "score": 9.9,
+    "verdict": "conditional",
+    "score": 40.3,
     "score_evidence": "simulated",
     "proposal": {
       "region_id": "tg-rangareddy",
@@ -988,10 +1052,10 @@
       "dc_type": "ai",
       "it_mw": 50.0,
       "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
       "reclaimed_share": 0.0,
       "campus_acres": 25.0,
       "start_year": 2027,
@@ -999,18 +1063,1325 @@
     },
     "footprint": {
       "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
       "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
       "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 90.0,
+      "water_access": 75.0,
+      "evidence_known": 83.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-budvel",
+    "name": "Budvel IT / Knowledge Park",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.343,
+    "lon": 78.391,
+    "land": {
+      "zoning": "it_ites",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.078,
+          "shrubland": 0.007,
+          "grassland": 0.179,
+          "cropland": 0.18,
+          "built-up": 0.515,
+          "bare / sparse": 0.041
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 3.0,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Bairagiguda Lake",
+      "stp_km": {
+        "value": 3.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 3.9,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shivrampally TS Transco Sub station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 60.4,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-budvel",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 90.5,
+      "water_access": 97.5,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-raviryala",
+    "name": "E-City / Raviryala Electronics Park",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.207,
+    "lon": 78.508,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.009,
+          "shrubland": 0.004,
+          "grassland": 0.399,
+          "cropland": 0.372,
+          "built-up": 0.143,
+          "bare / sparse": 0.073
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 6.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Kurmalguda Cheruvu",
+      "stp_km": {
+        "value": 19.3,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Sewage treatment for water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 2.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Fabcity Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 60.3,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-raviryala",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 99.5,
+      "water_access": 88.0,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "osm-way-236037100",
+    "name": "Katedan Industrial Area",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.3122181,
+    "lon": 78.4338181,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "unknown",
+      "listing": "lead",
+      "route": "to_confirm",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.017,
+          "shrubland": 0.001,
+          "grassland": 0.013,
+          "built-up": 0.968,
+          "bare / sparse": 0.001
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 0.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Noor Mohammed Cheruvu",
+      "stp_km": {
+        "value": 8.0,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 2.0,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shivrampally TS Transco Sub station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 59.5,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "osm-way-236037100",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 100.0,
+      "water_access": 100.0,
+      "evidence_known": 16.7
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-shamshabad",
+    "name": "Shamshabad Airport Tech Corridor",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.24,
+    "lon": 78.429,
+    "land": {
+      "zoning": "it_ites",
+      "ownership": "private",
+      "listing": "lead",
+      "route": "negotiate_owner",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.272,
+          "shrubland": 0.03,
+          "grassland": 0.107,
+          "cropland": 0.026,
+          "built-up": 0.465,
+          "bare / sparse": 0.1
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 6.4,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Umda Sagar",
+      "stp_km": {
+        "value": 12.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 5.2,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Shamshabad Substation",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 57.4,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-shamshabad",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 84.0,
+      "water_access": 89.0,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "osm-way-1357185941",
+    "name": "GMR Aerospace & Industrial Park",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.2403482,
+    "lon": 78.4558468,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "unknown",
+      "listing": "lead",
+      "route": "to_confirm",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "tree cover",
+        "shares": {
+          "tree cover": 0.337,
+          "shrubland": 0.059,
+          "grassland": 0.268,
+          "cropland": 0.016,
+          "built-up": 0.192,
+          "bare / sparse": 0.127
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 5.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Umda Sagar",
+      "stp_km": {
+        "value": 14.6,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 2.8,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 400.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Mamidapalli",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 56.8,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "osm-way-1357185941",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 96.0,
+      "water_access": 90.8,
+      "evidence_known": 16.7
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-chandanvelly",
+    "name": "Chandanvelly Industrial Park (TGIIC)",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.163,
+    "lon": 78.203,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "cropland",
+        "shares": {
+          "tree cover": 0.017,
+          "grassland": 0.04,
+          "cropland": 0.94,
+          "built-up": 0.004
+        },
+        "radius_m": 500,
+        "flag": "94% cropland within 500 m: confirm land-use conversion",
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 8.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Shabd Lake",
+      "stp_km": {
+        "value": 25.7,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 4.9,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Chegur Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 56.5,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Satellite land cover (2021): 94% cropland within 500 m: confirm land-use conversion",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-chandanvelly",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 85.5,
+      "water_access": 83.2,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-mirkhanpet",
+    "name": "Bharat Future City / Mirkhanpet Data City",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.105,
+    "lon": 78.525,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "grassland",
+        "shares": {
+          "tree cover": 0.102,
+          "shrubland": 0.066,
+          "grassland": 0.44,
+          "cropland": 0.345,
+          "built-up": 0.027,
+          "bare / sparse": 0.006,
+          "water": 0.014
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 14.4,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Ibrahimpatnam Cheruvu",
+      "stp_km": {
+        "value": 30.6,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Sewage treatment for water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 5.5,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 400.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Maheshwaram",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 54.0,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-mirkhanpet",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 82.5,
+      "water_access": 73.4,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
+  },
+  {
+    "site_id": "tg-maheshwaram",
+    "name": "Maheshwaram Hardware Park / EMC",
+    "region_id": "tg-rangareddy",
+    "district": "Rangareddy",
+    "lat": 17.136,
+    "lon": 78.434,
+    "land": {
+      "zoning": "industrial",
+      "ownership": "government",
+      "listing": "lead",
+      "route": "apply_allotment",
+      "area_acres": {
+        "value": null,
+        "unit": "acres",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "price_cr": {
+        "value": null,
+        "unit": "INR crore",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "land_cover": {
+        "dominant": "built-up",
+        "shares": {
+          "tree cover": 0.025,
+          "grassland": 0.124,
+          "cropland": 0.256,
+          "built-up": 0.581,
+          "bare / sparse": 0.013
+        },
+        "radius_m": 500,
+        "flag": null,
+        "evidence": "estimated",
+        "source_id": "ESA WorldCover 2021 v200"
+      }
+    },
+    "water": {
+      "groundwater": "safe",
+      "groundwater_stage_pct": {
+        "value": 66.48,
+        "unit": "%",
+        "evidence": "reported",
+        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
+        "scope": "district"
+      },
+      "reservoir_km": {
+        "value": 17.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "reservoir_name": "Kurmalguda Cheruvu",
+      "stp_km": {
+        "value": 23.5,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "stp_name": "Dr. Water",
+      "treated_surplus_mld": {
+        "value": null,
+        "unit": "MLD",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "bulk_supply": "to_confirm",
+      "water_stress": "Extremely High (>80%)"
+    },
+    "power": {
+      "substation_km": {
+        "value": 9.1,
+        "unit": "km",
+        "evidence": "estimated",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_kv": {
+        "value": 220.0,
+        "unit": "kV",
+        "evidence": "reported",
+        "source_id": "osm",
+        "scope": null
+      },
+      "substation_name": "Fabcity Sub Station",
+      "district_generation_mw": {
+        "value": null,
+        "unit": "MW",
+        "evidence": "unknown",
+        "source_id": null,
+        "scope": null
+      },
+      "connection": "likely",
+      "grid_factor": {
+        "value": 0.675,
+        "unit": "t CO2/MWh",
+        "evidence": "reported",
+        "source_id": null,
+        "scope": null
+      }
+    },
+    "group": "needs_change",
+    "rank_score": 49.5,
+    "reasons": [
+      "As you asked for it, the regional freshwater limit would be breached",
+      "It passes with this change: Switch cooling to Liquid (closed loop)",
+      "Not published, confirm with the land provider: area, price"
+    ],
+    "verdict": "conditional",
+    "score": 40.3,
+    "score_evidence": "simulated",
+    "proposal": {
+      "region_id": "tg-rangareddy",
+      "site_id": "tg-maheshwaram",
+      "dc_type": "ai",
+      "it_mw": 50.0,
+      "utilization": 0.8,
+      "cooling": "liquid",
+      "pue_annual": 1.15,
+      "pue_peak": 1.25,
+      "wue": 0.1,
+      "reclaimed_share": 0.0,
+      "campus_acres": 25.0,
+      "start_year": 2027,
+      "phases": 1
+    },
+    "footprint": {
+      "it_mwh": 350400.0,
+      "facility_mwh": 402959.99999999994,
+      "peak_mw": 62.5,
+      "carbon_t": 271998.0,
+      "site_water_m3": 35040.0,
+      "site_water_mld": 0.096,
+      "freshwater_mld": 0.096,
+      "reclaimed_mld": 0.0,
+      "generation_water_m3": 967103.9999999998,
+      "generation_water_mld": 2.6495999999999995,
+      "campus_ha": 10.11715,
+      "generation_land_ha_year": 616.5287999999998
+    },
+    "fit": {
+      "environment": 40.3,
+      "power_access": 64.5,
+      "water_access": 69.3,
+      "evidence_known": 33.3
+    },
+    "changes": [
+      "Switch cooling to Liquid (closed loop)"
+    ],
+    "requested_verdict": "reject",
+    "requested_score": 9.9,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "demo-site-c",
@@ -1143,7 +2514,18 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
+    },
+    "fit": {
+      "environment": null,
+      "power_access": 28.0,
+      "water_access": 85.0,
+      "evidence_known": 83.3
+    },
+    "changes": [],
+    "requested_verdict": "reject",
+    "requested_score": 0.0,
+    "in_region": true,
+    "distance_km": null
   },
   {
     "site_id": "demo-site-d",
@@ -1276,1179 +2658,17 @@
       "generation_water_mld": 3.1104000000000003,
       "campus_ha": 10.11715,
       "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-chandanvelly",
-    "name": "Chandanvelly Industrial Park (TGIIC)",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.163,
-    "lon": 78.203,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "government",
-      "listing": "lead",
-      "route": "apply_allotment",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "cropland",
-        "shares": {
-          "tree cover": 0.017,
-          "grassland": 0.04,
-          "cropland": 0.94,
-          "built-up": 0.004
-        },
-        "radius_m": 500,
-        "flag": "94% cropland within 500 m: confirm land-use conversion",
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
     },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 8.7,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Shabd Lake",
-      "stp_km": {
-        "value": 25.7,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
+    "fit": {
+      "environment": null,
+      "power_access": 65.0,
+      "water_access": 42.5,
+      "evidence_known": 66.7
     },
-    "power": {
-      "substation_km": {
-        "value": 4.9,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Chegur Sub Station",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-chandanvelly",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-mirkhanpet",
-    "name": "Bharat Future City / Mirkhanpet Data City",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.105,
-    "lon": 78.525,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "government",
-      "listing": "lead",
-      "route": "apply_allotment",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "grassland",
-        "shares": {
-          "tree cover": 0.102,
-          "shrubland": 0.066,
-          "grassland": 0.44,
-          "cropland": 0.345,
-          "built-up": 0.027,
-          "bare / sparse": 0.006,
-          "water": 0.014
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 14.4,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Ibrahimpatnam Cheruvu",
-      "stp_km": {
-        "value": 30.6,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Sewage treatment for water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 5.5,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 400.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Maheshwaram",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-mirkhanpet",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-raviryala",
-    "name": "E-City / Raviryala Electronics Park",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.207,
-    "lon": 78.508,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "government",
-      "listing": "lead",
-      "route": "apply_allotment",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "grassland",
-        "shares": {
-          "tree cover": 0.009,
-          "shrubland": 0.004,
-          "grassland": 0.399,
-          "cropland": 0.372,
-          "built-up": 0.143,
-          "bare / sparse": 0.073
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 6.8,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Kurmalguda Cheruvu",
-      "stp_km": {
-        "value": 19.3,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Sewage treatment for water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 2.1,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Fabcity Sub Station",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-raviryala",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-shamshabad",
-    "name": "Shamshabad Airport Tech Corridor",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.24,
-    "lon": 78.429,
-    "land": {
-      "zoning": "it_ites",
-      "ownership": "private",
-      "listing": "lead",
-      "route": "negotiate_owner",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "built-up",
-        "shares": {
-          "tree cover": 0.272,
-          "shrubland": 0.03,
-          "grassland": 0.107,
-          "cropland": 0.026,
-          "built-up": 0.465,
-          "bare / sparse": 0.1
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 6.4,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Umda Sagar",
-      "stp_km": {
-        "value": 12.8,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 5.2,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Shamshabad Substation",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-shamshabad",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-maheshwaram",
-    "name": "Maheshwaram Hardware Park / EMC",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.136,
-    "lon": 78.434,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "government",
-      "listing": "lead",
-      "route": "apply_allotment",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "built-up",
-        "shares": {
-          "tree cover": 0.025,
-          "grassland": 0.124,
-          "cropland": 0.256,
-          "built-up": 0.581,
-          "bare / sparse": 0.013
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 17.1,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Kurmalguda Cheruvu",
-      "stp_km": {
-        "value": 23.5,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 9.1,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Fabcity Sub Station",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-maheshwaram",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "tg-budvel",
-    "name": "Budvel IT / Knowledge Park",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.343,
-    "lon": 78.391,
-    "land": {
-      "zoning": "it_ites",
-      "ownership": "government",
-      "listing": "lead",
-      "route": "apply_allotment",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "built-up",
-        "shares": {
-          "tree cover": 0.078,
-          "shrubland": 0.007,
-          "grassland": 0.179,
-          "cropland": 0.18,
-          "built-up": 0.515,
-          "bare / sparse": 0.041
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 3.0,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Bairagiguda Lake",
-      "stp_km": {
-        "value": 3.1,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 3.9,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Shivrampally TS Transco Sub station",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "tg-budvel",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "osm-way-236037100",
-    "name": "Katedan Industrial Area",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.3122181,
-    "lon": 78.4338181,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "unknown",
-      "listing": "lead",
-      "route": "to_confirm",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "built-up",
-        "shares": {
-          "tree cover": 0.017,
-          "shrubland": 0.001,
-          "grassland": 0.013,
-          "built-up": 0.968,
-          "bare / sparse": 0.001
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 0.8,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Noor Mohammed Cheruvu",
-      "stp_km": {
-        "value": 8.0,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 2.0,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 220.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Shivrampally TS Transco Sub station",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "osm-way-236037100",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
-  },
-  {
-    "site_id": "osm-way-1357185941",
-    "name": "GMR Aerospace & Industrial Park",
-    "region_id": "tg-rangareddy",
-    "district": "Rangareddy",
-    "lat": 17.2403482,
-    "lon": 78.4558468,
-    "land": {
-      "zoning": "industrial",
-      "ownership": "unknown",
-      "listing": "lead",
-      "route": "to_confirm",
-      "area_acres": {
-        "value": null,
-        "unit": "acres",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "price_cr": {
-        "value": null,
-        "unit": "INR crore",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "land_cover": {
-        "dominant": "tree cover",
-        "shares": {
-          "tree cover": 0.337,
-          "shrubland": 0.059,
-          "grassland": 0.268,
-          "cropland": 0.016,
-          "built-up": 0.192,
-          "bare / sparse": 0.127
-        },
-        "radius_m": 500,
-        "flag": null,
-        "evidence": "estimated",
-        "source_id": "ESA WorldCover 2021 v200"
-      }
-    },
-    "water": {
-      "groundwater": "safe",
-      "groundwater_stage_pct": {
-        "value": 66.48,
-        "unit": "%",
-        "evidence": "reported",
-        "source_id": "https://cgwb.gov.in/cgwbpnm/publication-detail/1541",
-        "scope": "district"
-      },
-      "reservoir_km": {
-        "value": 5.7,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "reservoir_name": "Umda Sagar",
-      "stp_km": {
-        "value": 14.6,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "stp_name": "Dr. Water",
-      "treated_surplus_mld": {
-        "value": null,
-        "unit": "MLD",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "bulk_supply": "to_confirm",
-      "water_stress": "Extremely High (>80%)"
-    },
-    "power": {
-      "substation_km": {
-        "value": 2.8,
-        "unit": "km",
-        "evidence": "estimated",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_kv": {
-        "value": 400.0,
-        "unit": "kV",
-        "evidence": "reported",
-        "source_id": "osm",
-        "scope": null
-      },
-      "substation_name": "Mamidapalli",
-      "district_generation_mw": {
-        "value": null,
-        "unit": "MW",
-        "evidence": "unknown",
-        "source_id": null,
-        "scope": null
-      },
-      "connection": "likely",
-      "grid_factor": {
-        "value": 0.675,
-        "unit": "t CO2/MWh",
-        "evidence": "reported",
-        "source_id": null,
-        "scope": null
-      }
-    },
-    "group": "excluded",
-    "rank_score": null,
-    "reasons": [
-      "Regional freshwater limit would be breached (the authority simulator can suggest fixes)"
-    ],
-    "verdict": "reject",
-    "score": 9.9,
-    "score_evidence": "simulated",
-    "proposal": {
-      "region_id": "tg-rangareddy",
-      "site_id": "osm-way-1357185941",
-      "dc_type": "ai",
-      "it_mw": 50.0,
-      "utilization": 0.8,
-      "cooling": "hybrid",
-      "pue_annual": 1.35,
-      "pue_peak": 1.45,
-      "wue": 0.8,
-      "reclaimed_share": 0.0,
-      "campus_acres": 25.0,
-      "start_year": 2027,
-      "phases": 1
-    },
-    "footprint": {
-      "it_mwh": 350400.0,
-      "facility_mwh": 473040.00000000006,
-      "peak_mw": 72.5,
-      "carbon_t": 319302.00000000006,
-      "site_water_m3": 280320.0,
-      "site_water_mld": 0.768,
-      "freshwater_mld": 0.768,
-      "reclaimed_mld": 0.0,
-      "generation_water_m3": 1135296.0,
-      "generation_water_mld": 3.1104000000000003,
-      "campus_ha": 10.11715,
-      "generation_land_ha_year": 723.7512
-    }
+    "changes": [],
+    "requested_verdict": "reject",
+    "requested_score": 88.1,
+    "in_region": true,
+    "distance_km": null
   }
 ]

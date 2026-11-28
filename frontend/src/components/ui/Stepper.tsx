@@ -29,7 +29,7 @@ export function Stepper({ steps, activeStep, onStepClick, orientation = "horizon
             }`} aria-hidden="true">
               {complete ? "✓" : index + 1}
             </span>
-            <span className="min-w-0 text-left">
+            <span className="min-w-0 bg-white pr-2 text-left">
               <span className={`block text-sm font-medium ${current ? "text-brand" : "text-ink"}`}>{step.label}</span>
               {step.description && <span className="mt-0.5 block text-xs text-muted">{step.description}</span>}
             </span>

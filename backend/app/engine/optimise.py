@@ -43,7 +43,8 @@ def _fresh(checks) -> float:
     return c.pressure_after if c and c.pressure_after is not None else 9.9
 
 
-def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: str | None = None) -> list[FixOption]:
+def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: str | None = None,
+             allow_move: bool = True) -> list[FixOption]:
     cache: dict[str, dict] = {}
 
     def region(rid):
@@ -52,7 +53,9 @@ def optimise(base: Proposal, limit: int = 3, region_of=get_region, land_route: s
         return cache[rid]
 
     coolings = [base.cooling] + [c for c in COOLING_PRESETS if c != base.cooling]
-    regions = [base.region_id] + [r["id"] for r in list_regions() if r["id"] != base.region_id][:3]
+    regions = [base.region_id]
+    if allow_move:
+        regions += [r["id"] for r in list_regions() if r["id"] != base.region_id][:3]
     best_per_kind: dict[tuple, tuple] = {}
     for cooling, share, cap, phases, region_id in itertools.product(
             coolings, OPT_RECLAIMED_SHARES, OPT_CAPACITY_FACTORS, OPT_PHASES, regions):

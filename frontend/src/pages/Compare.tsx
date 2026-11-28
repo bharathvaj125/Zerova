@@ -25,6 +25,7 @@ const GW_LABEL: Record<SiteVerification["water"]["groundwater"], string> = {
 const GROUP_STYLE: Record<SiteVerification["group"], string> = {
   viable: "bg-green-100 text-green-800",
   to_confirm: "bg-amber-100 text-amber-800",
+  needs_change: "bg-orange-100 text-orange-800",
   excluded: "bg-red-100 text-red-800",
 };
 
@@ -134,7 +135,7 @@ export default function Compare() {
                     <option value="">— None —</option>
                     {sites.map((s) => (
                       <option key={s.site_id} value={s.site_id}>
-                        {s.name} ({s.district}) · {s.group.replace("_", " ")}
+                        {s.name} ({s.district}) · {s.group.replaceAll("_", " ")}
                       </option>
                     ))}
                   </select>
@@ -152,13 +153,13 @@ export default function Compare() {
                     <div className="flex items-start justify-between gap-2 border-b border-black/10 pb-3">
                       <div>
                         <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${GROUP_STYLE[s.group]}`}>
-                          {s.group.replace("_", " ")}
+                          {s.group.replaceAll("_", " ")}
                         </span>
                         <h2 className="mt-1 text-lg font-bold text-ink">{s.name}</h2>
                         <p className="text-xs text-muted">{s.district} · {s.region_id}</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-[11px] text-muted">Rank score</span>
+                        <span className="text-[11px] text-muted">Site fit</span>
                         <p className="text-lg font-bold text-brand">
                           {s.rank_score !== null ? s.rank_score.toFixed(1) : "Unknown"}
                         </p>

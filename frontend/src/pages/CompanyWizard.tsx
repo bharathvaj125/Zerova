@@ -29,10 +29,24 @@ const STEPS = [
   { label: "Review" },
 ];
 
-const TENURE_OPTIONS: ChoiceOption<"buy" | "lease">[] = [
+const TENURE_OPTIONS: ChoiceOption<"buy" | "lease" | "either">[] = [
   { value: "buy", label: "Buy", description: "Purchase the site" },
   { value: "lease", label: "Lease", description: "Lease the site" },
+  { value: "either", label: "Buy or lease", description: "Open to both" },
 ];
+
+const TENURE_LABELS: Record<"buy" | "lease" | "either", string> = { buy: "Buy", lease: "Lease", either: "Buy or lease" };
+
+/** Choosing this searches every district and ranks the best sites anywhere in the state. */
+const ANY_REGION = "all";
+const LATEST_DATE = "2055-12-31"; // the end of the impact timeline
+
+/** Today's date as the visitor's calendar shows it (not UTC). */
+function today(): string {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 
 const WATER_OPTIONS: ChoiceOption<NonNullable<Requirements["water_source"]>>[] = [
   { value: "any", label: "No preference", description: "Consider any source" },
@@ -73,12 +87,12 @@ function ChoiceGroup<Value extends string>({
   options: ChoiceOption<Value>[];
   onChange: (value: Value) => void;
   error?: string;
-  columns?: 2 | 4;
+  columns?: 2 | 3 | 4;
 }) {
   return (
     <fieldset>
       <legend className="text-sm font-semibold text-ink">{legend}</legend>
-      <div className={`mt-3 grid gap-2 ${columns === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2"}`}>
+      <div className={`mt-3 grid gap-2 ${columns === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {options.map((option) => (
           <label
             key={option.value}
@@ -106,15 +120,17 @@ function ChoiceGroup<Value extends string>({
 
 function validateStep(step: number, requirements: Requirements, availabilityDate: string): Record<string, string> {
   const errors: Record<string, string> = {};
-  if (step === 0 && !requirements.region) errors.region = "Choose a region or district to continue.";
+  if (step === 0 && !requirements.region) errors.region = "Choose a district, or search all of Telangana.";
   if (step === 1) {
     if (!requirements.min_acres || requirements.min_acres <= 0) errors.min_acres = "Enter a land area greater than zero acres.";
     if (!requirements.max_price_cr || requirements.max_price_cr <= 0) errors.max_price_cr = "Enter a budget greater than zero.";
-    if (!requirements.tenure) errors.tenure = "Choose whether you want to buy or lease.";
+    if (!requirements.tenure) errors.tenure = "Choose buy, lease, or both.";
   }
   if (step === 2) {
     if (!requirements.it_mw || requirements.it_mw <= 0) errors.it_mw = "Enter a power capacity greater than zero MW.";
     if (!availabilityDate) errors.availabilityDate = "Choose when the site needs to be available.";
+    else if (availabilityDate < today()) errors.availabilityDate = "That date has passed. Choose today or a later date.";
+    else if (availabilityDate > LATEST_DATE) errors.availabilityDate = "Choose a date up to 2055.";
   }
   if (step === 3) {
     if (!requirements.water_mld || requirements.water_mld <= 0) errors.water_mld = "Enter a water requirement greater than zero MLD.";
@@ -134,10 +150,13 @@ function formatNumber(value: number | null | undefined, unit: string) {
 export default function CompanyWizard() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
-  const [requirements, setRequirements] = useState<Requirements>(() => loadRequirements() ?? {});
+  const [requirements, setRequirements] = useState<Requirements>(() => {
+    const saved = loadRequirements();
+    return saved ? { ...saved, region: saved.region ?? ANY_REGION } : {};
+  });
   const [availabilityDate, setAvailabilityDate] = useState(() => {
-    const year = loadRequirements()?.start_year;
-    return year ? `${year}-01-01` : "";
+    const saved = loadRequirements()?.available_from ?? "";
+    return saved >= today() ? saved : "";
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { data: rawRegions, error: regionLoadError, loading: regionsLoading } = useApi(() => api.regions());
@@ -171,8 +190,23 @@ export default function CompanyWizard() {
       return;
     }
 
+    // every earlier step is checked again, so a saved or edited value cannot slip through
+    for (let earlier = 0; earlier < STEPS.length - 1; earlier += 1) {
+      const problems = validateStep(earlier, requirements, availabilityDate);
+      if (Object.keys(problems).length > 0) {
+        setStep(earlier);
+        setErrors(problems);
+        return;
+      }
+    }
+
     const year = Number(availabilityDate.slice(0, 4));
-    const submitted: Requirements = { ...requirements, start_year: Math.min(2055, Math.max(2026, year)) };
+    const submitted: Requirements = {
+      ...requirements,
+      region: requirements.region === ANY_REGION ? null : requirements.region,
+      start_year: Math.min(2055, Math.max(2026, year)),
+      available_from: availabilityDate,
+    };
     saveRequirements(submitted);
     navigate("/recommendations", { state: submitted });
   };
@@ -246,7 +280,7 @@ export default function CompanyWizard() {
               {step === 0 && (
                 <div className="max-w-xl">
                   <label htmlFor="region" className="block text-sm font-semibold text-ink">Region or district</label>
-                  <p className="mt-1 text-sm text-muted">Choose the area where you are considering development.</p>
+                  <p className="mt-1 text-sm text-muted">Choose a district, or search the whole state. If a district has no suitable listed site, the nearest alternatives are suggested.</p>
                   <select
                     id="region"
                     value={requirements.region ?? ""}
@@ -257,6 +291,7 @@ export default function CompanyWizard() {
                     disabled={regionsLoading || Boolean(regionLoadError)}
                   >
                     <option value="">{regionsLoading ? "Loading regions…" : "Select a region or district"}</option>
+                    {!regionsLoading && <option value={ANY_REGION}>All of Telangana (suggest the best)</option>}
                     {regions.map((region) => (
                       <option key={region.id} value={region.id}>
                         {region.district}{region.pilot ? " · Pilot area" : ""}{region.name && region.name !== region.district ? ` · ${region.name}` : ""}
@@ -286,10 +321,11 @@ export default function CompanyWizard() {
                   <ChoiceGroup
                     name="tenure"
                     legend="Land preference"
-                    value={requirements.tenure === "buy" || requirements.tenure === "lease" ? requirements.tenure : undefined}
+                    value={requirements.tenure}
                     options={TENURE_OPTIONS}
                     onChange={(value) => updateRequirement("tenure", value)}
                     error={errors.tenure}
+                    columns={3}
                   />
                 </div>
               )}
@@ -297,15 +333,15 @@ export default function CompanyWizard() {
               {step === 2 && (
                 <div className="grid max-w-2xl gap-5 md:grid-cols-2">
                   <div>
-                    <label htmlFor="power-capacity" className="block text-sm font-semibold text-ink">Required power capacity <span className="font-normal text-muted">(MW)</span></label>
+                    <label htmlFor="power-capacity" className="block text-sm font-semibold text-ink">Required IT load <span className="font-normal text-muted">(MW)</span></label>
                     <input id="power-capacity" type="number" min="0.1" step="0.1" inputMode="decimal" value={requirements.it_mw ?? ""} onChange={(event) => updateRequirement("it_mw", event.target.value ? Number(event.target.value) : undefined)} className={INPUT_CLASS} aria-invalid={Boolean(errors.it_mw)} aria-describedby={errors.it_mw ? "power-error" : undefined} />
                     {errors.it_mw && <p id="power-error" className={ERROR_CLASS} role="alert">{errors.it_mw}</p>}
                   </div>
                   <div>
                     <label htmlFor="availability-date" className="block text-sm font-semibold text-ink">Required availability date</label>
-                    <input id="availability-date" type="date" value={availabilityDate} onChange={(event) => { setAvailabilityDate(event.target.value); setErrors({}); }} className={INPUT_CLASS} aria-invalid={Boolean(errors.availabilityDate)} aria-describedby={errors.availabilityDate ? "availability-error" : "availability-hint"} />
+                    <input id="availability-date" type="date" min={today()} max={LATEST_DATE} value={availabilityDate} onChange={(event) => { setAvailabilityDate(event.target.value); setErrors({}); }} className={INPUT_CLASS} aria-invalid={Boolean(errors.availabilityDate)} aria-describedby={errors.availabilityDate ? "availability-error" : "availability-hint"} />
                     {errors.availabilityDate && <p id="availability-error" className={ERROR_CLASS} role="alert">{errors.availabilityDate}</p>}
-                    <p id="availability-hint" className="mt-1.5 text-xs leading-5 text-muted">The year is used as the project start year in the impact timeline.</p>
+                    <p id="availability-hint" className="mt-1.5 text-xs leading-5 text-muted">Today or later. The year becomes the project start year in the impact timeline.</p>
                   </div>
                 </div>
               )}
@@ -355,17 +391,17 @@ export default function CompanyWizard() {
               {step === 5 && (
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Chip>{selectedRegion?.district ?? "Region not selected"}</Chip>
+                    <Chip>{selectedRegion?.district ?? (requirements.region === ANY_REGION ? "All of Telangana" : "Region not selected")}</Chip>
                     {selectedRegion?.pilot && <Chip>Pilot area</Chip>}
                   </div>
                   <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
                     <ReviewSection title="Region" onEdit={() => goToStep(0)}>
-                      <ReviewRow label="Region / district" value={selectedRegion ? `${selectedRegion.district}${selectedRegion.name && selectedRegion.name !== selectedRegion.district ? ` · ${selectedRegion.name}` : ""}` : "Not provided"} />
+                      <ReviewRow label="Region / district" value={selectedRegion ? `${selectedRegion.district}${selectedRegion.name && selectedRegion.name !== selectedRegion.district ? ` · ${selectedRegion.name}` : ""}` : requirements.region === ANY_REGION ? "All of Telangana" : "Not provided"} />
                     </ReviewSection>
                     <ReviewSection title="Land" onEdit={() => goToStep(1)}>
                       <ReviewRow label="Required area" value={formatNumber(requirements.min_acres, "acres")} />
                       <ReviewRow label="Budget" value={formatNumber(requirements.max_price_cr, "INR crore")} />
-                      <ReviewRow label="Preference" value={requirements.tenure === "buy" ? "Buy" : requirements.tenure === "lease" ? "Lease" : "Not provided"} />
+                      <ReviewRow label="Preference" value={requirements.tenure ? TENURE_LABELS[requirements.tenure] : "Not provided"} />
                     </ReviewSection>
                     <ReviewSection title="Power" onEdit={() => goToStep(2)}>
                       <ReviewRow label="Capacity" value={formatNumber(requirements.it_mw, "MW")} />
@@ -380,7 +416,7 @@ export default function CompanyWizard() {
                       <ReviewRow label="Cooling" value={COOLING_OPTIONS.find((option) => option.value === requirements.cooling)?.label ?? "Not provided"} />
                     </ReviewSection>
                   </div>
-                  <p className="text-xs leading-5 text-muted">Recommendations use these requirements. The availability year becomes the project start year. Buy or lease is shown as a note, because no source publishes those terms.</p>
+                  <p className="text-xs leading-5 text-muted">Recommendations use these requirements. The availability year becomes the project start year. No source publishes buy or lease terms, so confirm them with the land provider.</p>
                 </div>
               )}
             </motion.section>

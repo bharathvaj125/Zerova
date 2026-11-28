@@ -13,10 +13,21 @@ const GROUPS: {
   description: string;
   status: Status;
 }[] = [
-  { id: "viable", title: "Viable", description: "Sites the recommendation service marked as meeting the selected requirements.", status: "ok" },
-  { id: "to_confirm", title: "To Confirm", description: "Sites with land, water, power, or other evidence that still needs verification.", status: "warning" },
-  { id: "excluded", title: "Excluded", description: "Sites the recommendation service marked as not meeting the selected requirements.", status: "breach" },
+  { id: "viable", title: "Ready to apply", description: "Meets every requirement that can be checked.", status: "ok" },
+  { id: "to_confirm", title: "To confirm", description: "Usable, but some land, water or power evidence still has to be confirmed.", status: "warning" },
+  { id: "needs_change", title: "Works with a design change", description: "Over a resource limit as requested. The change shown on each card makes it pass.", status: "warning" },
+  { id: "excluded", title: "Not suitable", description: "Zoning, area, budget or a resource limit rules these out.", status: "breach" },
 ];
+
+const GROUP_LABELS: Record<SiteVerification["group"], string> = {
+  viable: "Ready to apply",
+  to_confirm: "To confirm",
+  needs_change: "Needs a change",
+  excluded: "Not suitable",
+};
+
+/** Sites in other districts shown when the company picked one district. */
+const ELSEWHERE_SHOWN = 4;
 
 const LAND_ROUTE_LABELS: Record<SiteVerification["land"]["route"], string> = {
   apply_allotment: "Apply for allotment",
@@ -57,7 +68,7 @@ export default function Recommendations() {
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-brand">Company workspace</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Recommended sites</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Review candidate locations, verification needs, and the evidence available for each site.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Every listed site is checked for land, water and power against your requirements, then ranked.</p>
         </div>
         {USE_MOCK && <Chip>Demo recommendations</Chip>}
       </header>
@@ -80,71 +91,168 @@ export default function Recommendations() {
         </Card>
       )}
 
-      {data && !loading && (
-        <div className="space-y-9">
-          <p className="text-sm text-muted">Sites are grouped and ordered as returned by the recommendation service. Numbers below include their source evidence labels.</p>
-          {GROUPS.map((group) => {
-            const sites = data.filter((site) => site.group === group.id);
-            return (
-              <section key={group.id} aria-labelledby={`group-${group.id}`}>
-                <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">
-                  <h2 id={`group-${group.id}`} className="text-xl font-semibold text-ink">{group.title}</h2>
-                  <StatusBadge status={group.status} />
-                  <p className="basis-full text-sm text-muted sm:basis-auto">{group.description}</p>
-                </div>
-                {sites.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-6 text-sm text-muted">No sites were returned in this group.</p>
-                ) : (
-                  <div className="grid gap-4 xl:grid-cols-2">
-                    <AnimatePresence initial={false}>
-                      {sites.map((site, index) => (
-                        <motion.div key={site.site_id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.2) }}>
-                          <SiteCard site={site} groupStatus={group.status} isFirstListed={index === 0} />
-                        </motion.div>
-                      ))}
-                    </AnimatePresence>
-                  </div>
-                )}
-              </section>
-            );
-          })}
-        </div>
-      )}
+      {data && !loading && <Results sites={data} pickedDistrict={Boolean(requirements.region)} />}
     </div>
   );
 }
 
-function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification; groupStatus: Status; isFirstListed: boolean }) {
+function Results({ sites, pickedDistrict }: { sites: SiteVerification[]; pickedDistrict: boolean }) {
+  const local = sites.filter((site) => site.in_region !== false);
+  const elsewhere = sites.filter((site) => site.in_region === false && site.group !== "excluded").slice(0, ELSEWHERE_SHOWN);
+  const localUsable = local.filter((site) => site.group !== "excluded");
+  const best = localUsable[0] ?? elsewhere[0];
+
+  return (
+    <div className="space-y-9">
+      {pickedDistrict && localUsable.length === 0 && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+          {local.length === 0
+            ? "We hold no listed industrial site in your chosen district."
+            : "No listed site in your chosen district meets these requirements."}{" "}
+          The nearest and best alternatives from other districts are shown below.
+        </p>
+      )}
+
+      {best ? <BestMatch site={best} /> : (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="status">
+          No listed site meets these requirements. Try a smaller area, a higher budget or a smaller IT load.
+        </p>
+      )}
+
+      {GROUPS.filter((group) => group.id !== "excluded").map((group) => {
+        const matching = local.filter((site) => site.group === group.id);
+        if (matching.length === 0) return null;
+        return (
+          <section key={group.id} aria-labelledby={`group-${group.id}`}>
+            <GroupHeading id={`group-${group.id}`} title={`${group.title} (${matching.length})`} status={group.status} description={group.description} />
+            <CardGrid sites={matching} />
+          </section>
+        );
+      })}
+
+      {pickedDistrict && elsewhere.length > 0 && (
+        <section aria-labelledby="group-elsewhere">
+          <GroupHeading id="group-elsewhere" title="Other districts to consider" status="unknown" description="The best sites outside your chosen district, with their distance from its centre." />
+          <CardGrid sites={elsewhere} />
+        </section>
+      )}
+
+      <NotSuitable sites={local.filter((site) => site.group === "excluded")} />
+    </div>
+  );
+}
+
+function GroupHeading({ id, title, status, description }: { id: string; title: string; status: Status; description: string }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">
+      <h2 id={id} className="text-xl font-semibold text-ink">{title}</h2>
+      {status !== "unknown" && <StatusBadge status={status} />}
+      <p className="basis-full text-sm text-muted sm:basis-auto">{description}</p>
+    </div>
+  );
+}
+
+function CardGrid({ sites }: { sites: SiteVerification[] }) {
+  return (
+    <div className="grid items-start gap-4 xl:grid-cols-2">
+      <AnimatePresence initial={false}>
+        {sites.map((site, index) => (
+          <motion.div key={site.site_id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.2) }}>
+            <SiteCard site={site} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function BestMatch({ site }: { site: SiteVerification }) {
+  return (
+    <section aria-label="Best match" className="rounded-xl border border-brand/30 bg-brand-light px-4 py-4 sm:px-5">
+      <p className="text-xs font-bold uppercase tracking-wider text-brand">Best match</p>
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h2 className="text-lg font-semibold text-ink">{site.name}</h2>
+        <span className="text-sm text-muted">{site.district}</span>
+        <Chip>{GROUP_LABELS[site.group]}</Chip>
+      </div>
+      <p className="mt-1.5 text-sm leading-6 text-ink">
+        {site.score === null ? "Impact not scored yet" : `Impact score ${Math.round(site.score)} of 100`}
+        {site.rank_score !== null ? ` · site fit ${Math.round(site.rank_score)} of 100` : ""}
+        {site.changes && site.changes.length > 0 ? ` · change needed: ${site.changes.join("; ")}` : ""}
+      </p>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <a href={`#site-${site.site_id}`} className="font-semibold text-brand hover:underline">See the full checks</a>
+        <Link to={`/map?site=${site.site_id}`} className="font-semibold text-brand hover:underline">Show it on the 3D map</Link>
+        <Link to={`/authority?site=${site.site_id}`} className="font-semibold text-brand hover:underline">Preview the building in 3D</Link>
+      </div>
+    </section>
+  );
+}
+
+function NotSuitable({ sites }: { sites: SiteVerification[] }) {
+  if (sites.length === 0) return null;
+  return (
+    <details className="rounded-xl border border-slate-200 bg-white p-4">
+      <summary className="cursor-pointer text-sm font-semibold text-ink">Not suitable ({sites.length}): see why</summary>
+      <ul className="mt-3 divide-y divide-slate-100">
+        {sites.map((site) => (
+          <li key={site.site_id} className="py-2.5 text-sm">
+            <p className="font-medium text-ink">{site.name} <span className="font-normal text-muted">· {site.district}</span></p>
+            <p className="mt-0.5 text-muted">{site.reasons.filter(Boolean).join(". ")}</p>
+            <Link to={`/map?site=${site.site_id}`} className="text-xs font-semibold text-brand hover:underline">Show on the 3D map</Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function SiteCard({ site }: { site: SiteVerification }) {
   const knownVerificationNeeds = getVerificationNeeds(site);
   const displayReasons = site.reasons.filter(Boolean);
   const landDescription = `${LAND_OWNERSHIP_LABELS[site.land.ownership]} · ${LAND_ROUTE_LABELS[site.land.route]}`;
 
   return (
-    <Card title={site.name || "Unnamed site"} className="h-full" actions={
+    <div id={`site-${site.site_id}`} className="scroll-mt-24">
+    <Card title={site.name || "Unnamed site"} actions={
       <div className="flex flex-wrap justify-end gap-2">
-        <StatusBadge status={groupStatus} />
         {(site.group !== "excluded" || site.verdict === "reject") && (
           <span title="Preliminary engine screening, not an authority decision"><VerdictBadge verdict={site.verdict} /></span>
         )}
       </div>
     }>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-        <p className="text-sm text-muted">{site.district || "District not provided"}</p>
-        {isFirstListed && site.group !== "excluded" && <Chip>First listed in group</Chip>}
+        <p className="text-sm text-muted">
+          {site.district || "District not provided"}
+          {site.in_region === false && site.distance_km != null ? ` · ${Math.round(site.distance_km)} km from your district` : ""}
+        </p>
+        <Chip>{GROUP_LABELS[site.group]}</Chip>
       </div>
+      {site.changes && site.changes.length > 0 && (
+        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3">
+          <p className="text-sm font-semibold text-ink">Change needed: {site.changes.join("; ")}</p>
+          <p className="mt-1 text-xs leading-5 text-amber-900">
+            As you asked for it, the result is {site.requested_score == null ? "not scored" : `${Math.round(site.requested_score)} of 100`} (reject).
+            The figures below are for the changed design, and Send to Authority sends that design.
+          </p>
+        </div>
+      )}
       {site.group !== "excluded" && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-100 py-3 text-sm">
-          <span className="flex items-center gap-2">
-            <span className="text-muted">Impact score</span>
-            <span className="font-semibold tabular-nums text-ink">{site.score === null ? "Unknown" : `${Math.round(site.score)} / 100`}</span>
-            <EvidenceBadge evidence={site.score_evidence} />
-          </span>
-          {site.rank_score !== null && (
+        <div className="border-b border-slate-100 py-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <span className="flex items-center gap-2">
-              <span className="text-muted">Rank score</span>
-              <span className="font-semibold tabular-nums text-ink">{site.rank_score.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span>
+              <span className="text-muted">Impact score</span>
+              <span className="font-semibold tabular-nums text-ink">{site.score === null ? "Unknown" : `${Math.round(site.score)} / 100`}</span>
+              <EvidenceBadge evidence={site.score_evidence} />
             </span>
-          )}
+            {site.rank_score !== null && (
+              <span className="flex items-center gap-2">
+                <span className="text-muted">Site fit</span>
+                <span className="font-semibold tabular-nums text-ink">{Math.round(site.rank_score)} / 100</span>
+              </span>
+            )}
+          </div>
+          <FitBreakdown site={site} />
         </div>
       )}
       <p className="mt-3 text-xs text-muted">Screening results are preliminary engine checks for your facility on this site. Only the authority can approve or reject.</p>
@@ -208,6 +316,38 @@ function SiteCard({ site, groupStatus, isFirstListed }: { site: SiteVerification
 
       <SendToAuthority site={site} />
     </Card>
+    </div>
+  );
+}
+
+const FIT_PARTS: { key: "environment" | "power_access" | "water_access" | "evidence_known"; label: string; weight: string; hint: string }[] = [
+  { key: "environment", label: "Resource impact", weight: "40%", hint: "The impact score of your facility here" },
+  { key: "power_access", label: "Power access", weight: "20%", hint: "Distance to the nearest substation" },
+  { key: "water_access", label: "Water access", weight: "20%", hint: "Distance to water and the groundwater category" },
+  { key: "evidence_known", label: "Evidence published", weight: "20%", hint: "How much about the land, water and power is published and confirmed" },
+];
+
+/** Why a site is ranked where it is. Weights are assumed and shown so the company can judge them. */
+function FitBreakdown({ site }: { site: SiteVerification }) {
+  const fit = site.fit;
+  if (!fit) return null;
+  return (
+    <div className="mt-3 grid gap-x-5 gap-y-2 sm:grid-cols-2">
+      {FIT_PARTS.map(({ key, label, weight, hint }) => {
+        const value = fit[key];
+        return (
+          <div key={key} title={hint}>
+            <div className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="text-muted">{label} <span className="text-[10px]">({weight})</span></span>
+              <span className="font-semibold tabular-nums text-ink">{value === null ? "Unknown" : Math.round(value)}</span>
+            </div>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-full rounded-full bg-brand" style={{ width: `${value ?? 0}%` }} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

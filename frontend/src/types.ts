@@ -123,6 +123,14 @@ export interface PowerCheck {
   grid_factor: Num;
 }
 
+/** 0-100 parts of the ranking. null means unknown. */
+export interface SiteFit {
+  environment: number | null;
+  power_access: number | null;
+  water_access: number | null;
+  evidence_known: number | null;
+}
+
 export interface SiteVerification {
   site_id: string;
   name: string;
@@ -133,7 +141,8 @@ export interface SiteVerification {
   land: LandCheck;
   water: WaterCheck;
   power: PowerCheck;
-  group: "viable" | "to_confirm" | "excluded";
+  /** needs_change: passes only with the design change listed in `changes` (already applied to `proposal`). */
+  group: "viable" | "to_confirm" | "needs_change" | "excluded";
   rank_score: number | null;
   reasons: string[];
   /** Preliminary engine screening of this facility on this site. Not an authority decision. */
@@ -144,6 +153,14 @@ export interface SiteVerification {
   proposal: Proposal | null;
   /** Footprint of that proposal. */
   footprint?: Footprint | null;
+  fit?: SiteFit | null;
+  changes?: string[];
+  /** Result for the design exactly as the company asked for it. */
+  requested_verdict?: Verdict | null;
+  requested_score?: number | null;
+  in_region?: boolean;
+  /** From the centre of the chosen district. */
+  distance_km?: number | null;
 }
 
 export interface Requirements {
@@ -158,6 +175,8 @@ export interface Requirements {
   cooling?: Cooling;
   /** Year the site is needed, taken from the wizard's availability date. */
   start_year?: number | null;
+  /** Kept by the wizard only (the engine uses start_year). */
+  available_from?: string | null;
 }
 
 export interface Projection {
@@ -214,8 +233,30 @@ export interface PublicView {
   note: string;
 }
 
+/** A mapped feature a site would connect to. Straight-line distance. */
+export interface NearbyFeature {
+  kind: "substation" | "reservoir" | "stp" | "power_plant";
+  name: string | null;
+  lon: number;
+  lat: number;
+  km: number;
+  kv?: number | null;
+  output_mw?: number | null;
+  evidence: Evidence;
+}
+
+export interface Nearby {
+  site_id: string;
+  lat: number;
+  lon: number;
+  features: NearbyFeature[];
+  /** True when the site's cards show hand-entered demo distances instead of these mapped ones. */
+  card_uses_simulated: boolean;
+}
+
 /** Screening of any clicked point. The land there is not verified. */
 export interface PointCheck {
+  nearby?: NearbyFeature[];
   region_id: string;
   district: string;
   lat: number;

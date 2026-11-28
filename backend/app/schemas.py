@@ -126,6 +126,14 @@ class PowerCheck(BaseModel):
     grid_factor: Num
 
 
+class SiteFit(BaseModel):
+    """0-100 parts of the ranking. None means unknown."""
+    environment: Optional[float] = None
+    power_access: Optional[float] = None
+    water_access: Optional[float] = None
+    evidence_known: Optional[float] = None
+
+
 class SiteVerification(BaseModel):
     site_id: str
     name: str
@@ -136,7 +144,7 @@ class SiteVerification(BaseModel):
     land: LandCheck
     water: WaterCheck
     power: PowerCheck
-    group: Literal["viable", "to_confirm", "excluded"]
+    group: Literal["viable", "to_confirm", "needs_change", "excluded"]
     rank_score: Optional[float]
     reasons: list[str]
     # preliminary engine screening of this company's facility on this site (not an authority decision)
@@ -145,6 +153,12 @@ class SiteVerification(BaseModel):
     score_evidence: Evidence = "unknown"
     proposal: Optional[Proposal] = None
     footprint: Optional[Footprint] = None  # of that proposal
+    fit: Optional[SiteFit] = None
+    changes: list[str] = []  # design changes already applied to `proposal` (group needs_change)
+    requested_verdict: Optional[Verdict] = None  # the result for the design exactly as asked
+    requested_score: Optional[float] = None
+    in_region: bool = True
+    distance_km: Optional[float] = None  # from the centre of the chosen district
 
 
 class Requirements(BaseModel):
