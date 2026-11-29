@@ -1,3 +1,4 @@
+import TopicIcon, { topicFor, type Topic } from "../components/TopicIcon";
 import PageHero, { type HeroFact } from "../components/PageHero";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
@@ -76,15 +77,17 @@ function getSources(data: PublicView) {
   return sources;
 }
 
+const RESOURCE_TOPIC: Record<Resource, Topic> = { grid_mw: "power", freshwater_mld: "water", reclaimed_mld: "treated", land_ha: "land" };
+
 /** The figures shown on the board. One that a district does not have is left out. */
 function heroFacts(data: PublicView, groundwaterLabel: string): HeroFact[] {
   const stage = data.groundwater_stage_pct?.value ?? null;
   const people = data.population?.value ?? null;
   const facts: (HeroFact | null)[] = [
-    stage === null ? null : { label: groundwaterLabel, value: `${stage}% · ${groundwaterClass(stage).label}`, colour: groundwaterClass(stage).colour },
-    data.water_stress?.label ? { label: "Water stress", value: data.water_stress.label, colour: "#38bdf8" } : null,
-    people === null ? null : { label: "People (2025 estimate)", value: people.toLocaleString() },
-    { label: "Data centre projects listed", value: data.projects.length, colour: "#fbbf24" },
+    stage === null ? null : { topic: "groundwater" as const, label: groundwaterLabel, value: `${stage}% · ${groundwaterClass(stage).label}`, colour: groundwaterClass(stage).colour },
+    data.water_stress?.label ? { topic: "stress" as const, label: "Water stress", value: data.water_stress.label, colour: "#38bdf8" } : null,
+    people === null ? null : { topic: "people" as const, label: "People (2025 estimate)", value: people.toLocaleString() },
+    { topic: "datacentre" as const, label: "Data centre projects listed", value: data.projects.length, colour: "#fbbf24" },
   ];
   return facts.filter((fact): fact is HeroFact => fact !== null);
 }
@@ -312,7 +315,7 @@ function DistrictLimits({ data, districts, onPick }: { data: PublicView; distric
             const ratio = (item.used as number) / (item.limit as number);
             return (
               <motion.div key={key} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className={`${panel} flex flex-col items-center text-center`} data-limit={key}>
-                <p className="text-sm font-semibold text-ink">{t(`resource.${key}`)}</p>
+                <p className="flex items-center gap-2 text-sm font-semibold text-ink"><TopicIcon size="sm" topic={RESOURCE_TOPIC[key]} />{t(`resource.${key}`)}</p>
                 {data.pilot ? (
                   <>
                     <div className="my-2"><Ring ratio={ratio} label={t(`resource.${key}`)} /></div>
@@ -361,7 +364,10 @@ function OnTheGround({ regionId }: { regionId: string }) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((tile, i) => (
           <motion.div key={tile.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className={panel}>
-            <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={tile.value} /></p>
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={tile.value} /></p>
+              <TopicIcon topic={topicFor(tile.label)} />
+            </div>
             <p className="mt-1 text-sm font-medium text-ink">{tile.label}</p>
             {tile.note && <p className="text-xs text-muted">{tile.note}</p>}
           </motion.div>
@@ -388,7 +394,7 @@ function DistrictContext({ data }: { data: PublicView }) {
     <section aria-label="Water and people" className="grid gap-3 md:grid-cols-3">
       {stage !== null && groundwater && (
         <div className={panel}>
-          <p className="text-sm font-semibold text-ink">{t("public.groundwater")}</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink"><TopicIcon size="sm" topic="groundwater" />{t("public.groundwater")}</p>
           <p className="mt-1 text-3xl font-bold tabular-nums text-ink"><CountUp value={stage} digits={1} />%</p>
           <p className="mb-2 text-sm font-semibold" style={{ color: groundwater.colour }}>{groundwater.label}</p>
           <Meter value={stage} max={Math.max(120, stage)} colour={groundwater.colour} marks={[70, 90, 100]} />
@@ -397,7 +403,7 @@ function DistrictContext({ data }: { data: PublicView }) {
       )}
       {stress?.label && (
         <div className={panel}>
-          <p className="text-sm font-semibold text-ink">{t("public.waterStress")}</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink"><TopicIcon size="sm" topic="stress" />{t("public.waterStress")}</p>
           <p className="mt-1 text-xl font-bold text-ink">{stress.label}</p>
           {typeof stress.category === "number" && stress.category >= 0 && (
             <div className="mt-3 flex gap-1" aria-hidden="true">
@@ -411,7 +417,7 @@ function DistrictContext({ data }: { data: PublicView }) {
       )}
       {people !== null && (
         <div className={panel}>
-          <p className="text-sm font-semibold text-ink">{t("public.population")}</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink"><TopicIcon size="sm" topic="people" />{t("public.population")}</p>
           <p className="mt-1 text-3xl font-bold tabular-nums text-ink"><CountUp value={Math.round(people)} /></p>
           <p className="mt-2 text-xs text-muted">WorldPop estimate{data.population?.year ? `, ${data.population.year}` : ""}. <EvidenceBadge evidence={data.population!.evidence} /></p>
         </div>

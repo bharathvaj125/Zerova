@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { Chip } from "../components/ui";
 import ThemeSwitch from "../components/ThemeSwitch";
-import LivingBackdrop from "../components/LivingBackdrop";
 import { Emblem, Wordmark } from "../components/brand/Brand";
 import { REPLAY_EVENT } from "../components/brand/IntroSplash";
 import { useAuth, useUser } from "../context/auth";
@@ -231,30 +230,19 @@ function AccountMenu() {
   );
 }
 
-/** Looks only: a light that follows the pointer across panels, and the measuring line showing how far the page is read. */
-function useSurfaceEffects(page: RefObject<HTMLElement | null>, pathname: string) {
+/** Looks only: the measuring line showing how far the page is read. */
+function useReadingLine(page: RefObject<HTMLElement | null>, pathname: string) {
   const line = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = page.current;
     if (!box) return;
-    let lit: HTMLElement | null = null;
-    const light = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement).closest<HTMLElement>(".zv-card");
-      if (lit && lit !== card) { lit.style.removeProperty("--mx"); lit.style.removeProperty("--my"); }
-      lit = card;
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
     const read = () => {
       const room = box.scrollHeight - box.clientHeight;
       line.current?.style.setProperty("--read", String(room > 8 ? box.scrollTop / room : 0));
     };
     read();
-    if (pathname !== "/map" && pathname !== "/authority") box.addEventListener("pointermove", light, { passive: true });
     box.addEventListener("scroll", read, { passive: true });
-    return () => { box.removeEventListener("pointermove", light); box.removeEventListener("scroll", read); };
+    return () => box.removeEventListener("scroll", read);
   }, [page, pathname]);
   return line;
 }
@@ -273,7 +261,7 @@ export default function AppShell() {
   useEffect(() => { page.current?.scrollTo(0, 0); }, [pathname]);
   // the map pages carry heavy 3D drawing, so they get no decoration that costs graphics time
   const onMap = pathname === "/map" || pathname === "/authority";
-  const progress = useSurfaceEffects(page, pathname);
+  const progress = useReadingLine(page, pathname);
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-[#f3f9f5] text-ink print:block print:h-auto print:overflow-visible">
@@ -303,7 +291,6 @@ export default function AppShell() {
       </header>
 
       <main ref={page} id="page-scroll" className={`zv-aurora ${onMap ? "zv-quiet " : ""}min-h-0 w-full flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8 print:overflow-visible`}>
-        {!onMap && <LivingBackdrop />}
         <div className="mx-auto w-full max-w-7xl">
           {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
           <AnimatePresence mode="wait" initial={false}>

@@ -1,3 +1,4 @@
+import TopicIcon, { TopicGlyph, topicFor } from "../components/TopicIcon";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
@@ -364,6 +365,8 @@ const FIT_PARTS: { key: "environment" | "power_access" | "water_access" | "evide
   { key: "evidence_known", label: "Evidence published", weight: "20%", hint: "How much about the land, water and power is published and confirmed" },
 ];
 
+const FIT_TOPIC = { environment: "impact", power_access: "power", water_access: "water", evidence_known: "evidence" } as const;
+
 /** Why a site is ranked where it is. Weights are assumed and shown so the company can judge them. */
 function FitBreakdown({ site }: { site: SiteVerification }) {
   const fit = site.fit;
@@ -375,7 +378,7 @@ function FitBreakdown({ site }: { site: SiteVerification }) {
         return (
           <div key={key} title={hint}>
             <div className="flex items-baseline justify-between gap-2 text-xs">
-              <span className="text-muted">{label} <span className="text-[10px]">({weight})</span></span>
+              <span className="flex items-center gap-1.5 text-muted"><span className="text-brand"><TopicGlyph topic={FIT_TOPIC[key]} className="h-3.5 w-3.5" /></span>{label} <span className="text-[10px]">({weight})</span></span>
               <span className="font-semibold tabular-nums text-ink">{value === null ? "Unknown" : Math.round(value)}</span>
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">
@@ -430,7 +433,7 @@ function NotPublished({ site }: { site: SiteVerification }) {
 function DataGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0 space-y-2 rounded-lg bg-slate-50 p-3">
-      <Chip className="mb-1">{title}</Chip>
+      <div className="mb-1 flex items-center gap-2"><TopicIcon size="sm" topic={topicFor(title)} /><Chip>{title}</Chip></div>
       {children}
     </div>
   );

@@ -5,31 +5,32 @@
   --font-display: "Fraunces", Georgia, "Noto Serif Telugu", serif;
   --survey-line: rgba(14, 62, 43, 0.14);
   --survey-mark: #0f7a4f;
-  --survey-spot: rgba(15, 122, 79, 0.1);
   --survey-contour: rgba(15, 122, 79, 0.13);
+  --survey-wash: rgba(16, 122, 86, 0.07);
 }
 html.dark {
   --survey-line: rgba(190, 242, 214, 0.14);
   --survey-mark: #6ee7a8;
-  --survey-spot: rgba(110, 231, 168, 0.11);
   --survey-contour: rgba(110, 231, 168, 0.09);
+  --survey-wash: rgba(52, 211, 153, 0.06);
 }
 
-/* ---- paper: still contour lines; the movement comes from one small canvas above them ----
-   Nothing here animates a full-screen layer: doing that slowed the maps. */
+/* ---- background: still and quiet. A soft wash of brand colour, with contour lines only toward the top corner
+   so that text and figures sit on a clean surface. Nothing here moves or follows the mouse. ---- */
 main.zv-aurora::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
   background: var(--survey-contour);
-  -webkit-mask: url("/brand/contours.svg") center / 1200px 900px repeat;
-  mask: url("/brand/contours.svg") center / 1200px 900px repeat;
+  -webkit-mask: url("/brand/contours.svg") center / 1200px 900px repeat, radial-gradient(75% 65% at 100% 0%, #000, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask: url("/brand/contours.svg") center / 1200px 900px repeat, radial-gradient(75% 65% at 100% 0%, #000, transparent 72%);
+  mask-composite: intersect;
   animation: none;
 }
-.zv-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
-
-/* map pages: no background effects at all, so the map has the graphics to itself */
+main.zv-aurora { background-image: linear-gradient(180deg, var(--survey-wash), transparent 420px); }
+main.zv-aurora.zv-quiet { background-image: none; }
 main.zv-aurora.zv-quiet::before { content: none; }
 
 /* sparkles stay on the night-sky boards, except on map pages */
@@ -59,25 +60,21 @@ main .zv-night h1::after { --survey-mark: #bef264; margin-inline: auto; }
 @media (min-width: 768px) { main .zv-night h1::after { margin-inline: 0; } }
 @keyframes zv-rule { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 
-/* ---- panels: corner registration marks, and a light that follows the pointer ----
-   Done with background images only, so panels that are sticky or positioned keep behaving. */
+/* ---- panels: corner registration marks. Done with background images only, so panels that are sticky or
+   positioned keep behaving. ---- */
 main .zv-card {
-  --mx: -400px;
-  --my: -400px;
-  box-shadow: 0 1px 0 var(--survey-line);
+  box-shadow: 0 1px 2px rgba(6, 40, 26, 0.06);
   background-image:
-    radial-gradient(260px circle at var(--mx) var(--my), var(--survey-spot), transparent 70%),
     linear-gradient(var(--survey-mark), var(--survey-mark)), linear-gradient(var(--survey-mark), var(--survey-mark)),
     linear-gradient(var(--survey-mark), var(--survey-mark)), linear-gradient(var(--survey-mark), var(--survey-mark));
-  background-size: auto, 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px;
-  background-position: 0 0, left top, left top, right bottom, right bottom;
+  background-size: 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px;
+  background-position: left top, left top, right bottom, right bottom;
   background-repeat: no-repeat;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-size 0.3s ease;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 main .zv-card:hover {
-  border-color: color-mix(in srgb, var(--survey-mark) 55%, transparent);
-  box-shadow: 6px 6px 0 -1px color-mix(in srgb, var(--survey-mark) 16%, transparent);
-  background-size: auto, 30px 1.5px, 1.5px 30px, 30px 1.5px, 1.5px 30px;
+  border-color: color-mix(in srgb, var(--survey-mark) 40%, transparent);
+  box-shadow: 0 12px 28px -18px rgba(6, 78, 59, 0.4);
 }
 
 /* ---- tables and buttons answer the pointer ---- */

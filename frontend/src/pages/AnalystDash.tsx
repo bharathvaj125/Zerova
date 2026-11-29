@@ -1,3 +1,4 @@
+import TopicIcon, { TopicGlyph, topicFor } from "../components/TopicIcon";
 import PageHero from "../components/PageHero";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
@@ -208,7 +209,10 @@ export default function AnalystDash() {
           <section aria-label="At a glance" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
             {kpis.map((kpi, i) => (
               <motion.div key={kpi.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} className={panel}>
-                <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={kpi.value} digits={1} /></p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={kpi.value} digits={1} /></p>
+                  <TopicIcon topic={topicFor(kpi.label)} />
+                </div>
                 <p className="mt-1 text-xs leading-4 text-muted">{kpi.label}</p>
               </motion.div>
             ))}
@@ -218,7 +222,7 @@ export default function AnalystDash() {
             <section aria-label="Ranking" className={`${panel} min-w-0`}>
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Measure">
                 {available.map((m) => (
-                  <button key={m.key} type="button" aria-pressed={metric.key === m.key} onClick={() => { setMetricKey(m.key); setShowAll(false); }} className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${metric.key === m.key ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}>{m.label}</button>
+                  <button key={m.key} type="button" aria-pressed={metric.key === m.key} onClick={() => { setMetricKey(m.key); setShowAll(false); }} className={`inline-flex items-center gap-1.5 shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition ${metric.key === m.key ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}><TopicGlyph topic={topicFor(m.label)} />{m.label}</button>
                 ))}
               </div>
               <p className="mt-2 text-xs text-muted">{metric.help} Source: {metric.source}.{metric.limit || metric.estimate ? ` ${LIMIT_NOTE}` : ""}</p>

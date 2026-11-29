@@ -1,4 +1,5 @@
 // Each role's starting page: what needs attention, and where to go next.
+import TopicIcon, { topicFor } from "../components/TopicIcon";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -132,7 +133,10 @@ export default function Home() {
           <motion.div key={stat?.label ?? i} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }} whileHover={{ y: -4 }} className="zv-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             {stat ? (
               <>
-                <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={stat.value ?? 0} />{stat.suffix}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-3xl font-bold tabular-nums text-brand"><CountUp value={stat.value ?? 0} />{stat.suffix}</p>
+                  <TopicIcon topic={topicFor(stat.label)} />
+                </div>
                 <p className="mt-1 text-sm leading-5 text-muted">{stat.label}</p>
                 {stat.note && <p className="mt-1 text-[11px] text-slate-500">{stat.note}</p>}
               </>

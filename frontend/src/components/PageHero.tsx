@@ -2,8 +2,9 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Sky } from "./brand/Brand";
+import { TopicGlyph, type Topic } from "./TopicIcon";
 
-export interface HeroFact { label: string; value: ReactNode; colour?: string }
+export interface HeroFact { label: string; value: ReactNode; colour?: string; topic?: Topic }
 
 export default function PageHero({ eyebrow, title, text, controls, side, facts = [] }: {
   eyebrow: ReactNode;
@@ -31,7 +32,7 @@ export default function PageHero({ eyebrow, title, text, controls, side, facts =
           {facts.map((fact, i) => (
             <motion.div key={fact.label} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + i * 0.08 }} whileHover={{ y: -3 }}
               className="rounded-xl border border-white/15 bg-black/30 px-3.5 py-3" style={{ borderLeft: `3px solid ${fact.colour ?? "#bef264"}` }}>
-              <dt className="text-xs text-[#d1fae5]">{fact.label}</dt>
+              <dt className="flex items-center gap-1.5 text-xs text-[#d1fae5]">{fact.topic && <span style={{ color: fact.colour ?? "#bef264" }}><TopicGlyph topic={fact.topic} /></span>}{fact.label}</dt>
               <dd className="mt-1 text-lg font-bold leading-snug text-[#ffffff] sm:text-xl">{fact.value}</dd>
             </motion.div>
           ))}
