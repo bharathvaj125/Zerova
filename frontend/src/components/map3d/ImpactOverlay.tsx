@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DeckGL from "@deck.gl/react";
 import { FlyToInterpolator, WebMercatorViewport, type Layer, type MapViewState } from "@deck.gl/core";
 import { PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
-import Map from "react-map-gl/maplibre";
+import Map, { type MapRef } from "react-map-gl/maplibre";
 import type { FeatureCollection, Footprint, NearbyFeature, Proposal, Verdict } from "../../types";
 import { campusAngle, campusFacts, campusLayers, campusSide } from "./campus";
 import { CONNECTION_STYLE } from "./explore/config";
@@ -68,7 +68,29 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
   const { dark } = useTheme();
   const { coord, proposal, footprint, verdict, projPressure, mode, activeTab, regionId } = props;
   const box = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapRef | null>(null);
   const side = campusSide(footprint);
+
+  const syncBasemapLayers = useCallback(() => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+    const style = map.getStyle();
+    if (!style?.layers) return;
+    const hideBuildings = mode === "campus";
+    for (const layer of style.layers) {
+      if (layer.type === "fill-extrusion" || layer.id.toLowerCase().includes("building")) {
+        try {
+          map.setLayoutProperty(layer.id, "visibility", hideBuildings ? "none" : "visible");
+        } catch {
+          // ignore layers that do not support layout visibility
+        }
+      }
+    }
+  }, [mode]);
+
+  useEffect(() => {
+    syncBasemapLayers();
+  }, [syncBasemapLayers, dark]);
   const shown = useMemo(() => connectionsFor(activeTab, props.connections), [activeTab, props.connections]);
   const substation = props.connections.find((f) => f.kind === "substation") ?? null;
   const angle = campusAngle(coord, substation ? [substation.lon, substation.lat] : null);
@@ -217,7 +239,12 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
             ? { text: `${object.name ?? CONNECTION_STYLE[object.kind].label}\n${object.km} km, straight line`, style: { fontSize: "12px", whiteSpace: "pre-line", borderRadius: "8px" } }
             : null}
       >
-        <Map mapStyle={dark ? DARK_BASEMAP : BASEMAP} />
+        <Map
+          ref={mapRef}
+          mapStyle={dark ? DARK_BASEMAP : BASEMAP}
+          onLoad={syncBasemapLayers}
+          onStyleData={syncBasemapLayers}
+        />
       </DeckGL>
       {mode === "campus" && footprint && (
         <div className="pointer-events-none absolute bottom-3 left-3 max-w-[min(20rem,calc(100%-1.5rem))] rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[11px] leading-4 text-ink shadow-md" data-campus-facts>

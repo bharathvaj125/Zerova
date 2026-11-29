@@ -126,16 +126,21 @@ export function campusLayers({ coord, footprint, proposal, colour, angle = 0 }: 
     tanks.push({ position: at(side * 0.33, -side * 0.02), radius: side * 0.065, height: 16, colour: [56, 189, 248, 255] });
   }
 
+  const PAD_HEIGHT = 1.5;
+
   return [
     new PolygonLayer<{ polygon: Coord[] }>({
       id: "campus-ground",
       data: [{ polygon: rectangle(0, 0, side, side) }],
       getPolygon: (d) => d.polygon,
-      getFillColor: [187, 222, 196, 200],
+      // Solid opaque site pad cleanly covers underlying map roads inside the campus boundary
+      getFillColor: [212, 236, 220, 255],
       getLineColor: [15, 122, 79, 255],
       lineWidthUnits: "pixels",
       getLineWidth: 2.5,
       stroked: true,
+      extruded: true,
+      getElevation: PAD_HEIGHT,
       updateTriggers: { getPolygon: [side, angle] },
     }),
     // one football pitch (105 x 68 m) beside the campus, to compare sizes by eye
@@ -143,11 +148,13 @@ export function campusLayers({ coord, footprint, proposal, colour, angle = 0 }: 
       id: "campus-pitch",
       data: [{ polygon: [[-52, -34], [53, -34], [53, 34], [-52, 34]].map(([x, y]) => offset(coord, x, y - side * 0.82 - 80)) }],
       getPolygon: (d) => d.polygon,
-      getFillColor: [22, 163, 74, 120],
+      getFillColor: [22, 163, 74, 225],
       getLineColor: [255, 255, 255, 255],
       lineWidthUnits: "pixels",
       getLineWidth: 2,
       stroked: true,
+      extruded: true,
+      getElevation: 0.8,
       updateTriggers: { getPolygon: side },
     }),
     new PolygonLayer<Block>({
@@ -155,10 +162,10 @@ export function campusLayers({ coord, footprint, proposal, colour, angle = 0 }: 
       data: [...halls, ...equipment],
       getPolygon: (d) => d.polygon,
       getFillColor: (d) => d.colour,
-      getLineColor: [51, 65, 85, 120],
+      getLineColor: [51, 65, 85, 140],
       extruded: true,
       wireframe: true,
-      getElevation: (d) => d.height,
+      getElevation: (d) => d.height + PAD_HEIGHT,
       material: { ambient: 0.55, diffuse: 0.65, shininess: 24, specularColor: [60, 60, 60] },
     }),
     new ColumnLayer<Tank>({
@@ -166,7 +173,7 @@ export function campusLayers({ coord, footprint, proposal, colour, angle = 0 }: 
       data: tanks,
       getPosition: (d) => d.position,
       getFillColor: (d) => d.colour,
-      getElevation: (d) => d.height,
+      getElevation: (d) => d.height + PAD_HEIGHT,
       radius: tanks[0]?.radius ?? 10,
       radiusUnits: "meters",
       diskResolution: 20,

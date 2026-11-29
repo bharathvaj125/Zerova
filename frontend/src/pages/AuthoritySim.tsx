@@ -14,7 +14,7 @@ import {
 } from "../components/ui";
 import ImpactOverlay, { connectionsFor, type ImpactTab, type ViewMode } from "../components/map3d/ImpactOverlay";
 import { CONNECTION_STYLE } from "../components/map3d/explore/config";
-import LocationPicker from "../components/map3d/LocationPicker";
+import LocationPicker, { type PickedSite } from "../components/map3d/LocationPicker";
 import ImpactChoices from "../components/ImpactChoices";
 import RecordRequest from "../components/RecordRequest";
 import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
@@ -927,23 +927,17 @@ export default function AuthoritySim() {
     setSelectedAppId(id);
   }, [resetView]);
 
-  const handlePick = useCallback(async (lon: number, lat: number) => {
-    setPickError(null);
-    try {
-      const check = await api.verifyPoint(lat, lon);
-      resetView();
-      setSelectedAppId(null);
-      setWhatIf({
-        label: `Clicked location in ${check.district}`,
-        point: [lon, lat],
-        check,
-        proposal: { ...DEMO_PROPOSAL, region_id: check.region_id, site_id: null },
-      });
-    } catch (e) {
-      const outside = (e as Error).message.includes("404");
-      setPickError(outside ? "That spot is outside Telangana. Click inside a district." : `Could not check that spot: ${(e as Error).message}`);
-    }
-  }, [resetView]);
+  const handlePickSite = useCallback((picked: PickedSite) => {
+    const base = activeProposal;
+    resetView();
+    setSelectedAppId(null);
+    setWhatIf({
+      label: picked.name,
+      point: null,
+      check: null,
+      proposal: { ...base, region_id: picked.region_id, site_id: picked.id },
+    });
+  }, [activeProposal, resetView]);
 
   // links: /authority?app=APP-001 opens an application, /authority?site=ID previews a listed site
   const [params] = useSearchParams();
@@ -996,11 +990,31 @@ export default function AuthoritySim() {
     previewSite(best);
   }, [isAuthority, wantedSite, whatIf, suggested.data, previewSite]);
 
-  /** Change the size of a what-if facility. Applications are never edited this way. */
-  const resizeWhatIf = useCallback((itMw: number, acres: number) => {
-    if (!whatIf || !(itMw > 0) || !(acres > 0)) return;
+  /** Change the facility design in a what-if preview. Applications are never edited this way. */
+  const updateWhatIfDesign = useCallback((next: {
+    itMw: number;
+    acres: number;
+    cooling: Proposal["cooling"];
+    reclaimedShare: number;
+    phases: 1 | 2;
+  }) => {
+    if (!whatIf || !(next.itMw > 0) || !(next.acres > 0)) return;
+    const preset = COOLING_FIGURES[next.cooling];
     resetView();
-    setWhatIf({ ...whatIf, proposal: { ...whatIf.proposal, it_mw: itMw, campus_acres: acres } });
+    setWhatIf({
+      ...whatIf,
+      proposal: {
+        ...whatIf.proposal,
+        it_mw: next.itMw,
+        campus_acres: next.acres,
+        cooling: next.cooling,
+        pue_annual: preset ? preset.pue_annual : whatIf.proposal.pue_annual,
+        pue_peak: preset ? preset.pue_peak : whatIf.proposal.pue_peak,
+        wue: preset ? preset.wue : whatIf.proposal.wue,
+        reclaimed_share: next.reclaimedShare,
+        phases: next.phases,
+      },
+    });
   }, [whatIf, resetView]);
 
   // ── Simulation ─────────────────────────────────────────────────────────────
@@ -1159,7 +1173,7 @@ export default function AuthoritySim() {
             onClick={() => { setPicking((value) => !value); setPickError(null); }}
             className={`w-full rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${picking ? "border-teal-600 bg-teal-600 text-white" : "border-teal-500 text-teal-700 hover:bg-teal-50"}`}
           >
-            {picking ? "Cancel location picking" : "📍 Test any location"}
+            {picking ? "Cancel location picking" : "📍 Pick site by district"}
           </button>
           {pickError && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">{pickError}</p>}
           {isAuthority ? (
@@ -1248,12 +1262,7 @@ export default function AuthoritySim() {
 
           <div className="relative h-[460px] overflow-hidden rounded-xl border border-black/5 shadow-sm lg:h-[520px]">
             {picking ? (
-              <>
-                <LocationPicker districts={districtsData.data ?? null} sites={sitesData.data ?? null} onPick={handlePick} />
-                <p className="pointer-events-none absolute left-3 top-3 rounded-lg bg-white/95 border border-black/10 px-3 py-2 text-xs font-medium text-gray-700 shadow">
-                  Click any spot in Telangana to place a data centre there
-                </p>
-              </>
+              <LocationPicker districts={districtsData.data ?? null} sites={sitesData.data ?? null} onPickSite={handlePickSite} />
             ) : subject && coord ? (
               <ImpactOverlay
                 coord={coord}
@@ -1286,27 +1295,59 @@ export default function AuthoritySim() {
 
       {whatIf && (
         <form
-          key={`${whatIf.proposal.it_mw}-${whatIf.proposal.campus_acres}-${whatIf.label}`}
+          key={`${activeProposal.site_id ?? ""}-${activeProposal.it_mw}-${activeProposal.campus_acres}-${activeProposal.cooling}-${activeProposal.reclaimed_share}-${activeProposal.phases}-${whatIf.label}`}
           onSubmit={(event) => {
             event.preventDefault();
             const form = new FormData(event.currentTarget);
-            resizeWhatIf(Number(form.get("it_mw")), Number(form.get("acres")));
+            updateWhatIfDesign({
+              itMw: Number(form.get("it_mw")),
+              acres: Number(form.get("acres")),
+              cooling: String(form.get("cooling") || activeProposal.cooling) as Proposal["cooling"],
+              reclaimedShare: Number(form.get("reclaimed_share")),
+              phases: Number(form.get("phases")) === 2 ? 2 : 1,
+            });
           }}
-          className="flex flex-wrap items-end gap-3 rounded-lg border border-black/10 bg-white px-3 py-2"
+          className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm"
         >
-          <label className="text-xs text-gray-500">
+          <label className="text-xs text-muted">
             IT capacity (MW)
-            <input name="it_mw" type="number" min="1" step="any" defaultValue={whatIf.proposal.it_mw} className="mt-1 block w-28 rounded-lg border border-gray-300 px-2 py-1 text-sm text-gray-800" />
+            <input name="it_mw" type="number" min="1" step="any" defaultValue={activeProposal.it_mw} className="mt-1 block w-24 rounded-lg border border-slate-200 px-2 py-1 text-sm text-ink" />
           </label>
-          <label className="text-xs text-gray-500">
+          <label className="text-xs text-muted">
             Campus (acres)
-            <input name="acres" type="number" min="1" step="any" defaultValue={whatIf.proposal.campus_acres} className="mt-1 block w-28 rounded-lg border border-gray-300 px-2 py-1 text-sm text-gray-800" />
+            <input name="acres" type="number" min="1" step="any" defaultValue={activeProposal.campus_acres} className="mt-1 block w-24 rounded-lg border border-slate-200 px-2 py-1 text-sm text-ink" />
           </label>
-          <button type="submit" className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700">Re-run</button>
-          <p className="min-w-0 flex-1 text-xs text-gray-500">
-            AI / GPU at {Math.round(whatIf.proposal.utilization * 100)}% use.
+          <label className="text-xs text-muted">
+            Cooling &amp; coolant
+            <select name="cooling" defaultValue={activeProposal.cooling} className="mt-1 block rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm text-ink">
+              <option value="liquid">Liquid closed-loop (PUE 1.15 · WUE 0.1)</option>
+              <option value="hybrid">Hybrid (PUE 1.35 · WUE 0.8)</option>
+              <option value="evaporative">Evaporative water (PUE 1.30 · WUE 1.8)</option>
+              <option value="air">Air dry (PUE 1.50 · WUE 0.2)</option>
+              {activeProposal.cooling === "custom" && (
+                <option value="custom">Custom (PUE {activeProposal.pue_annual} · WUE {activeProposal.wue})</option>
+              )}
+            </select>
+          </label>
+          <label className="text-xs text-muted">
+            Water source
+            <select name="reclaimed_share" defaultValue={String(activeProposal.reclaimed_share >= 0.99 ? 1 : activeProposal.reclaimed_share >= 0.4 ? 0.5 : 0)} className="mt-1 block rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm text-ink">
+              <option value="0">Freshwater (0% treated)</option>
+              <option value="0.5">Mixed (50% treated STP)</option>
+              <option value="1">Treated STP (100% reclaimed)</option>
+            </select>
+          </label>
+          <label className="text-xs text-muted">
+            Phasing
+            <select name="phases" defaultValue={String(activeProposal.phases)} className="mt-1 block rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm text-ink">
+              <option value="1">1 phase</option>
+              <option value="2">2 phases</option>
+            </select>
+          </label>
+          <button type="submit" className="rounded-lg bg-brand px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-brand-dark">Re-run</button>
+          <p className="min-w-0 flex-1 text-xs text-muted">
+            {activeProposal.dc_type.toUpperCase()} at {Math.round(activeProposal.utilization * 100)}% use · PUE {activeProposal.pue_annual} · WUE {activeProposal.wue} L/kWh.
             {whatIf.check && !whatIf.check.pilot && " Limits here are Zerova estimates and no land limit is known, so it cannot be approved on these figures."}
-            {whatIf.check && " Land at a clicked spot is not verified."}
           </p>
         </form>
       )}
