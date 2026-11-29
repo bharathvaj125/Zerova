@@ -823,13 +823,13 @@ function DecisionButtons({
       )}
       {movedArea && (
         <p className="text-xs text-amber-700 bg-amber-50 rounded-lg px-2 py-1">
-          This option moves the project to another area. Ask the company to apply again with a chosen site there.
+          This option moves the project to another area. Ask the applicant to apply again with a chosen site there.
         </p>
       )}
       {modified && !movedArea && (
         <p className="text-xs text-teal-700 bg-teal-50 rounded-lg px-2 py-1">
           Approve or Conditional records the modified design shown here, with its changes as conditions.
-          Reject applies to what the company submitted.
+          Reject applies to what the applicant submitted.
         </p>
       )}
       {engineVerdict === "reject" && (
