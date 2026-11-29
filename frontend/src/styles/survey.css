@@ -15,33 +15,25 @@ html.dark {
   --survey-contour: rgba(110, 231, 168, 0.09);
 }
 
-/* ---- paper: slow contour lines over a fine survey grid, in place of soft coloured blobs ---- */
+/* ---- paper: still contour lines; the movement comes from one small canvas above them ----
+   Nothing here animates a full-screen layer: doing that slowed the maps. */
 main.zv-aurora::before {
   content: "";
   position: fixed;
-  inset: -10%;
-  z-index: -1;
+  inset: 0;
+  z-index: -2;
   background: var(--survey-contour);
   -webkit-mask: url("/brand/contours.svg") center / 1200px 900px repeat;
   mask: url("/brand/contours.svg") center / 1200px 900px repeat;
-  animation: zv-terrain 90s ease-in-out infinite alternate;
+  animation: none;
 }
-main.zv-aurora::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: linear-gradient(var(--survey-line) 1px, transparent 1px), linear-gradient(90deg, var(--survey-line) 1px, transparent 1px);
-  background-size: 96px 96px;
-  opacity: 0.4;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 75%);
-}
-@keyframes zv-terrain { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3%, -2%, 0) scale(1.06); } }
+.zv-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
 
-/* floating sparkles are dropped inside the working pages (the sign-in and intro keep theirs) */
-main .zv-spark { display: none; }
+/* map pages: no background effects at all, so the map has the graphics to itself */
+main.zv-aurora.zv-quiet::before { content: none; }
+
+/* sparkles stay on the night-sky boards, except on map pages */
+main.zv-quiet .zv-spark { display: none; }
 
 /* ---- type ---- */
 main h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.012em; font-optical-sizing: auto; }
@@ -106,21 +98,24 @@ main :is(button, a).bg-brand:not(:disabled):hover::after { transform: translateX
 .zv-progress { position: absolute; inset-inline: 0; bottom: -3px; height: 3px; pointer-events: none; }
 .zv-progress > i { display: block; height: 100%; background: linear-gradient(90deg, #bef264, #34d399); transform: scaleX(var(--read, 0)); transform-origin: left; }
 
-/* ---- the menu: a drafting toolbar rather than a glowing pill ---- */
-.zv-dock { border-radius: 14px !important; }
-.zv-dock::before {
-  content: "";
-  display: block;
-  height: 5px;
-  margin: 0 14px;
-  background: repeating-linear-gradient(90deg, rgba(190, 242, 100, 0.55) 0 1px, transparent 1px 9px);
+/* ---- the menu glows: a lit edge around the bar and a breathing light under the current page ---- */
+.zv-dock { box-shadow: 0 10px 30px -10px rgba(6, 40, 26, 0.55), 0 0 22px -6px rgba(163, 230, 53, 0.45) !important; }
+.zv-dock-active { animation: zv-dock-glow 2.6s ease-in-out infinite; }
+@keyframes zv-dock-glow {
+  0%, 100% { box-shadow: 0 0 14px rgba(163, 230, 53, 0.55), 0 0 4px rgba(110, 231, 168, 0.7); }
+  50% { box-shadow: 0 0 28px rgba(163, 230, 53, 0.85), 0 0 8px rgba(110, 231, 168, 0.9); }
 }
-.zv-dock-active { border-radius: 8px !important; box-shadow: none !important; background: #bef264 !important; }
+
+/* beside a map the glow stays lit but holds still */
+main.zv-quiet ~ div .zv-dock-active { animation: none; box-shadow: 0 0 20px rgba(163, 230, 53, 0.7); }
+
+/* ---- night-sky page boards ---- */
+main .zv-hero h1::after { --survey-mark: #bef264; margin-inline: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  main.zv-aurora::before, main h1::after { animation: none !important; }
+  main h1::after, .zv-dock-active { animation: none !important; }
   main :is(button, a).bg-brand::after { display: none; }
 }
 @media print {
-  main.zv-aurora::before, main.zv-aurora::after { display: none; }
+  main.zv-aurora::before { display: none; }
 }

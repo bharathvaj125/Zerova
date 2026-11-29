@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { Chip } from "../components/ui";
 import ThemeSwitch from "../components/ThemeSwitch";
+import LivingBackdrop from "../components/LivingBackdrop";
 import { Emblem, Wordmark } from "../components/brand/Brand";
 import { REPLAY_EVENT } from "../components/brand/IntroSplash";
 import { useAuth, useUser } from "../context/auth";
@@ -99,7 +100,7 @@ function BottomDock() {
   return (
     <div className="relative z-30 flex shrink-0 justify-center border-t border-emerald-900/10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 print:hidden">
       <motion.nav aria-label={`${ROLE_LABEL[user.role]} navigation`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.1 }}
-        className="zv-bar zv-dock max-w-full border border-lime-300/25 shadow-lg shadow-emerald-950/30">
+        className="zv-bar zv-dock max-w-full rounded-3xl border border-lime-300/40">
         <div ref={scroller} className="zv-menu overflow-x-auto rounded-3xl px-2 py-1.5">
           <div className="mx-auto flex w-max">
             {NAV[user.role].map((item) => {
@@ -111,7 +112,7 @@ function BottomDock() {
                   {({ isActive }) => (
                     <>
                       <span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors ${isActive ? "text-[#04210f]" : "text-[#d1fae5] group-hover:bg-white/10 group-hover:text-white"}`}>
-                        {isActive && <motion.span layoutId="menu-glow" className="zv-dock-active absolute inset-0" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                        {isActive && <motion.span layoutId="menu-glow" className="zv-dock-active absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                         <Icon name={item.icon} className="relative h-5 w-5" />
                       </span>
                       <span className={`max-w-full truncate px-1 text-[11px] font-semibold leading-tight ${isActive ? "text-white" : "text-[#ecfdf5]/75 group-hover:text-white"}`}>
@@ -251,7 +252,7 @@ function useSurfaceEffects(page: RefObject<HTMLElement | null>, pathname: string
       line.current?.style.setProperty("--read", String(room > 8 ? box.scrollTop / room : 0));
     };
     read();
-    box.addEventListener("pointermove", light, { passive: true });
+    if (pathname !== "/map" && pathname !== "/authority") box.addEventListener("pointermove", light, { passive: true });
     box.addEventListener("scroll", read, { passive: true });
     return () => { box.removeEventListener("pointermove", light); box.removeEventListener("scroll", read); };
   }, [page, pathname]);
@@ -270,6 +271,8 @@ export default function AppShell() {
 
   const page = useRef<HTMLElement>(null);
   useEffect(() => { page.current?.scrollTo(0, 0); }, [pathname]);
+  // the map pages carry heavy 3D drawing, so they get no decoration that costs graphics time
+  const onMap = pathname === "/map" || pathname === "/authority";
   const progress = useSurfaceEffects(page, pathname);
 
   return (
@@ -299,7 +302,8 @@ export default function AppShell() {
         </div>
       </header>
 
-      <main ref={page} id="page-scroll" className="zv-aurora min-h-0 w-full flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8 print:overflow-visible">
+      <main ref={page} id="page-scroll" className={`zv-aurora ${onMap ? "zv-quiet " : ""}min-h-0 w-full flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8 print:overflow-visible`}>
+        {!onMap && <LivingBackdrop />}
         <div className="mx-auto w-full max-w-7xl">
           {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
           <AnimatePresence mode="wait" initial={false}>

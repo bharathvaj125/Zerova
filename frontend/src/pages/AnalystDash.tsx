@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -168,25 +169,25 @@ export default function AnalystDash() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-5 pb-8">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">District comparison</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Where is the room, and where is the strain?</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Pick a measure to rank the districts, then tap up to three to set them side by side.</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {USE_MOCK && <Chip>Demo data</Chip>}
-          <div role="group" aria-label="Districts to compare" className="inline-flex rounded-full bg-slate-100 p-1 text-sm font-medium">
-            {([["all", "All 33"], ["pilot", "Pilot 4"]] as const).map(([id, label]) => (
-              <button key={id} type="button" aria-pressed={districtFilter === id} onClick={() => { setDistrictFilter(id); setShowAll(false); }} className={`rounded-full px-3.5 py-1.5 ${districtFilter === id ? "bg-brand text-white" : "text-slate-600"}`}>{label}</button>
-            ))}
-          </div>
-          <button type="button" onClick={() => downloadCsv(regions)} disabled={!regions.length} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-light disabled:opacity-50">
-            <DownloadIcon />
-            Download CSV
-          </button>
-        </div>
-      </header>
+      <PageHero
+        eyebrow="District comparison"
+        title="Where is the room, and where is the strain?"
+        text="Pick a measure to rank the districts, then tap up to three to set them side by side."
+        controls={
+          <>
+            {USE_MOCK && <Chip>Demo data</Chip>}
+            <div role="group" aria-label="Districts to compare" className="inline-flex rounded-full border border-white/20 bg-black/30 p-1 text-sm font-semibold">
+              {([["all", "All 33"], ["pilot", "Pilot 4"]] as const).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={districtFilter === id} onClick={() => { setDistrictFilter(id); setShowAll(false); }} className={`rounded-full px-3.5 py-1.5 ${districtFilter === id ? "bg-lime-300 text-[#04210f]" : "text-[#ecfdf5] hover:bg-white/10"}`}>{label}</button>
+              ))}
+            </div>
+            <button type="button" onClick={() => downloadCsv(regions)} disabled={!regions.length} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-lime-300/60 bg-black/30 px-4 text-sm font-semibold text-[#ecfdf5] hover:bg-white/10 disabled:opacity-50">
+              <DownloadIcon />
+              Download CSV
+            </button>
+          </>
+        }
+      />
 
       {loading && <AnalystLoading />}
 

@@ -1,3 +1,4 @@
+import PageHero, { type HeroFact } from "../components/PageHero";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -75,6 +76,19 @@ function getSources(data: PublicView) {
   return sources;
 }
 
+/** The figures shown on the board. One that a district does not have is left out. */
+function heroFacts(data: PublicView, groundwaterLabel: string): HeroFact[] {
+  const stage = data.groundwater_stage_pct?.value ?? null;
+  const people = data.population?.value ?? null;
+  const facts: (HeroFact | null)[] = [
+    stage === null ? null : { label: groundwaterLabel, value: `${stage}% · ${groundwaterClass(stage).label}`, colour: groundwaterClass(stage).colour },
+    data.water_stress?.label ? { label: "Water stress", value: data.water_stress.label, colour: "#38bdf8" } : null,
+    people === null ? null : { label: "People (2025 estimate)", value: people.toLocaleString() },
+    { label: "Data centre projects listed", value: data.projects.length, colour: "#fbbf24" },
+  ];
+  return facts.filter((fact): fact is HeroFact => fact !== null);
+}
+
 export default function PublicDash() {
   const [params, setParams] = useSearchParams();
   const user = useUser();
@@ -98,14 +112,13 @@ export default function PublicDash() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 pb-8 sm:space-y-8">
-      <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">{t("public.viewLabel")}</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            {t("public.heading", { district: data && isMatchingDistrict ? data.district ?? data.name : selectedDistrict?.district ?? "…" })}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{t("public.subheading")}</p>
-          <div className="mt-3 inline-flex gap-1 rounded-lg bg-slate-100 p-1" role="group" aria-label="Language">
+      <PageHero
+        eyebrow={t("public.viewLabel")}
+        title={t("public.heading", { district: data && isMatchingDistrict ? data.district ?? data.name : selectedDistrict?.district ?? "…" })}
+        text={t("public.subheading")}
+        facts={data && isMatchingDistrict ? heroFacts(data, t("public.groundwater")) : []}
+        controls={
+          <div className="inline-flex gap-1 rounded-lg border border-white/20 bg-black/30 p-1" role="group" aria-label="Language">
             {([["en", "English"], ["te", "తెలుగు"]] as const).map(([id, label]) => (
               <button
                 key={id}
@@ -113,30 +126,32 @@ export default function PublicDash() {
                 lang={id}
                 aria-pressed={language === id}
                 onClick={() => setLanguage(id)}
-                className={`rounded-md px-3 py-1 text-sm font-medium ${language === id ? "bg-white text-brand shadow-sm" : "text-slate-600 hover:text-ink"}`}
+                className={`rounded-md px-3 py-1 text-sm font-semibold ${language === id ? "bg-lime-300 text-[#04210f]" : "text-[#ecfdf5] hover:bg-white/10"}`}
               >
                 {label}
               </button>
             ))}
           </div>
-        </div>
-        <div className="w-full sm:max-w-xs">
-          <label htmlFor="district-select" className="mb-1.5 block text-sm font-semibold text-ink">{t("public.chooseDistrict")}</label>
-          <select
-            id="district-select"
-            value={districtId}
-            onChange={(event) => setDistrictId(event.target.value)}
-            disabled={districtsLoading || districts.length === 0}
-            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-ink shadow-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:bg-slate-100"
-          >
-            {districts.length === 0 && <option value={districtId}>{districtsLoading ? "Loading districts…" : "Districts unavailable"}</option>}
-            {districts.map((district) => (
-              <option key={district.id} value={district.id}>{district.district}{district.pilot ? " · Pilot area" : ""}</option>
-            ))}
-          </select>
-          {districtsError && <p className="mt-1 text-sm text-rose-700" role="alert">Could not load districts: {districtsError}</p>}
-        </div>
-      </header>
+        }
+        side={
+          <div>
+            <label htmlFor="district-select" className="mb-1.5 block text-sm font-semibold text-[#ecfdf5]">{t("public.chooseDistrict")}</label>
+            <select
+              id="district-select"
+              value={districtId}
+              onChange={(event) => setDistrictId(event.target.value)}
+              disabled={districtsLoading || districts.length === 0}
+              className="min-h-11 w-full rounded-lg border border-lime-300/50 bg-white px-3 text-sm font-semibold text-ink shadow-sm outline-none focus:ring-2 focus:ring-lime-300 disabled:opacity-70"
+            >
+              {districts.length === 0 && <option value={districtId}>{districtsLoading ? "Loading districts…" : "Districts unavailable"}</option>}
+              {districts.map((district) => (
+                <option key={district.id} value={district.id}>{district.district}{district.pilot ? " · Pilot area" : ""}</option>
+              ))}
+            </select>
+            {districtsError && <p className="mt-1 text-sm text-[#fecdd3]" role="alert">Could not load districts: {districtsError}</p>}
+          </div>
+        }
+      />
 
       {USE_MOCK && <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">Demo data is active. The public dashboard mock currently contains Rangareddy data only.</p>}
 
