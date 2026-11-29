@@ -1,0 +1,133 @@
+﻿district,resource,unit,limit,assumed_in_use,spare_before_approvals,evidence,basis
+Adilabad,Grid power,MW,360.0,252.0,108.0,estimated,"Estimated by Zerova, not official"
+Adilabad,Freshwater,MLD,9.73,4.87,4.86,estimated,"Estimated by Zerova, not official"
+Adilabad,Treated water,MLD,6.89,1.38,5.51,estimated,"Estimated by Zerova, not official"
+Adilabad,Land,ha,,,,unknown,Not available
+Bhadradri,Grid power,MW,5922.0,4145.4,1776.6,estimated,"Estimated by Zerova, not official"
+Bhadradri,Freshwater,MLD,19.21,9.61,9.6,estimated,"Estimated by Zerova, not official"
+Bhadradri,Treated water,MLD,18.87,3.77,15.1,estimated,"Estimated by Zerova, not official"
+Bhadradri,Land,ha,,,,unknown,Not available
+Hyderabad,Grid power,MW,1350.0,945.0,405.0,estimated,"Estimated by Zerova, not official"
+Hyderabad,Freshwater,MLD,0.24,0.12,0.12,estimated,"Estimated by Zerova, not official"
+Hyderabad,Treated water,MLD,38.79,7.76,31.03,estimated,"Estimated by Zerova, not official"
+Hyderabad,Land,ha,,,,unknown,Not available
+Jagtial,Grid power,MW,900.0,630.0,270.0,estimated,"Estimated by Zerova, not official"
+Jagtial,Freshwater,MLD,8.07,4.03,4.04,estimated,"Estimated by Zerova, not official"
+Jagtial,Treated water,MLD,14.97,2.99,11.98,estimated,"Estimated by Zerova, not official"
+Jagtial,Land,ha,,,,unknown,Not available
+Jangaon,Grid power,MW,1944.0,1360.8,583.2,estimated,"Estimated by Zerova, not official"
+Jangaon,Freshwater,MLD,4.01,2.0,2.01,estimated,"Estimated by Zerova, not official"
+Jangaon,Treated water,MLD,8.47,1.69,6.78,estimated,"Estimated by Zerova, not official"
+Jangaon,Land,ha,,,,unknown,Not available
+Jayashankar,Grid power,MW,1377.0,963.9,413.1,estimated,"Estimated by Zerova, not official"
+Jayashankar,Freshwater,MLD,6.44,3.22,3.22,estimated,"Estimated by Zerova, not official"
+Jayashankar,Treated water,MLD,5.09,1.02,4.07,estimated,"Estimated by Zerova, not official"
+Jayashankar,Land,ha,,,,unknown,Not available
+Jogulamba,Grid power,MW,990.0,693.0,297.0,estimated,"Estimated by Zerova, not official"
+Jogulamba,Freshwater,MLD,6.32,3.16,3.16,estimated,"Estimated by Zerova, not official"
+Jogulamba,Treated water,MLD,5.94,1.19,4.75,estimated,"Estimated by Zerova, not official"
+Jogulamba,Land,ha,,,,unknown,Not available
+Kamareddy,Grid power,MW,1530.0,1071.0,459.0,estimated,"Estimated by Zerova, not official"
+Kamareddy,Freshwater,MLD,7.9,3.95,3.95,estimated,"Estimated by Zerova, not official"
+Kamareddy,Treated water,MLD,9.89,1.98,7.91,estimated,"Estimated by Zerova, not official"
+Kamareddy,Land,ha,,,,unknown,Not available
+Karimnagar,Grid power,MW,1917.0,1341.9,575.1,estimated,"Estimated by Zerova, not official"
+Karimnagar,Freshwater,MLD,17.67,8.83,8.84,estimated,"Estimated by Zerova, not official"
+Karimnagar,Treated water,MLD,16.99,3.4,13.59,estimated,"Estimated by Zerova, not official"
+Karimnagar,Land,ha,,,,unknown,Not available
+Khammam,Grid power,MW,1467.0,1026.9,440.1,estimated,"Estimated by Zerova, not official"
+Khammam,Freshwater,MLD,14.23,7.11,7.12,estimated,"Estimated by Zerova, not official"
+Khammam,Treated water,MLD,18.57,3.71,14.86,estimated,"Estimated by Zerova, not official"
+Khammam,Land,ha,,,,unknown,Not available
+Komaram Bheem,Grid power,MW,360.0,252.0,108.0,estimated,"Estimated by Zerova, not official"
+Komaram Bheem,Freshwater,MLD,13.62,6.81,6.81,estimated,"Estimated by Zerova, not official"
+Komaram Bheem,Treated water,MLD,7.18,1.44,5.74,estimated,"Estimated by Zerova, not official"
+Komaram Bheem,Land,ha,,,,unknown,Not available
+Mahabubabad,Grid power,MW,1080.0,756.0,324.0,estimated,"Estimated by Zerova, not official"
+Mahabubabad,Freshwater,MLD,7.08,3.54,3.54,estimated,"Estimated by Zerova, not official"
+Mahabubabad,Treated water,MLD,9.24,1.85,7.39,estimated,"Estimated by Zerova, not official"
+Mahabubabad,Land,ha,,,,unknown,Not available
+Mahabubnagar,Grid power,MW,1710.0,1197.0,513.0,estimated,"Estimated by Zerova, not official"
+Mahabubnagar,Freshwater,MLD,2.56,1.28,1.28,estimated,"Estimated by Zerova, not official"
+Mahabubnagar,Treated water,MLD,11.47,2.29,9.18,estimated,"Estimated by Zerova, not official"
+Mahabubnagar,Land,ha,,,,unknown,Not available
+Mancherial,Grid power,MW,1557.0,1089.9,467.1,estimated,"Estimated by Zerova, not official"
+Mancherial,Freshwater,MLD,15.99,7.99,8.0,estimated,"Estimated by Zerova, not official"
+Mancherial,Treated water,MLD,11.63,2.33,9.3,estimated,"Estimated by Zerova, not official"
+Mancherial,Land,ha,,,,unknown,Not available
+Medak,Grid power,MW,1287.0,900.9,386.1,estimated,"Estimated by Zerova, not official"
+Medak,Freshwater,MLD,4.71,2.36,2.35,estimated,"Estimated by Zerova, not official"
+Medak,Treated water,MLD,9.28,1.86,7.42,estimated,"Estimated by Zerova, not official"
+Medak,Land,ha,,,,unknown,Not available
+Medchal,Grid power,MW,400,250,150,simulated,"Simulated pilot service area, not official"
+Medchal,Freshwater,MLD,2.0,0.6,1.4,simulated,"Simulated pilot service area, not official"
+Medchal,Treated water,MLD,0.5,0.1,0.4,simulated,"Simulated pilot service area, not official"
+Medchal,Land,ha,400,200,200,simulated,"Simulated pilot service area, not official"
+Mulugu,Grid power,MW,360.0,252.0,108.0,estimated,"Estimated by Zerova, not official"
+Mulugu,Freshwater,MLD,10.68,5.34,5.34,estimated,"Estimated by Zerova, not official"
+Mulugu,Treated water,MLD,3.0,0.6,2.4,estimated,"Estimated by Zerova, not official"
+Mulugu,Land,ha,,,,unknown,Not available
+Nagarkurnool,Grid power,MW,4338.0,3036.6,1301.4,estimated,"Estimated by Zerova, not official"
+Nagarkurnool,Freshwater,MLD,11.4,5.7,5.7,estimated,"Estimated by Zerova, not official"
+Nagarkurnool,Treated water,MLD,9.5,1.9,7.6,estimated,"Estimated by Zerova, not official"
+Nagarkurnool,Land,ha,,,,unknown,Not available
+Nalgonda,Grid power,MW,4041.0,2828.7,1212.3,estimated,"Estimated by Zerova, not official"
+Nalgonda,Freshwater,MLD,14.96,7.48,7.48,estimated,"Estimated by Zerova, not official"
+Nalgonda,Treated water,MLD,23.6,4.72,18.88,estimated,"Estimated by Zerova, not official"
+Nalgonda,Land,ha,,,,unknown,Not available
+Narayanpet,Grid power,MW,,,,unknown,Not available
+Narayanpet,Freshwater,MLD,3.92,1.96,1.96,estimated,"Estimated by Zerova, not official"
+Narayanpet,Treated water,MLD,5.59,1.12,4.47,estimated,"Estimated by Zerova, not official"
+Narayanpet,Land,ha,,,,unknown,Not available
+Nirmal,Grid power,MW,1197.0,837.9,359.1,estimated,"Estimated by Zerova, not official"
+Nirmal,Freshwater,MLD,11.14,5.57,5.57,estimated,"Estimated by Zerova, not official"
+Nirmal,Treated water,MLD,8.06,1.61,6.45,estimated,"Estimated by Zerova, not official"
+Nirmal,Land,ha,,,,unknown,Not available
+Nizamabad,Grid power,MW,3924.0,2746.8,1177.2,estimated,"Estimated by Zerova, not official"
+Nizamabad,Freshwater,MLD,9.89,4.95,4.94,estimated,"Estimated by Zerova, not official"
+Nizamabad,Treated water,MLD,17.57,3.51,14.06,estimated,"Estimated by Zerova, not official"
+Nizamabad,Land,ha,,,,unknown,Not available
+Peddapalli,Grid power,MW,3888.0,2721.6,1166.4,estimated,"Estimated by Zerova, not official"
+Peddapalli,Freshwater,MLD,6.82,3.41,3.41,estimated,"Estimated by Zerova, not official"
+Peddapalli,Treated water,MLD,13.14,2.63,10.51,estimated,"Estimated by Zerova, not official"
+Peddapalli,Land,ha,,,,unknown,Not available
+Rajanna Sircilla,Grid power,MW,1197.0,837.9,359.1,estimated,"Estimated by Zerova, not official"
+Rajanna Sircilla,Freshwater,MLD,4.74,2.37,2.37,estimated,"Estimated by Zerova, not official"
+Rajanna Sircilla,Treated water,MLD,7.54,1.51,6.03,estimated,"Estimated by Zerova, not official"
+Rajanna Sircilla,Land,ha,,,,unknown,Not available
+Rangareddy,Grid power,MW,400,310,90,simulated,"Simulated pilot service area, not official"
+Rangareddy,Freshwater,MLD,2.0,1.5,0.5,simulated,"Simulated pilot service area, not official"
+Rangareddy,Treated water,MLD,1.0,0.1,0.9,simulated,"Simulated pilot service area, not official"
+Rangareddy,Land,ha,500,300,200,simulated,"Simulated pilot service area, not official"
+Sangareddy,Grid power,MW,300,200,100,simulated,"Simulated pilot service area, not official"
+Sangareddy,Freshwater,MLD,1.5,1.2,0.3,simulated,"Simulated pilot service area, not official"
+Sangareddy,Treated water,MLD,0.3,0.0,0.3,simulated,"Simulated pilot service area, not official"
+Sangareddy,Land,ha,600,250,350,simulated,"Simulated pilot service area, not official"
+Siddipet,Grid power,MW,3501.0,2450.7,1050.3,estimated,"Estimated by Zerova, not official"
+Siddipet,Freshwater,MLD,5.53,2.77,2.76,estimated,"Estimated by Zerova, not official"
+Siddipet,Treated water,MLD,14.75,2.95,11.8,estimated,"Estimated by Zerova, not official"
+Siddipet,Land,ha,,,,unknown,Not available
+Suryapet,Grid power,MW,1737.0,1215.9,521.1,estimated,"Estimated by Zerova, not official"
+Suryapet,Freshwater,MLD,9.75,4.87,4.88,estimated,"Estimated by Zerova, not official"
+Suryapet,Treated water,MLD,14.29,2.86,11.43,estimated,"Estimated by Zerova, not official"
+Suryapet,Land,ha,,,,unknown,Not available
+Vikarabad,Grid power,MW,1530.0,1071.0,459.0,estimated,"Estimated by Zerova, not official"
+Vikarabad,Freshwater,MLD,7.58,3.79,3.79,estimated,"Estimated by Zerova, not official"
+Vikarabad,Treated water,MLD,11.43,2.29,9.14,estimated,"Estimated by Zerova, not official"
+Vikarabad,Land,ha,,,,unknown,Not available
+Wanaparthy,Grid power,MW,1827.0,1278.9,548.1,estimated,"Estimated by Zerova, not official"
+Wanaparthy,Freshwater,MLD,7.39,3.7,3.69,estimated,"Estimated by Zerova, not official"
+Wanaparthy,Treated water,MLD,6.38,1.28,5.1,estimated,"Estimated by Zerova, not official"
+Wanaparthy,Land,ha,,,,unknown,Not available
+Warangal (R),Grid power,MW,900.0,630.0,270.0,estimated,"Estimated by Zerova, not official"
+Warangal (R),Freshwater,MLD,5.75,2.87,2.88,estimated,"Estimated by Zerova, not official"
+Warangal (R),Treated water,MLD,8.54,1.71,6.83,estimated,"Estimated by Zerova, not official"
+Warangal (R),Land,ha,,,,unknown,Not available
+Warangal (U),Grid power,MW,2367.0,1656.9,710.1,estimated,"Estimated by Zerova, not official"
+Warangal (U),Freshwater,MLD,5.53,2.77,2.76,estimated,"Estimated by Zerova, not official"
+Warangal (U),Treated water,MLD,15.14,3.03,12.11,estimated,"Estimated by Zerova, not official"
+Warangal (U),Land,ha,,,,unknown,Not available
+Yadadri Bhongiri,Grid power,MW,,180,,unknown,Not available
+Yadadri Bhongiri,Freshwater,MLD,3.0,1.0,2.0,simulated,"Simulated pilot service area, not official"
+Yadadri Bhongiri,Treated water,MLD,,,,unknown,Not available
+Yadadri Bhongiri,Land,ha,800,300,500,simulated,"Simulated pilot service area, not official"

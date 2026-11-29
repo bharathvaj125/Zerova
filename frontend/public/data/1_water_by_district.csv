@@ -1,0 +1,34 @@
+﻿district,groundwater_extraction_pct,groundwater_category,groundwater_available_for_future_use_mld,water_stress_score_0_to_5,water_stress_class,reservoirs_mapped,sewage_plants_mapped,sources
+Adilabad,35.72,safe,973.3,3.15,High (40-80%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Bhadradri,31.69,safe,1921.3,1.82,Low - Medium (10-20%),6,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Hyderabad,102.79,over_exploited,23.6,5.0,Extremely High (>80%),9,6,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Jagtial,40.22,safe,806.9,3.78,High (40-80%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Jangaon,57.8,safe,400.7,4.61,Extremely High (>80%),12,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Jayashankar,43.0,safe,643.8,2.33,Medium - High (20-40%),2,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Jogulamba,34.65,safe,632.0,1.8,Low - Medium (10-20%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Kamareddy,52.28,safe,789.8,4.98,Extremely High (>80%),6,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Karimnagar,27.73,safe,1766.9,4.97,Extremely High (>80%),3,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Khammam,45.45,safe,1422.9,3.95,High (40-80%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Komaram Bheem,15.92,safe,1361.6,2.32,Medium - High (20-40%),2,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Mahabubabad,54.19,safe,707.7,3.72,High (40-80%),3,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Mahabubnagar,70.57,semi_critical,255.7,1.74,Low - Medium (10-20%),4,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Mancherial,28.19,safe,1598.9,2.23,Medium - High (20-40%),3,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Medak,63.47,safe,471.1,5.0,Extremely High (>80%),4,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Medchal,71.7,semi_critical,102.3,5.0,Extremely High (>80%),21,5,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Mulugu,23.4,safe,1068.2,1.9,Low - Medium (10-20%),5,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Nagarkurnool,43.65,safe,1140.4,4.95,Extremely High (>80%),0,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Nalgonda,52.35,safe,1496.1,5.0,Extremely High (>80%),2,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Narayanpet,43.39,safe,392.1,0.06,Low (<10%),1,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Nirmal,36.42,safe,1114.3,3.1,High (40-80%),4,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Nizamabad,55.83,safe,989.3,3.49,High (40-80%),4,3,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Peddapalli,45.38,safe,682.2,4.3,Extremely High (>80%),4,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Rajanna Sircilla,62.02,safe,473.5,4.97,Extremely High (>80%),7,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Rangareddy,66.48,safe,514.4,5.0,Extremely High (>80%),49,4,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Sangareddy,51.73,safe,511.6,4.96,Extremely High (>80%),11,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Siddipet,67.33,safe,553.3,5.0,Extremely High (>80%),8,2,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Suryapet,36.83,safe,974.6,4.18,Extremely High (>80%),4,1,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Vikarabad,41.83,safe,758.5,3.6,High (40-80%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Wanaparthy,40.56,safe,739.1,0.85,Low (<10%),12,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Warangal (R),54.96,safe,574.8,4.3,Extremely High (>80%),1,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Warangal (U),60.39,safe,553.3,4.78,Extremely High (>80%),7,5,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap
+Yadadri Bhongiri,64.81,safe,832.8,5.0,Extremely High (>80%),14,0,CGWB 2024; WRI Aqueduct 4.0; OpenStreetMap

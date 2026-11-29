@@ -1,5 +1,7 @@
 # Zerova data
 
+See **[DATA_GUIDE.md](DATA_GUIDE.md)** for which CSV files are used, what for, and how the data is categorised.
+
 The API reads `data/frozen/<file>` and falls back to `data/demo/<file>` (simulated) when a frozen file is missing.
 Every value carries an evidence type: **reported** (from a published source), **estimated** (computed from
 reported data, e.g. straight-line distances), **assumed** (editable preset), **simulated** (demo-only), or
@@ -17,6 +19,8 @@ backend/.venv/Scripts/python data/scripts/fetch_population_facilities.py   # Wor
 backend/.venv/Scripts/python data/scripts/parse_aqueduct.py     # WRI Aqueduct water stress (262 MB download)
 backend/.venv/Scripts/python data/scripts/build_frozen.py       # regions, sites, facilities
 backend/.venv/Scripts/python data/scripts/fetch_landcover.py    # satellite land cover per site (needs sites.json)
+backend/.venv/Scripts/python data/scripts/build_district_facts.py  # district counts for maps and dashboards
+backend/.venv/Scripts/python data/scripts/export_csv.py         # category CSVs offered for download
 cd backend && .venv/Scripts/python scripts/export_mocks.py      # keep frontend mocks in sync
 ```
 
@@ -29,7 +33,7 @@ Downloads are cached in `data/raw/` (not committed). Delete a cached file to dow
 | `frozen/districts.geojson` | geoBoundaries gbOpen IND ADM2 (simplified), 2021 boundaries from lgdirectory.gov.in, clipped to Telangana (33 districts) | ODbL 1.0 | reported |
 | `frozen/telangana.geojson` | geoBoundaries gbOpen IND ADM1 | ODbL 1.0 | reported |
 | `frozen/substations.geojson`, `power_plants`, `power_lines`, `reservoirs`, `stp`, `industrial_areas`, `osm_datacentres` | OpenStreetMap via Overpass API | ODbL 1.0, "© OpenStreetMap contributors" | reported (coverage varies) |
-| `frozen/regions.json` | One region per district. The 4 pilot districts (Rangareddy, Medchal, Sangareddy, Yadadri Bhongiri) carry **simulated** grid / water / land limits from `demo/regions.json`; all others are unknown | — | simulated / unknown |
+| `frozen/regions.json` | One region per district. The 4 pilot districts (Rangareddy, Medchal, Sangareddy, Yadadri Bhongiri) carry **simulated** limits from `demo/regions.json`; the other 29 carry Zerova **estimates** for grid, freshwater and treated water (not official); their land limit is unknown | — | simulated / estimated / unknown |
 | `frozen/sites.json` | Demo sites A–D placed in pilot districts (simulated) + real leads from `templates/candidate_sites_manual.csv` | — | simulated / reported |
 | `frozen/facilities.json` | 43 Telangana data centres: [India data centre research inventory](https://github.com/pdez90/india-datacentre-ej) (38, CC BY-NC 4.0), [India AI Data Center Tracker](https://github.com/PantinaRajesh/india-ai-datacenter-tracker) (MIT, only projects not already listed), OSM data centres not near a listed one, plus `templates/benefits_manual.csv` | per source | reported |
 | `templates/groundwater_manual.csv` | Stage of groundwater extraction for all 33 districts, CGWB "Dynamic Ground Water Resources of Telangana State, 2024", Annexure-II ([report](https://cgwb.gov.in/cgwbpnm/publication-detail/1541)) | Government of India | reported |
@@ -43,7 +47,8 @@ Downloads are cached in `data/raw/` (not committed). Delete a cached file to dow
 |---|---|---|
 | `candidate_sites_manual.csv` | Land leads: location, acres, price, government or private, zoning, listing, source link, date checked | Invest Telangana, TGIIC, India Industrial Land Bank |
 | `benefits_manual.csv` | Announced data centre projects: operator, district, MW, investment, jobs promised, date, source link | Government and operator announcements |
-| `groundwater_manual.csv` | Stage of groundwater extraction (%) per district | CGWB Dynamic Ground Water Resources assessment 2025, Telangana |
+| `groundwater_manual.csv` | Written by `parse_cgwb.py`: stage of extraction (%) and water available for future use per district | CGWB Dynamic Ground Water Resources of Telangana State, 2024 |
+| `tgiic_vacant_plots.csv` | Vacant industrial plots per district (21 listed) | TGIIC district-wise vacant plots table |
 
 Leave a cell blank when the number is not published. After filling a sheet, re-run `build_frozen.py`.
 

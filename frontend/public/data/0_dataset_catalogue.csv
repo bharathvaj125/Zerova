@@ -1,0 +1,20 @@
+﻿category,dataset,input_format,file_in_repo,records_used,used_for,evidence,source,licence,limitation
+Boundaries,District boundaries,GeoJSON,data/frozen/districts.geojson,33 districts,Maps; placing every point in a district,reported,geoBoundaries,ODbL 1.0,Simplified shapes
+Water,Groundwater assessment 2024,"PDF, extracted to CSV",data/templates/groundwater_manual.csv,33 districts,"Groundwater category, site screening, freshwater estimate",reported,CGWB,Government of India,"District level, not plot level"
+Water,Baseline water stress,Geodatabase,data/frozen/water_stress.json,33 districts,District water stress on maps and dashboards,reported,WRI Aqueduct 4.0,CC BY 4.0,"Risk indicator, not a water volume"
+Water,Reservoirs and sewage plants,OpenStreetMap API,"data/frozen/reservoirs.geojson, stp.geojson","213 reservoirs, 33 sewage plants",Distance to water; map layers; district counts,reported,OpenStreetMap,ODbL 1.0,Incomplete mapping; no capacity
+Power,"Substations, lines and power plants",OpenStreetMap API,"data/frozen/substations, power_lines, power_plants .geojson","823 substations, 1928 line segments, 325 plants",Grid connection screening; map layers; power estimate,reported,OpenStreetMap,ODbL 1.0,Many have no voltage; no spare capacity
+Land,TGIIC vacant plots,"Web table, copied to CSV",data/templates/tgiic_vacant_plots.csv,21 districts,Shown beside limits; not used as a land limit,reported,TGIIC,Public portal,No date on the table; 12 districts not listed
+Land,Land leads,CSV typed by hand,data/templates/candidate_sites_manual.csv,6 leads,Candidate sites,reported,TGIIC / Invest Telangana portal home pages,Public portals,Coordinates and links not verified; no area or price
+Land,Industrial estates,OpenStreetMap API,data/frozen/industrial_areas.geojson,"224 mapped, 7 used as sites",Candidate sites and map layer,reported,OpenStreetMap,ODbL 1.0,"Single points, no boundaries"
+Land,Satellite land cover 2021,Raster,data/frozen/land_cover.json,13 sites,Raises to-confirm flags around real sites,estimated,ESA WorldCover,CC BY 4.0,Not zoning or ownership
+People,Population 2025,Raster,data/frozen/population.json,33 districts,Density; treated water estimate,estimated,WorldPop R2025A,CC BY 4.0,"Modelled, not a census"
+Data centres,India data centre research inventory,CSV downloaded,data/raw/dc_inventory.csv (not committed),38 Telangana records,Existing and planned data centres,reported,pdez90/india-datacentre-ej,CC BY-NC 4.0 (non-commercial),Many have no published MW
+Data centres,India AI data centre tracker,JSON,data/raw/ai_dc_tracker.json (not committed),2 added,Projects missing from the inventory,reported,PantinaRajesh/india-ai-datacenter-tracker,MIT,Announcements
+Data centres,OpenStreetMap data centres,OpenStreetMap API,data/frozen/osm_datacentres.geojson,3 added,Facilities missing from both lists,reported,OpenStreetMap,ODbL 1.0,Little detail
+Data centres,Announced benefits sheet,CSV typed by hand,data/templates/benefits_manual.csv,6 rows,Jobs and investment where disclosed,reported,Announcements,Public,No jobs or investment figures filled in; mostly portal home pages
+Capacity limits,Pilot limits,JSON written by the team,data/demo/regions.json,4 districts,Verdicts and scores in pilot districts,simulated,Zerova,Demo data,Not utility figures
+Capacity limits,District estimates,Calculated,data/frozen/regions.json,29 districts,"Spare capacity, scores and rejections",estimated,Zerova formulas,Our assumptions,Not official; no land limit
+Emissions,Grid emission factor,"PDF, one value typed in",backend/app/constants.py,1 value,Carbon footprint,reported,CEA CO2 Baseline Database v22.0,Government of India,National grid average
+Emissions,Water and land intensity of generation,Published values typed in,backend/app/constants.py,2 values,Off-site water and land footprint,assumed,NREL; UNU-INWEH,Public research,Not India specific
+Demo,Demo sites and requests,JSON written by the team,"data/demo/sites.json, applications.json","4 sites, 6 requests",Showing the full flow,simulated,Zerova,Demo data,Made up

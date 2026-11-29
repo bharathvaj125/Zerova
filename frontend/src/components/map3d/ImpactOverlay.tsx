@@ -69,6 +69,8 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
   const { coord, proposal, footprint, verdict, projPressure, mode, activeTab, regionId } = props;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapRef | null>(null);
+  // off: the campus is drawn solid over a map with its buildings hidden. on: only its outline, over what is really there
+  const [showExisting, setShowExisting] = useState(false);
   const side = campusSide(footprint);
 
   const syncBasemapLayers = useCallback(() => {
@@ -76,7 +78,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
     if (!map) return;
     const style = map.getStyle();
     if (!style?.layers) return;
-    const hideBuildings = mode === "campus";
+    const hideBuildings = mode === "campus" && !showExisting;
     for (const layer of style.layers) {
       if (layer.type === "fill-extrusion" || layer.id.toLowerCase().includes("building")) {
         try {
@@ -86,7 +88,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
         }
       }
     }
-  }, [mode]);
+  }, [mode, showExisting]);
 
   useEffect(() => {
     syncBasemapLayers();
@@ -154,8 +156,15 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
 
   // Rebuilt only when their own inputs change: the clock ticks many times a second.
   const campus = useMemo<Layer[]>(
-    () => (mode === "campus" ? campusLayers({ coord, footprint, proposal, angle, colour: [colour[0], colour[1], colour[2], 255] }) : []),
-    [mode, coord[0], coord[1], footprint, proposal, colour, angle], // eslint-disable-line react-hooks/exhaustive-deps
+    () => {
+      if (mode !== "campus") return [];
+      const drawn = campusLayers({ coord, footprint, proposal, angle, colour: [colour[0], colour[1], colour[2], 255] });
+      if (!showExisting) return drawn;
+      // keep just the campus edge, flat and empty, so the roads and buildings under it can be seen
+      return drawn.filter((layer) => layer.id === "campus-ground")
+        .map((layer) => layer.clone({ id: "campus-outline", extruded: false, filled: false, getLineWidth: 4 } as never));
+    },
+    [mode, coord[0], coord[1], footprint, proposal, colour, angle, showExisting], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const district = useMemo<Layer[]>(
     () => (mode !== "district" ? [] : [
@@ -246,6 +255,14 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
           onStyleData={syncBasemapLayers}
         />
       </DeckGL>
+      {mode === "campus" && footprint && (
+        <div className="absolute left-3 top-3 max-w-[min(17rem,calc(100%-13.5rem))] rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-[11px] leading-4 text-amber-900 shadow-md max-sm:top-14 max-sm:max-w-[calc(100%-1.5rem)]" data-campus-notice>
+          <p><strong>Not a real plot layout.</strong> {showExisting ? "The outline shows approximate size over the mapped roads and buildings. The map may miss some." : "Existing buildings are hidden, and the drawing covers roads."}</p>
+          <button type="button" role="switch" aria-checked={showExisting} onClick={() => setShowExisting((v) => !v)} className="mt-1.5 rounded-md border border-amber-400 bg-white px-2 py-1 text-xs font-semibold text-ink hover:bg-amber-100">
+            {showExisting ? "Show the campus drawing" : "Show what is there now"}
+          </button>
+        </div>
+      )}
       {mode === "campus" && footprint && (
         <div className="pointer-events-none absolute bottom-3 left-3 max-w-[min(20rem,calc(100%-1.5rem))] rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[11px] leading-4 text-ink shadow-md" data-campus-facts>
           <p className="text-sm font-bold">{proposal.campus_acres} acres · {proposal.it_mw} MW</p>

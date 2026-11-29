@@ -189,7 +189,12 @@ export default function Methodology() {
           {tab === "footprint" && <Calculator />}
           {tab === "score" && <ScoreRules />}
           {tab === "estimates" && <Estimates />}
-          {tab === "sources" && <Sources />}
+          {tab === "sources" && (
+            <div className="space-y-4">
+              <Downloads />
+              <Sources />
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -212,6 +217,38 @@ function Estimates() {
         ))}
       </div>
     </div>
+  );
+}
+
+const DOWNLOADS = [
+  { file: "0_dataset_catalogue", title: "Dataset catalogue", text: "Source, format, licence, use and limits of each dataset", rows: 19 },
+  { file: "1_water_by_district", title: "Water", text: "Groundwater, water stress, reservoirs, sewage plants", rows: 33 },
+  { file: "2_power_by_district", title: "Power", text: "Mapped substations and power plants", rows: 33 },
+  { file: "3_land_by_district", title: "Land", text: "District area and TGIIC vacant plots", rows: 33 },
+  { file: "4_people_by_district", title: "People", text: "Population and density", rows: 33 },
+  { file: "5_capacity_limits_by_district", title: "Capacity limits", text: "Simulated and estimated limits, not official", rows: 132 },
+  { file: "6_candidate_sites", title: "Candidate sites", text: "Where each site came from", rows: 17 },
+  { file: "7_data_centres", title: "Data centres", text: "Status, capacity and source. Includes CC BY-NC data", rows: 43 },
+  { file: "8_rules_and_assumptions", title: "Rules and assumptions", text: "Factors, thresholds and estimate settings", rows: 44 },
+];
+
+function Downloads() {
+  return (
+    <section aria-label="Download the data" className={panel}>
+      <h2 className="font-semibold text-ink">Download the data by category (CSV)</h2>
+      <p className="mt-1 text-sm text-muted">Exports of the figures the app uses, not the original source files. District data from OpenStreetMap is © OpenStreetMap contributors (ODbL).</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {DOWNLOADS.map((d) => (
+          <li key={d.file}>
+            <a href={`/data/${d.file}.csv`} download className="flex h-full flex-col rounded-xl border border-slate-200 p-3 transition hover:border-brand hover:bg-brand-light">
+              <span className="text-sm font-semibold text-ink">{d.title} ↓</span>
+              <span className="mt-0.5 flex-1 text-xs leading-5 text-muted">{d.text}</span>
+              <span className="mt-1 text-xs font-semibold text-brand">{d.rows} rows</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
