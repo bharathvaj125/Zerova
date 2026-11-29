@@ -48,8 +48,7 @@ export function obstacleShapes(layers: Record<"building" | "water" | "waterway" 
   const out: Shape[] = [];
   const seen = new Set<string>();
 
-  const add = (kind: Obstacle, paths: number[][][], area: boolean, pad: number, dedupKey?: string) => {
-    if (dedupKey && seen.has(dedupKey)) return;
+  const add = (kind: Obstacle, paths: number[][][], area: boolean, pad: number) => {
     const moved = paths.map((path) => path.map(toMetres));
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const path of moved) for (const [x, y] of path) {
@@ -59,21 +58,24 @@ export function obstacleShapes(layers: Record<"building" | "water" | "waterway" 
       if (y > maxY) maxY = y;
     }
     if (minX > MAX_OBSTACLE_DIST || maxX < -MAX_OBSTACLE_DIST || minY > MAX_OBSTACLE_DIST || maxY < -MAX_OBSTACLE_DIST) return;
-    if (dedupKey) seen.add(dedupKey);
+    // Deduplicate only identical geometry across repeated tile queries — never by feature.id,
+    // which OpenFreeMap/Planetiler reuses across tiles for clipped roads and merged MultiPolygons.
+    const p0 = moved[0]?.[0];
+    if (!p0) return;
+    const geomKey = `${kind}:${Math.round(minX)},${Math.round(minY)},${Math.round(maxX)},${Math.round(maxY)},${Math.round(p0[0])},${Math.round(p0[1])}`;
+    if (seen.has(geomKey)) return;
+    seen.add(geomKey);
     out.push({ kind, paths: moved, area, pad: pad + CLEARANCE, box: [minX, minY, maxX, maxY] });
   };
 
   const each = (feature: TileFeature, kind: Obstacle, linePad: number) => {
     const { type, coordinates } = feature.geometry;
-    const baseKey = feature.id != null ? `${kind}:${feature.id}` : undefined;
-    if (type === "Polygon") add(kind, coordinates as number[][][], true, 0, baseKey);
+    if (type === "Polygon") add(kind, coordinates as number[][][], true, 0);
     else if (type === "MultiPolygon") {
-      const polys = coordinates as number[][][][];
-      for (let i = 0; i < polys.length; i += 1) add(kind, polys[i], true, 0, baseKey ? `${baseKey}:${i}` : undefined);
-    } else if (type === "LineString") add(kind, [coordinates as number[][]], false, linePad, baseKey);
+      for (const poly of coordinates as number[][][][]) add(kind, poly, true, 0);
+    } else if (type === "LineString") add(kind, [coordinates as number[][]], false, linePad);
     else if (type === "MultiLineString") {
-      const lines = coordinates as number[][][];
-      for (let i = 0; i < lines.length; i += 1) add(kind, [lines[i]], false, linePad, baseKey ? `${baseKey}:${i}` : undefined);
+      for (const line of coordinates as number[][][]) add(kind, [line], false, linePad);
     }
   };
 
@@ -179,7 +181,7 @@ export function corners({ centre: [cx, cy], width, height, angle }: Rect): Point
  * (what is on screen): ground that has not been loaded would look empty.
  */
 export function nearestClear(shapes: Shape[], size: { width: number; height: number }, angle: number,
-  visible: (corner: Point) => boolean, maxMetres = 900, step = 50): Rect | null {
+  visible: (corner: Point) => boolean, maxMetres = 900, step = 40): Rect | null {
   const candidates: Point[] = [[0, 0]];
   for (let x = -maxMetres; x <= maxMetres; x += step) {
     for (let y = -maxMetres; y <= maxMetres; y += step) {
