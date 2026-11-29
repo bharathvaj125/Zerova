@@ -13,7 +13,8 @@ import { FlyToInterpolator, WebMercatorViewport, type Layer, type MapViewState }
 import { PathLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import Map, { type MapRef } from "react-map-gl/maplibre";
 import type { FeatureCollection, Footprint, NearbyFeature, Proposal, Verdict } from "../../types";
-import { campusAngle, campusFacts, campusLayers, campusSide } from "./campus";
+import { STRETCH, campusAngle, campusFacts, campusLayers, campusSide } from "./campus";
+import { covered, metresFrom, nearestClear, obstacleShapes, type Obstacle, type Rect, type TileFeature } from "./clearGround";
 import { CONNECTION_STYLE } from "./explore/config";
 import { C, districtPressureLayer, drawRingLayers } from "./ImpactLayers";
 
@@ -64,39 +65,110 @@ function useClock(running: boolean): number {
   return phase;
 }
 
+interface Placement {
+  key: string;
+  status: "checking" | "clear" | "moved" | "none" | "unchecked";
+  rect?: Rect;
+  /** what the outline covers on the site point itself */
+  over?: Obstacle[];
+  movedM?: number;
+  pitchClear?: boolean;
+}
+
+function placementText(placed: Placement, atSite: boolean): string {
+  const over = placed.over?.length ? `mapped ${placed.over.join(", ").replace(/, ([^,]*)$/, " and $1")}` : "";
+  if (placed.status === "checking") return "Checking the map for buildings, roads and water. Showing the outline only.";
+  if (placed.status === "unchecked") return "The map could not be checked here, so only the outline is shown.";
+  if (placed.status === "none") return `No open space of this size was found nearby on screen${over ? `: on the site point it would cover ${over}` : ""}. Showing the outline only.`;
+  if (atSite) return over ? `The outline on the site point covers ${over}.` : "The outline on the site point covers no mapped building, road or water.";
+  const clear = "covering no building, road or water shown on this map, which can miss some";
+  if (placed.status === "clear") return `The drawing is on the site point, ${clear}.`;
+  return `The drawing is moved ${placed.movedM} m from the site point to ground ${clear}. Scores still use the site point.`;
+}
+
 export default function ImpactOverlay(props: ImpactOverlayProps) {
   const { dark } = useTheme();
   const { coord, proposal, footprint, verdict, projPressure, mode, activeTab, regionId } = props;
   const box = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapRef | null>(null);
-  // off: the campus is drawn solid over a map with its buildings hidden. on: only its outline, over what is really there
-  const [showExisting, setShowExisting] = useState(false);
+  // where the campus can be drawn without covering anything on the map; atSite shows its outline on the site point
+  const [placement, setPlacement] = useState<Placement>({ key: "", status: "checking" });
+  const [atSite, setAtSite] = useState(false);
   const side = campusSide(footprint);
 
-  const syncBasemapLayers = useCallback(() => {
-    const map = mapRef.current?.getMap();
-    if (!map) return;
-    const style = map.getStyle();
-    if (!style?.layers) return;
-    const hideBuildings = mode === "campus" && !showExisting;
-    for (const layer of style.layers) {
-      if (layer.type === "fill-extrusion" || layer.id.toLowerCase().includes("building")) {
-        try {
-          map.setLayoutProperty(layer.id, "visibility", hideBuildings ? "none" : "visible");
-        } catch {
-          // ignore layers that do not support layout visibility
-        }
-      }
-    }
-  }, [mode, showExisting]);
-
-  useEffect(() => {
-    syncBasemapLayers();
-  }, [syncBasemapLayers, dark]);
   const shown = useMemo(() => connectionsFor(activeTab, props.connections), [activeTab, props.connections]);
   const substation = props.connections.find((f) => f.kind === "substation") ?? null;
   const angle = campusAngle(coord, substation ? [substation.lon, substation.lat] : null);
   const facts = campusFacts(footprint, proposal.it_mw);
+
+  // --- placement ---
+  const placeKey = mode === "campus" && footprint ? [coord[0], coord[1], side, angle, dark].join("|") : "";
+  const placed: Placement = placement.key === placeKey ? placement : { key: placeKey, status: "checking" };
+  const onOpenGround = !atSite && (placed.status === "clear" || placed.status === "moved") && placed.rect !== undefined;
+  const drawCoord: Coord2 = onOpenGround ? metresFrom(coord).toCoord(placed.rect!.centre) : coord;
+  const drawAngle = onOpenGround ? placed.rect!.angle : angle;
+
+  useEffect(() => {
+    setAtSite(false);
+    if (!placeKey) return;
+    let tries = 0;
+    let lastView = "";
+    const finish = (result: Omit<Placement, "key">) => {
+      window.clearInterval(timer);
+      setPlacement({ key: placeKey, ...result });
+    };
+    const timer = window.setInterval(() => {
+      tries += 1;
+      if (tries > 40) return finish({ status: "unchecked" });
+      const map = mapRef.current?.getMap();
+      if (!map) return;
+      // wait for the camera to stop and for the tiles under it to arrive
+      const view = `${map.getCenter().toArray().join()}|${map.getZoom()}`;
+      if (view !== lastView) {
+        lastView = view;
+        return;
+      }
+      // the map starts at a default 300 x 150 before it is laid out; what is "on screen" is wrong until it fits its box
+      const frameSize = box.current?.getBoundingClientRect();
+      const mapSize = map.getContainer();
+      if (!frameSize || Math.abs(mapSize.clientWidth - frameSize.width) > 4 || Math.abs(mapSize.clientHeight - frameSize.height) > 4
+        || Math.abs(map.getCanvas().clientWidth - frameSize.width) > 4) {
+        map.resize();
+        lastView = "";
+        return;
+      }
+      if (!map.getSource("openmaptiles") || !map.areTilesLoaded() || map.getZoom() < 13.5) return;
+      const read = (sourceLayer: string) => map.querySourceFeatures("openmaptiles", { sourceLayer }) as unknown as TileFeature[];
+      const tiles = { building: read("building"), water: read("water"), waterway: read("waterway"), transportation: read("transportation") };
+      // no roads at all means the map data is not there to check against
+      if (!tiles.transportation.length) return;
+      const shapes = obstacleShapes(tiles, coord);
+      const size = { width: side * STRETCH, height: side / STRETCH };
+      const { clientWidth: wide, clientHeight: high } = map.getContainer();
+      const { toCoord } = metresFrom(coord);
+      // only ground that is on screen has been loaded; also keep clear of the two text boxes
+      const visible = (corner: [number, number]) => {
+        const { x, y } = map.project(toCoord(corner));
+        const underText = wide > 640 && x < 340 && (y > high - 115 || y < 110);
+        return x > wide * 0.03 && x < wide * 0.97 && y > high * 0.04 && y < high * 0.96 && !underText;
+      };
+      const over = covered(shapes, { centre: [0, 0], ...size, angle });
+      const rect = nearestClear(shapes, size, angle, visible);
+      if (!rect) {
+        // pull back and search a wider area; buildings are only in the tiles from zoom 14
+        if (map.getZoom() > 14.3) {
+          lastView = "";
+          setViewState((v) => ({ ...v, zoom: Math.max(v.zoom - 0.9, 14.1), transitionDuration: 0 }));
+          return;
+        }
+        return finish({ status: "none", over });
+      }
+      const movedM = Math.round(Math.hypot(...rect.centre) / 10) * 10;
+      const pitch = { centre: [rect.centre[0], rect.centre[1] - side * 0.82 - 80] as [number, number], width: 105, height: 68, angle: 0 };
+      finish({ status: movedM < 20 ? "clear" : "moved", rect, over, movedM, pitchClear: covered(shapes, pitch).length === 0 });
+    }, 700);
+    return () => window.clearInterval(timer);
+  }, [placeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- camera ---
   const homeView = useCallback((): Partial<MapViewState> => {
@@ -158,13 +230,33 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
   const campus = useMemo<Layer[]>(
     () => {
       if (mode !== "campus") return [];
-      const drawn = campusLayers({ coord, footprint, proposal, angle, colour: [colour[0], colour[1], colour[2], 255] });
-      if (!showExisting) return drawn;
-      // keep just the campus edge, flat and empty, so the roads and buildings under it can be seen
-      return drawn.filter((layer) => layer.id === "campus-ground")
-        .map((layer) => layer.clone({ id: "campus-outline", extruded: false, filled: false, getLineWidth: 4 } as never));
+      const drawn = campusLayers({ coord: drawCoord, footprint, proposal, angle: drawAngle, colour: [colour[0], colour[1], colour[2], 255] });
+      if (!onOpenGround) {
+        // just the campus edge, flat and empty, so whatever is under it can be seen
+        return drawn.filter((layer) => layer.id === "campus-ground")
+          .map((layer) => layer.clone({ id: "campus-outline", extruded: false, filled: false, getLineWidth: 4 } as never));
+      }
+      const solid = drawn.filter((layer) => layer.id !== "campus-pitch" || placed.pitchClear);
+      if (placed.status !== "moved") return solid;
+      return [
+        ...solid,
+        new PathLayer<{ path: Coord2[] }>({
+          id: "campus-moved-line", data: [{ path: [coord, drawCoord] }], getPath: (d) => d.path,
+          getColor: [217, 119, 6, 255], getWidth: 2.5, widthUnits: "pixels", parameters: { depthCompare: "always" },
+        }),
+        new ScatterplotLayer<{ position: Coord2 }>({
+          id: "campus-site-point", data: [{ position: coord }], getPosition: (d) => d.position, radiusUnits: "pixels", getRadius: 7,
+          getFillColor: [217, 119, 6, 255], stroked: true, getLineColor: [255, 255, 255, 255], lineWidthUnits: "pixels",
+          getLineWidth: 3, parameters: { depthCompare: "always" },
+        }),
+        new TextLayer<{ position: Coord2 }>({
+          id: "campus-site-label", data: [{ position: coord }], getPosition: (d) => d.position, getText: () => "Site point",
+          getSize: 12, fontWeight: 700, getPixelOffset: [0, 18], getColor: [15, 23, 42, 255], background: true,
+          getBackgroundColor: [255, 255, 255, 235], backgroundPadding: [5, 3], billboard: true, parameters: { depthCompare: "always" },
+        }),
+      ];
     },
-    [mode, coord[0], coord[1], footprint, proposal, colour, angle, showExisting], // eslint-disable-line react-hooks/exhaustive-deps
+    [mode, coord[0], coord[1], drawCoord[0], drawCoord[1], drawAngle, onOpenGround, placed.status, placed.pitchClear, footprint, proposal, colour], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const district = useMemo<Layer[]>(
     () => (mode !== "district" ? [] : [
@@ -195,7 +287,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
   if (mode === "campus") {
     layers = [
       ...drawRingLayers({
-        coord, baseRadiusM: side * 0.62, phase,
+        coord: drawCoord, baseRadiusM: side * 0.62, phase,
         water: activeTab !== "electricity", power: activeTab !== "water",
       }),
       ...campus,
@@ -248,27 +340,24 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
             ? { text: `${object.name ?? CONNECTION_STYLE[object.kind].label}\n${object.km} km, straight line`, style: { fontSize: "12px", whiteSpace: "pre-line", borderRadius: "8px" } }
             : null}
       >
-        <Map
-          ref={mapRef}
-          mapStyle={dark ? DARK_BASEMAP : BASEMAP}
-          onLoad={syncBasemapLayers}
-          onStyleData={syncBasemapLayers}
-        />
+        <Map ref={mapRef} mapStyle={dark ? DARK_BASEMAP : BASEMAP} />
       </DeckGL>
       {mode === "campus" && footprint && (
-        <div className="absolute left-3 top-3 max-w-[min(17rem,calc(100%-13.5rem))] rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-[11px] leading-4 text-amber-900 shadow-md max-sm:top-14 max-sm:max-w-[calc(100%-1.5rem)]" data-campus-notice>
-          <p><strong>Not a real plot layout.</strong> {showExisting ? "The outline shows approximate size over the mapped roads and buildings. The map may miss some." : "Existing buildings are hidden, and the drawing covers roads."}</p>
-          <button type="button" role="switch" aria-checked={showExisting} onClick={() => setShowExisting((v) => !v)} className="mt-1.5 rounded-md border border-amber-400 bg-white px-2 py-1 text-xs font-semibold text-ink hover:bg-amber-100">
-            {showExisting ? "Show the campus drawing" : "Show what is there now"}
-          </button>
+        <div className="absolute left-3 top-3 max-w-[min(18rem,calc(100%-13.5rem))] rounded-xl border border-amber-300 bg-amber-50/95 px-3 py-2 text-[11px] leading-4 text-amber-900 shadow-md max-sm:top-14 max-sm:max-w-[calc(100%-1.5rem)]" data-campus-notice={placed.status} role="status">
+          <p><strong>Not a verified plot.</strong> {placementText(placed, atSite)}</p>
+          {(placed.status === "moved" || placed.status === "clear") && (
+            <button type="button" role="switch" aria-checked={atSite} onClick={() => setAtSite((v) => !v)} className="mt-1.5 rounded-md border border-amber-400 bg-white px-2 py-1 text-xs font-semibold text-ink hover:bg-amber-100">
+              {atSite ? "Show the campus drawing" : "Show the outline on the site point"}
+            </button>
+          )}
         </div>
       )}
       {mode === "campus" && footprint && (
         <div className="pointer-events-none absolute bottom-3 left-3 max-w-[min(20rem,calc(100%-1.5rem))] rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[11px] leading-4 text-ink shadow-md" data-campus-facts>
           <p className="text-sm font-bold">{proposal.campus_acres} acres · {proposal.it_mw} MW</p>
-          <p>About {facts.length} m × {facts.width} m, or {facts.pitches.toFixed(1)} football pitches (the green one is drawn for scale).</p>
+          <p>About {facts.length} m × {facts.width} m, or {facts.pitches.toFixed(1)} football pitches{onOpenGround && placed.pitchClear ? " (the green one is drawn for scale)" : ""}.</p>
           <p>Buildings about {facts.hallM2.toLocaleString()} m²{facts.floors > 1 ? <strong className="text-amber-700">, needing about {facts.floors} storeys: the land is tight for this load</strong> : ", on one storey"}.</p>
-          <p className="hidden text-muted sm:block">{substation ? `Substation yard faces the nearest mapped substation, ${substation.km} km away.` : "No mapped substation here, so it is drawn north-up."} Shape and buildings are illustrative.</p>
+          <p className="hidden text-muted sm:block">{!substation ? "No mapped substation here." : drawAngle === angle ? `Substation yard faces the nearest mapped substation, ${substation.km} km from the site point.` : `Turned to fit the open ground. Nearest mapped substation: ${substation.km} km from the site point.`} Shape and buildings are illustrative.</p>
         </div>
       )}
       {/* camera controls */}

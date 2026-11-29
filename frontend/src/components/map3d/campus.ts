@@ -22,7 +22,7 @@ export const HALL_M2_PER_MW = 400;
 const PITCH_M2 = 105 * 68;
 /** Share of the campus the halls can cover on one storey in this layout. */
 const HALL_COVER = 0.58 * 0.84 * 0.82 * 0.68;
-const STRETCH = 1.2; // drawn a little longer than it is wide, with the same area
+export const STRETCH = 1.2; // drawn a little longer than it is wide, with the same area
 const YARD = { east: 0.32, north: -0.29 };
 
 /** Measures behind the drawing, shown beside the map. */
