@@ -25,7 +25,7 @@ datasets. They are in `frontend/public/data/` and downloadable from the app (Met
 
 | File | Category | Rows |
 |---|---|---|
-| `0_dataset_catalogue.csv` | Every dataset: format, source, licence, use, limitation | 19 |
+| `0_dataset_catalogue.csv` | Every dataset: format, source, licence, use, limitation | 22 |
 | `1_water_by_district.csv` | Water | 33 |
 | `2_power_by_district.csv` | Power | 33 |
 | `3_land_by_district.csv` | Land | 33 |
@@ -33,11 +33,19 @@ datasets. They are in `frontend/public/data/` and downloadable from the app (Met
 | `5_capacity_limits_by_district.csv` | Capacity limits (4 resources x 33 districts) | 132 |
 | `6_candidate_sites.csv` | Candidate sites | 17 |
 | `7_data_centres.csv` | Data centres | 43 |
-| `8_rules_and_assumptions.csv` | Factors, presets, thresholds, weights, estimate assumptions | 44 |
+| `8_rules_and_assumptions.csv` | Factors, presets, thresholds, weights, estimate assumptions | 47 |
 
 ## How the data is split
 
-**By subject:** boundaries, water, power, land, people, data centres, capacity limits, emissions, demo.
+**By subject:** boundaries, water, power, land, people, environment, data centres, capacity limits, emissions, demo.
+
+## Environment warnings (OpenStreetMap)
+
+2,432 river and canal segments, 296 forest and woodland areas (patches under 0.05 km² left out), and the mapped
+protected areas (`data/scripts/fetch_environment.py`). A non-demo site or clicked point gets a "check this"
+warning for a river or canal within **0.5 km**, forest within **1 km**, or a protected area within **5 km**.
+These distances are our screening choices, **not legal buffers**. A warning holds a site at "to confirm"; it
+never excludes it, changes its score, or counts a river as water supply. **No warning does not mean clear.**
 
 **By how far to trust it** (the badge in the app):
 
@@ -79,7 +87,7 @@ sources -> data/scripts (fetch, parse) -> data/frozen + data/templates
 1. Works out a project's power, water, land and carbon from its inputs and the assumed factors.
 2. Adds that demand to the district's use and compares it with the limit: warning from 80%, breach from 100%.
 3. Scores 0 to 100 using the weakest known resource. Any unknown limit means it cannot be approved.
-4. Screens each site's zoning, ownership, groundwater and distance to water and power, then ranks sites.
+4. Screens each site's zoning, ownership, groundwater, distance to water and power, and nature warnings, then ranks sites.
 5. Projects 2026 to 2055 under three assumed growth rates with a Monte Carlo simulation (5,000 runs).
 6. Optionally has a language model write advice in words. It does not calculate the scores. Without an API
    key, template text is used; the live site had no key when this guide was written.

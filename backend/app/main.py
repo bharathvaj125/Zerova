@@ -24,7 +24,7 @@ from .schemas import (Application, ApplicationCreate, Choice, ApplicationDecisio
                       SiteVerification, User)
 
 # Render deploys only when something under backend/ changes. After a data-only change (data/), bump this version.
-app = FastAPI(title="Zerova API", version="1.2.0")
+app = FastAPI(title="Zerova API", version="1.3.0")
 origins = os.environ.get("ZEROVA_CORS_ORIGINS", "*").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 store.init()
@@ -35,7 +35,7 @@ PLANNERS = Depends(auth.require("company", "authority"))
 PUBLIC_STATUSES = ("under_review", "approved", "conditional")
 
 LAYERS = {"districts", "telangana", "substations", "power_plants", "power_lines", "reservoirs", "stp",
-          "industrial_areas"}
+          "industrial_areas", "waterways", "forests", "protected_areas"}
 
 
 @app.get("/api/health")

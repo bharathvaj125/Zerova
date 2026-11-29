@@ -95,6 +95,17 @@ class LandCover(BaseModel):
     source_id: Optional[str] = None
 
 
+class NatureCheck(BaseModel):
+    """Straight-line distance to the nearest mapped river or canal, forest and protected area. 0 means inside."""
+    waterway_km: Num
+    waterway_name: Optional[str] = None
+    forest_km: Num
+    forest_name: Optional[str] = None
+    protected_km: Num
+    protected_name: Optional[str] = None
+    flags: list[str] = []
+
+
 class LandCheck(BaseModel):
     zoning: Literal["industrial", "it_ites", "agricultural", "residential", "conservation", "unknown"]
     ownership: Literal["government", "private", "unknown"]
@@ -103,6 +114,7 @@ class LandCheck(BaseModel):
     area_acres: Num
     price_cr: Num
     land_cover: Optional[LandCover] = None
+    nature: Optional[NatureCheck] = None
 
 
 class WaterCheck(BaseModel):

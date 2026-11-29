@@ -43,6 +43,7 @@ type Selection =
 const FEATURE_TITLES: Record<string, string> = {
   sold: "Sold site (no longer offered)", reservoirs: "Reservoir", stp: "Sewage treatment plant", substations: "Substation", power_lines: "Transmission line",
   power_plants: "Power plant", industrial_areas: "Mapped industrial area", datacentres: "Existing data centre",
+  waterways: "River or canal", forests: "Forest or woodland", protected_areas: "Protected area",
 };
 
 // each map layer is downloaded once, the first time a view needs it
@@ -110,7 +111,7 @@ export default function MapExplore() {
   const [viewState, setViewState] = useState<MapViewState>(STATE_VIEW);
   const [measureKey, setMeasureKey] = useState<MeasureKey>("groundwater");
   const [show, setShow] = useState({
-    unsuitable: true, datacentres: !planner, reservoirs: true, stp: true,
+    unsuitable: true, datacentres: !planner, reservoirs: true, stp: true, waterways: true, forests: true, protected: true,
     lines: true, substations: true, plants: true, small: false, industrial: false,
   });
   const flip = (key: keyof typeof show) => setShow((s) => ({ ...s, [key]: !s[key] }));
@@ -132,6 +133,9 @@ export default function MapExplore() {
   const groundwater = useLayer("groundwater", mode === "water");
   const reservoirs = useLayer("reservoirs", mode === "water" && show.reservoirs);
   const stp = useLayer("stp", mode === "water" && show.stp);
+  const waterways = useLayer("waterways", mode === "water" && show.waterways);
+  const forests = useLayer("forests", mode === "land" && show.forests);
+  const protectedAreas = useLayer("protected_areas", mode === "land" && show.protected);
   const powerLines = useLayer("power_lines", mode === "power" && show.lines);
   const substations = useLayer("substations", mode === "power" && show.substations);
   const powerPlants = useLayer("power_plants", mode === "power" && show.plants);
@@ -290,7 +294,7 @@ export default function MapExplore() {
 
   const layers = exploreLayers({
     mode, districts, groundwater, reservoirs, stp, substations: mainSubstations, powerLines: mainLines,
-    powerPlants: mainPlants, industrial, datacentres,
+    powerPlants: mainPlants, industrial, datacentres, waterways, forests, protectedAreas,
     sold: soldSites, sites: mode === "impact" ? [] : shownSites, topIds, selectedSite, selectedDistrict: selectedDistrictId,
     connections, districtColumns,
   });
@@ -353,6 +357,7 @@ export default function MapExplore() {
           <ul>
             <KeyRow swatch={CONNECTION_STYLE.reservoir.swatch} label="Reservoirs" checked={show.reservoirs} onToggle={() => flip("reservoirs")} />
             <KeyRow swatch={CONNECTION_STYLE.stp.swatch} label="Sewage treatment plants" checked={show.stp} onToggle={() => flip("stp")} />
+            <KeyRow swatch="bg-blue-700" shape="rounded-sm" label="Rivers and canals (warnings only, not a supply)" checked={show.waterways} onToggle={() => flip("waterways")} />
             <KeyRow swatch="bg-violet-500" label="Existing data centres" checked={show.datacentres} onToggle={() => flip("datacentres")} />
           </ul>
           {planner && <ul className="mt-2"><KeyRow swatch="bg-white border-2 border-slate-900" label="Listed site" /></ul>}
@@ -389,6 +394,8 @@ export default function MapExplore() {
           <ul>{Object.values(OWNER_STYLE).map((s) => <KeyRow key={s.label} swatch={s.swatch} label={s.label} />)}</ul>
           <ul className="mt-2">
             <KeyRow swatch="bg-stone-500" label="Show other mapped industrial areas" checked={show.industrial} onToggle={() => flip("industrial")} />
+            <KeyRow swatch="bg-green-800" shape="rounded-sm" label="Mapped forests and woodland" checked={show.forests} onToggle={() => flip("forests")} />
+            <KeyRow swatch="bg-amber-600" shape="rounded-sm" label="Mapped protected areas" checked={show.protected} onToggle={() => flip("protected")} />
           </ul>
           <p className="mt-3 text-[11px] leading-4 text-gray-500">
             Zoning is shown for the listed sites only. We hold no district-wide zoning map, so open land around them is not classified.

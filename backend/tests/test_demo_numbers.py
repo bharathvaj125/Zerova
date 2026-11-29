@@ -374,3 +374,13 @@ def test_nearby_features_have_positions(monkeypatch, tmp_path):
     assert client.get("/api/sites/demo-site-a/nearby").json()["card_uses_simulated"]
     assert client.get("/api/verify-point", params={"lat": 17.14, "lon": 78.41}).json()["nearby"]
     assert client.get("/api/sites/nope/nearby").status_code == 404
+
+
+def test_nature_warnings_apply_to_real_sites_only_and_block_a_plain_approve():
+    from app.data_loader import list_sites
+    from app.engine.verify import site_open_checks, verify_site
+    sites = list_sites()
+    assert all(verify_site(s)[0].nature is None for s in sites if s["evidence"] == "simulated")
+    flagged = [s for s in sites if (verify_site(s)[0].nature or None) and verify_site(s)[0].nature.flags]
+    assert flagged
+    assert "nearby river, canal, forest or protected area" in site_open_checks(flagged[0]["id"])[1]

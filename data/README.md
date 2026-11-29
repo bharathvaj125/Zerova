@@ -14,6 +14,7 @@ Run from the repo root with the backend virtual environment:
 ```bash
 backend/.venv/Scripts/python data/scripts/fetch_boundaries.py   # districts
 backend/.venv/Scripts/python data/scripts/fetch_osm.py          # infrastructure layers
+backend/.venv/Scripts/python data/scripts/fetch_environment.py  # rivers, canals, forests, protected areas
 backend/.venv/Scripts/python data/scripts/parse_cgwb.py         # district groundwater (CGWB 2024 PDF)
 backend/.venv/Scripts/python data/scripts/fetch_population_facilities.py   # WorldPop + data centre inventories
 backend/.venv/Scripts/python data/scripts/parse_aqueduct.py     # WRI Aqueduct water stress (262 MB download)

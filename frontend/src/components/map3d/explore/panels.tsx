@@ -175,6 +175,19 @@ export function SiteDetails({ site, nearby, loadingNearby }: { site: SiteVerific
           {site.land.land_cover.flag ? `. Check: ${site.land.land_cover.flag}` : ""}
         </p>
       )}
+      {site.land.nature && (
+        <>
+          <SectionTitle>Nature warnings</SectionTitle>
+          {site.land.nature.flags.length > 0 ? (
+            <ul className="space-y-1">
+              {site.land.nature.flags.map((flag) => <li key={flag} className="rounded bg-amber-50 px-2 py-1 text-[11px] leading-4 text-amber-900">{flag}</li>)}
+            </ul>
+          ) : (
+            <p className="text-[11px] leading-4 text-gray-600">Nothing mapped within our warning distances.</p>
+          )}
+          <p className="mt-1 text-[11px] leading-4 text-gray-500">From OpenStreetMap, which can miss features. No warning does not mean the site is clear, and the distances are not legal buffers.</p>
+        </>
+      )}
       <SectionTitle>Water</SectionTitle>
       <div className="rounded-lg bg-gray-50 px-2 py-1">
         <Row label="Groundwater" value={words(site.water.groundwater)} />

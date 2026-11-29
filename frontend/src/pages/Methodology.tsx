@@ -136,6 +136,15 @@ const SOURCES: SourceRow[] = [
     usage: "Grid, freshwater and treated-water limits and existing use. Formulas are in the District estimates tab. Land is not estimated",
   },
   {
+    name: "OpenStreetMap rivers, canals, forests and protected areas",
+    url: "https://www.openstreetmap.org/copyright",
+    domain: "openstreetmap.org",
+    date: "2026-11-29",
+    licence: "ODbL 1.0",
+    evidence: "reported",
+    usage: "Warnings only: river or canal within 0.5 km, forest within 1 km, protected area within 5 km of a non-demo site or clicked point. Our screening distances, not legal buffers. No warning does not mean clear",
+  },
+  {
     name: "TGIIC district-wise vacant plots",
     url: "https://tgiic.telangana.gov.in/PMVacantPlots/DistWisePMVacantData",
     domain: "tgiic.telangana.gov.in",
@@ -221,7 +230,7 @@ function Estimates() {
 }
 
 const DOWNLOADS = [
-  { file: "0_dataset_catalogue", title: "Dataset catalogue", text: "Source, format, licence, use and limits of each dataset", rows: 19 },
+  { file: "0_dataset_catalogue", title: "Dataset catalogue", text: "Source, format, licence, use and limits of each dataset", rows: 22 },
   { file: "1_water_by_district", title: "Water", text: "Groundwater, water stress, reservoirs, sewage plants", rows: 33 },
   { file: "2_power_by_district", title: "Power", text: "Mapped substations and power plants", rows: 33 },
   { file: "3_land_by_district", title: "Land", text: "District area and TGIIC vacant plots", rows: 33 },
@@ -229,7 +238,7 @@ const DOWNLOADS = [
   { file: "5_capacity_limits_by_district", title: "Capacity limits", text: "Simulated and estimated limits, not official", rows: 132 },
   { file: "6_candidate_sites", title: "Candidate sites", text: "Where each site came from", rows: 17 },
   { file: "7_data_centres", title: "Data centres", text: "Status, capacity and source. Includes CC BY-NC data", rows: 43 },
-  { file: "8_rules_and_assumptions", title: "Rules and assumptions", text: "Factors, thresholds and estimate settings", rows: 44 },
+  { file: "8_rules_and_assumptions", title: "Rules and assumptions", text: "Factors, thresholds and estimate settings", rows: 47 },
 ];
 
 function Downloads() {

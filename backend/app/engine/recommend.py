@@ -153,6 +153,10 @@ def recommend(req: Requirements, region_of=get_region, sold: frozenset = frozens
         if land.land_cover and land.land_cover.flag and group != "excluded":
             group = "to_confirm" if group == "viable" else group
             reasons.append(f"Satellite land cover (2021): {land.land_cover.flag}")
+        # a warning never excludes a site or changes its score: it holds it at "to confirm"
+        if land.nature and land.nature.flags and group != "excluded":
+            group = "to_confirm" if group == "viable" else group
+            reasons.extend(f"Check: {flag}" for flag in land.nature.flags)
         # a requirement that cannot be checked is not a pass
         unchecked = []
         if req.min_acres and land.area_acres.value is None:

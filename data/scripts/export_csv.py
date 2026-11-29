@@ -15,6 +15,7 @@ FROZEN, TEMPLATES, DEMO = ROOT / "data" / "frozen", ROOT / "data" / "templates",
 OUT = ROOT / "frontend" / "public" / "data"
 sys.path.insert(0, str(ROOT / "backend"))
 from app import constants as C  # noqa: E402
+from app.engine.nature import nature_check  # noqa: E402
 from app.engine.verify import groundwater_category  # noqa: E402
 
 
@@ -92,10 +93,15 @@ def main():
                   else "Team land-lead sheet (typed by hand, unverified)" if s["id"] in leads
                   else "OpenStreetMap industrial estate (single point)")
         c = cover.get(s["id"], {})
+        nature = None if s["evidence"] == "simulated" else nature_check(s["lon"], s["lat"])
         sites.append({"site_id": s["id"], "name": s["name"], "district": s["district"], "lat": s["lat"], "lon": s["lon"],
                       "origin": origin, "zoning": s["land"]["zoning"], "ownership": s["land"]["ownership"],
                       "listing": s["land"]["listing"], "evidence": s["evidence"],
-                      "land_cover_dominant_500m": c.get("dominant"), "land_cover_flag": c.get("flag")})
+                      "land_cover_dominant_500m": c.get("dominant"), "land_cover_flag": c.get("flag"),
+                      "river_or_canal_km": nature and nature.waterway_km.value,
+                      "forest_km": nature and nature.forest_km.value,
+                      "protected_area_km": nature and nature.protected_km.value,
+                      "nature_warnings": nature and " | ".join(nature.flags)})
     counts["sites"] = write("6_candidate_sites.csv", sites)
 
     counts["datacentres"] = write("7_data_centres.csv", [
@@ -131,6 +137,8 @@ def main():
         rule("District estimates", name.lower(), float(re.search(rf"^{name} = ([\d.]+)", build, re.M).group(1)))
     for kv, mva in ((400, 630), (220, 300), (132, 100)):
         rule("District estimates", f"assumed capacity of a substation reaching {kv} kV", mva, "MVA")
+    for key, km in C.NATURE_WARNING_KM.items():
+        rule("Nature warnings", f"warn when a mapped {key} is within", km, "km", "assumed", "Screening choice, not a legal buffer")
     counts["rules"] = write("8_rules_and_assumptions.csv", rules)
 
     n = lambda name: len(read(f"{name}.geojson")["features"])  # noqa: E731
@@ -146,6 +154,15 @@ def main():
         ("Water", "Reservoirs and sewage plants", "OpenStreetMap API", "data/frozen/reservoirs.geojson, stp.geojson",
          f"{n('reservoirs')} reservoirs, {n('stp')} sewage plants", "Distance to water; map layers; district counts", "reported",
          "OpenStreetMap", "ODbL 1.0", "Incomplete mapping; no capacity"),
+        ("Environment", "Rivers and canals", "OpenStreetMap API", "data/frozen/waterways.geojson", f"{n('waterways')} line segments",
+         "Map layer; warning near a site. Not counted as water supply", "reported", "OpenStreetMap", "ODbL 1.0",
+         "May miss features; says nothing about flow or permission to draw water"),
+        ("Environment", "Forests and woodland", "OpenStreetMap API", "data/frozen/forests.geojson", f"{n('forests')} areas",
+         "Map layer; warning near a site", "reported", "OpenStreetMap", "ODbL 1.0",
+         "Not the legal forest boundary; small patches left out"),
+        ("Environment", "Protected areas", "OpenStreetMap API", "data/frozen/protected_areas.geojson", f"{n('protected_areas')} areas",
+         "Map layer; warning near a site", "reported", "OpenStreetMap", "ODbL 1.0",
+         "Not the notified legal boundary; may be incomplete"),
         ("Power", "Substations, lines and power plants", "OpenStreetMap API", "data/frozen/substations, power_lines, power_plants .geojson",
          f"{n('substations')} substations, {n('power_lines')} line segments, {n('power_plants')} plants",
          "Grid connection screening; map layers; power estimate", "reported", "OpenStreetMap", "ODbL 1.0",

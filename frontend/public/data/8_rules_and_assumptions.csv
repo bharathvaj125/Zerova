@@ -43,3 +43,6 @@ District estimates,reclaimed_in_use,0.2,,assumed,
 District estimates,assumed capacity of a substation reaching 400 kV,630,MVA,assumed,
 District estimates,assumed capacity of a substation reaching 220 kV,300,MVA,assumed,
 District estimates,assumed capacity of a substation reaching 132 kV,100,MVA,assumed,
+Nature warnings,warn when a mapped waterway is within,0.5,km,assumed,"Screening choice, not a legal buffer"
+Nature warnings,warn when a mapped forest is within,1.0,km,assumed,"Screening choice, not a legal buffer"
+Nature warnings,warn when a mapped protected is within,5.0,km,assumed,"Screening choice, not a legal buffer"

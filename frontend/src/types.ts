@@ -92,8 +92,19 @@ export interface LandCover {
   source_id?: string | null;
 }
 
+export interface NatureCheck {
+  waterway_km: Num;
+  waterway_name: string | null;
+  forest_km: Num;
+  forest_name: string | null;
+  protected_km: Num;
+  protected_name: string | null;
+  flags: string[];
+}
+
 export interface LandCheck {
   land_cover?: LandCover | null;
+  nature?: NatureCheck | null;
   zoning: "industrial" | "it_ites" | "agricultural" | "residential" | "conservation" | "unknown";
   ownership: "government" | "private" | "unknown";
   listing: "available" | "allotted" | "lead" | "unknown";
@@ -330,7 +341,7 @@ export interface Suggestion {
 
 export type LayerName =
   | "districts" | "telangana" | "sites" | "datacentres" | "substations" | "power_plants"
-  | "power_lines" | "reservoirs" | "stp" | "industrial_areas" | "groundwater";
+  | "power_lines" | "reservoirs" | "stp" | "industrial_areas" | "groundwater" | "waterways" | "forests" | "protected_areas";
 
 export type FeatureCollection = {
   type: "FeatureCollection";

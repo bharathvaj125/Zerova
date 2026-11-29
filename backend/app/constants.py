@@ -47,6 +47,10 @@ GROUNDWATER_CATEGORIES = [(70, "safe"), (90, "semi_critical"), (100, "critical")
 CONNECTION_MAX_KM = 10
 CONNECTION_MIN_KV = 132
 
+# Nature warnings: flag a real site when a mapped feature is this close (km). Our screening choices, not legal buffers.
+NATURE_WARNING_KM = {"waterway": 0.5, "forest": 1.0, "protected": 5.0}
+NATURE_SEARCH_KM = 25  # nothing further than this is reported
+
 # Site fit used to rank sites (weights and distance curves are assumed, shown to the company as a breakdown)
 SITE_FIT_WEIGHTS = {"environment": 0.4, "power_access": 0.2, "water_access": 0.2, "evidence_known": 0.2}
 POWER_DISTANCE_POINTS = [(2, 100), (10, 60), (25, 0)]   # km to the nearest substation -> score

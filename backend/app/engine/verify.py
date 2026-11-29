@@ -11,6 +11,7 @@ from typing import Optional
 
 from ..constants import CONNECTION_MAX_KM, CONNECTION_MIN_KV, FACTORS, GROUNDWATER_CATEGORIES
 from ..data_loader import get_region, load
+from .nature import nature_check
 from ..schemas import LandCheck, Num, PowerCheck, WaterCheck
 
 
@@ -127,6 +128,8 @@ def site_open_checks(site_id: Optional[str], reclaimed_share: float = 0) -> tupl
         items.append("land status")
     if land.land_cover and land.land_cover.flag:
         items.append("land cover around the site")
+    if land.nature and land.nature.flags:
+        items.append("nearby river, canal, forest or protected area")
     if water.bulk_supply != "available":
         items.append("water supply")
     if water.groundwater == "unknown":
@@ -205,7 +208,9 @@ def _verify(site: dict) -> tuple[LandCheck, WaterCheck, PowerCheck]:
                      listing=L.get("listing", "unknown"),
                      route=land_route(L.get("zoning", "unknown"), L.get("ownership", "unknown")),
                      area_acres=_n(L.get("area_acres"), "acres"), price_cr=_n(L.get("price_cr"), "INR crore"),
-                     land_cover=_land_cover().get(site.get("id")))
+                     land_cover=_land_cover().get(site.get("id")),
+                     # demo sites sit at made-up points, so what is mapped around them says nothing
+                     nature=None if site.get("evidence") == "simulated" else nature_check(lon, lat))
 
     stage = _n(W.get("groundwater_stage_pct") or region.get("groundwater_stage_pct"), "%")
     res = nearest("reservoirs", lon, lat)

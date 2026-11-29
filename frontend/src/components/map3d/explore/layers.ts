@@ -36,6 +36,9 @@ export interface LayerInput {
   powerLines: FeatureCollection | null;
   powerPlants: FeatureCollection | null;
   industrial: FeatureCollection | null;
+  waterways: FeatureCollection | null;
+  forests: FeatureCollection | null;
+  protectedAreas: FeatureCollection | null;
   datacentres: FeatureCollection | null;
   sites: SiteVerification[];
   /** Sites already approved for someone: shown, never suggested. */
@@ -118,6 +121,22 @@ export function exploreLayers(input: LayerInput): Layer[] {
       updateTriggers: { getPosition: input.districtColumns, getText: input.districtColumns },
     }));
     return layers;
+  }
+
+  // ---- nature: shapes sit under the dots ----
+  const areas = (id: string, data: FeatureCollection | null, fill: Rgba, edge: Rgba) => data && layers.push(new GeoJsonLayer({
+    id, data: data as never, pickable: true, getFillColor: fill, getLineColor: edge, lineWidthMinPixels: 1,
+  }));
+  if (mode === "land") {
+    areas("forests", input.forests, [22, 101, 52, 80], [22, 101, 52, 180]);
+    areas("protected_areas", input.protectedAreas, [217, 119, 6, 55], [180, 83, 9, 230]);
+  }
+  if (mode === "water" && input.waterways) {
+    layers.push(new PathLayer<Feature>({
+      id: "waterways", data: features(input.waterways), getPath: (f) => f.geometry.coordinates,
+      getColor: (f) => (String(f.properties.kind) === "river" ? [29, 78, 216, 230] : [14, 116, 144, 190]),
+      getWidth: (f) => (String(f.properties.kind) === "river" ? 2.6 : 1.4), widthUnits: "pixels", pickable: true, autoHighlight: true,
+    }));
   }
 
   // ---- water ----
