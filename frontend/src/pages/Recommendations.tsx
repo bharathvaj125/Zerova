@@ -5,6 +5,7 @@ import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { DEFAULT_REQUIREMENTS, describeRequirements, loadRequirements } from "../lib/requirements";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge, VerdictBadge } from "../components/ui";
+import RegionNotice, { regionOutcome, useDistrictName } from "../components/RegionNotice";
 import type { Evidence, Num, Requirements, SiteVerification, Status } from "../types";
 
 const GROUPS: {
@@ -61,6 +62,7 @@ export default function Recommendations() {
   const saved = useMemo(() => (location.state as Requirements | null) ?? loadRequirements(), [location.state]);
   const requirements = saved ?? DEFAULT_REQUIREMENTS;
   const { data, loading, error } = useApi(() => api.recommend(requirements), [requirements]);
+  const district = useDistrictName(requirements.region);
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 pb-8">
@@ -91,29 +93,25 @@ export default function Recommendations() {
         </Card>
       )}
 
-      {data && !loading && <Results sites={data} pickedDistrict={Boolean(requirements.region)} />}
+      {data && !loading && <Results sites={data} pickedDistrict={Boolean(requirements.region)} district={district} />}
     </div>
   );
 }
 
-function Results({ sites, pickedDistrict }: { sites: SiteVerification[]; pickedDistrict: boolean }) {
+function Results({ sites, pickedDistrict, district }: { sites: SiteVerification[]; pickedDistrict: boolean; district: string }) {
   const local = sites.filter((site) => site.in_region !== false);
   const elsewhere = sites.filter((site) => site.in_region === false && site.group !== "excluded").slice(0, ELSEWHERE_SHOWN);
   const localUsable = local.filter((site) => site.group !== "excluded");
-  const best = localUsable[0] ?? elsewhere[0];
+  // a site that works as requested elsewhere comes before one at home that only works with a different design
+  const asRequested = (site: SiteVerification) => site.group === "viable" || site.group === "to_confirm";
+  const best = localUsable.find(asRequested) ?? elsewhere.find(asRequested) ?? localUsable[0] ?? elsewhere[0];
+  const outcome = pickedDistrict ? regionOutcome(local) : "available";
 
   return (
     <div className="space-y-9">
-      {pickedDistrict && localUsable.length === 0 && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-          {local.length === 0
-            ? "We hold no listed industrial site in your chosen district."
-            : "No listed site in your chosen district meets these requirements."}{" "}
-          The nearest and best alternatives from other districts are shown below.
-        </p>
-      )}
+      {pickedDistrict && <RegionNotice district={district} local={local} hasAlternatives={elsewhere.length > 0} />}
 
-      {best ? <BestMatch site={best} /> : (
+      {best ? <BestMatch site={best} label={pickedDistrict && best.in_region === false ? `Best alternative, outside ${district}` : "Best match"} /> : (
         <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="status">
           No listed site meets these requirements. Try a smaller area or a smaller IT load.
         </p>
@@ -132,7 +130,7 @@ function Results({ sites, pickedDistrict }: { sites: SiteVerification[]; pickedD
 
       {pickedDistrict && elsewhere.length > 0 && (
         <section aria-labelledby="group-elsewhere">
-          <GroupHeading id="group-elsewhere" title="Other districts to consider" status="unknown" description="The best sites outside your chosen district, with their distance from its centre." />
+          <GroupHeading id="group-elsewhere" title={outcome === "available" ? "Other districts to consider" : `Alternatives outside ${district}`} status="unknown" description={`These are not in ${district}. Each shows its distance from the district centre.`} />
           <CardGrid sites={elsewhere} />
         </section>
       )}
@@ -166,10 +164,10 @@ function CardGrid({ sites }: { sites: SiteVerification[] }) {
   );
 }
 
-function BestMatch({ site }: { site: SiteVerification }) {
+function BestMatch({ site, label }: { site: SiteVerification; label: string }) {
   return (
-    <section aria-label="Best match" className="rounded-xl border border-brand/30 bg-brand-light px-4 py-4 sm:px-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-brand">Best match</p>
+    <section aria-label={label} className="rounded-xl border border-brand/30 bg-brand-light px-4 py-4 sm:px-5">
+      <p className="text-xs font-bold uppercase tracking-wider text-brand">{label}</p>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-lg font-semibold text-ink">{site.name}</h2>
         <span className="text-sm text-muted">{site.district}</span>

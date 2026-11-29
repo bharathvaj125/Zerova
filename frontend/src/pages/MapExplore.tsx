@@ -19,6 +19,7 @@ import {
   ZONING_STYLE, CONNECTION_STYLE, type LonLat, type Mode,
 } from "../components/map3d/explore/config";
 import { exploreLayers, type DistrictColumn } from "../components/map3d/explore/layers";
+import RegionNotice, { useDistrictName } from "../components/RegionNotice";
 import { LIMIT_NOTE, MEASURES, type MeasureKey } from "../lib/districtMeasures";
 import {
   BackButton, DistrictDetails, FeatureDetails, KeyRow, SectionTitle, SiteDetails, SiteList, type DistrictRow,
@@ -122,6 +123,7 @@ export default function MapExplore() {
 
   // ---- data ----
   const [saved] = useState(loadRequirements);
+  const chosenDistrict = useDistrictName(saved?.region);
   const recs = useApi<SiteVerification[]>(() => (planner ? api.recommend(saved ?? EXAMPLE_REQUIREMENTS) : Promise.resolve([])), []);
   const summary = useApi(() => api.analystSummary(), []);
   const allSites = useApi(() => (planner ? api.layer("sites") : Promise.resolve(null)), []);
@@ -336,13 +338,13 @@ export default function MapExplore() {
           </ul>
           <SectionTitle>Sites, best first</SectionTitle>
           {recs.loading && <p className="text-xs text-gray-500">Checking sites…</p>}
-          <SiteList sites={localSites.filter((s) => s.group !== "excluded")} topIds={topIds} onSelect={selectSite} />
-          {!recs.loading && localSites.every((s) => s.group === "excluded") && (
-            <p className="text-xs text-gray-600">No listed site in your district fits. Nearby alternatives are below.</p>
+          {!recs.loading && saved?.region && sites.length > 0 && (
+            <div className="mb-2"><RegionNotice compact district={chosenDistrict} local={localSites} hasAlternatives={otherSites.length > 0} /></div>
           )}
+          <SiteList sites={localSites.filter((s) => s.group !== "excluded")} topIds={topIds} onSelect={selectSite} />
           {otherSites.length > 0 && (
             <>
-              <SectionTitle>Other districts</SectionTitle>
+              <SectionTitle>{saved?.region ? `Alternatives outside ${chosenDistrict}` : "Other districts"}</SectionTitle>
               <SiteList sites={otherSites} topIds={topIds} onSelect={selectSite} />
             </>
           )}
