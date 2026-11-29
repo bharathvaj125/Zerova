@@ -26,7 +26,7 @@ const GOVT_STEPS: StepItem[] = [
     step: 2,
     title: "Submit online land allotment application & EMD",
     detail:
-      "File the online allotment application on TGIIC / TG-iPASS with company profile, Detailed Project Report (DPR), utility load projections, and Earnest Money Deposit (EMD).",
+      "File the online allotment application on TGIIC / TG-iPASS with the applicant's profile, Detailed Project Report (DPR), utility load projections, and Earnest Money Deposit (EMD).",
     docs: ["Detailed Project Report (DPR)", "MOA / AOA or Incorporation Certificate", "IEM / Udyam Registration", "Plant & green-belt layout"],
     portalLabel: "Invest Telangana",
     portalUrl: "https://invest.telangana.gov.in/",

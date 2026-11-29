@@ -3,7 +3,7 @@
 import type { Role } from "../types";
 
 export const ROLE_LABEL: Record<Role, string> = {
-  company: "Company",
+  company: "Data centre investor / planner",
   authority: "Government authority",
   public: "Public",
   analyst: "Sustainability analyst",
@@ -31,5 +31,5 @@ export function canOpen(role: Role, path: string): boolean {
   return ALLOWED[role].includes(base);
 }
 
-/** Companies and the authority work with candidate sites and the planning engine. */
+/** Data centre investors and planners (role id "company") and the authority work with candidate sites and the planning engine. */
 export const canPlan = (role: Role) => role === "company" || role === "authority";

@@ -217,7 +217,7 @@ export default function CompanyWizard() {
     <div className="mx-auto w-full max-w-5xl pb-8">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">Company workspace</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Investor &amp; planner workspace</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">What does your data centre need?</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base">Share your project requirements to explore candidate sites and resource context.</p>
         </div>

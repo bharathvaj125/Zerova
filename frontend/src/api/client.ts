@@ -2,6 +2,7 @@
 // Mock mode (default) serves src/mocks/*.json so every page works before the backend is running.
 // Real API: create frontend/.env.local with  VITE_USE_MOCK=false  and run the backend on :8000.
 import { getSession, setSession } from "../lib/session";
+import { wording } from "../lib/wording";
 import type {
   Choice, DemoAccount, Session, SignUpRequest, User,
   Application, FeatureCollection, FixOption, Footprint, LayerName, Nearby, PointCheck, Projection, Proposal, PublicView,
@@ -38,12 +39,12 @@ async function http<T>(method: string, path: string, body?: unknown): Promise<T>
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`${BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
   if (!res.ok) {
-    const detail = await res.json().then((d: { detail?: unknown }) => d.detail).catch(() => null);
+    const detail = await res.text().then((body) => (JSON.parse(wording(body)) as { detail?: unknown }).detail).catch(() => null);
     // an expired or unknown session signs the visitor out; a wrong password on the sign-in form does not
     if (res.status === 401 && token && path !== "/auth/signin") setSession(null, "expired");
     throw new ApiError(typeof detail === "string" ? detail : `${method} ${path} failed: ${res.status}`, res.status);
   }
-  return res.json() as Promise<T>;
+  return JSON.parse(wording(await res.text())) as T;
 }
 
 const call = <T,>(mockName: string, method: string, path: string, body?: unknown) =>

@@ -324,7 +324,7 @@ export default function MapExplore() {
       {mode === "sites" && (
         <>
           <p className="mt-2 rounded-lg bg-gray-50 px-2.5 py-2 text-[11px] leading-4 text-gray-600">
-            {saved ? "For " : "Example requirements. For your own, run the company wizard. "}
+            {saved ? "For " : "Example requirements. For your own, enter your requirements. "}
             {saved ? describeRequirements(saved) : ""}
           </p>
           <SectionTitle>Key and filters</SectionTitle>

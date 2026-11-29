@@ -1,6 +1,7 @@
 // The signed-in session, kept in this browser. Storage can be blocked, so every access is guarded
 // and the session also lives in memory.
 import type { Session } from "../types";
+import { wording } from "./wording";
 
 const KEY = "zerova.session";
 export const SESSION_EVENT = "zerova:session";
@@ -10,7 +11,7 @@ export function getSession(): Session | null {
   if (current !== undefined) return current;
   try {
     const raw = localStorage.getItem(KEY);
-    current = raw ? (JSON.parse(raw) as Session) : null;
+    current = raw ? (JSON.parse(wording(raw)) as Session) : null; // a saved sign-in takes the current wording
   } catch {
     current = null;
   }

@@ -21,7 +21,7 @@ export default function RecordRequest({ onRecorded, onClose }: { onRecorded: (a:
     const site = sites.data?.find((s) => s.id === form.get("site"));
     const itMw = Number(form.get("it_mw"));
     const acres = Number(form.get("acres"));
-    if (company.length < 2) return setError("Enter the applicant's company name.");
+    if (company.length < 2) return setError("Enter the applicant's organisation name.");
     if (!site) return setError("Choose the site the applicant bought.");
     if (!(itMw > 0) || !(acres > 0)) return setError("Enter the capacity and land area from the documents.");
     const cooling = String(form.get("cooling")) as Cooling;
@@ -54,7 +54,7 @@ export default function RecordRequest({ onRecorded, onClose }: { onRecorded: (a:
         <button type="button" onClick={onClose} className="rounded-lg px-2 py-1 text-sm text-muted hover:bg-slate-100">Close</button>
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-xs font-semibold text-ink">Applicant company<input name="company" className={INPUT} maxLength={120} /></label>
+        <label className="text-xs font-semibold text-ink">Applicant (investor / planner)<input name="company" className={INPUT} maxLength={120} /></label>
         <label className="text-xs font-semibold text-ink">File or document number<input name="reference" className={INPUT} maxLength={80} /></label>
         <label className="text-xs font-semibold text-ink sm:col-span-2">Site bought
           <select name="site" className={INPUT} defaultValue="">

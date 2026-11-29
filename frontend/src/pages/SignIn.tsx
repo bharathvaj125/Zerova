@@ -14,7 +14,7 @@ const INPUT = "mt-1.5 h-12 w-full rounded-xl border border-slate-300 bg-white px
 const ROLE_DOT: Record<Role, string> = { company: "from-lime-400 to-emerald-600", authority: "from-cyan-400 to-sky-700", public: "from-amber-300 to-orange-600", analyst: "from-violet-400 to-indigo-700" };
 
 const NEW_ACCOUNTS: { id: "company" | "public"; label: string; hint: string }[] = [
-  { id: "company", label: "Company", hint: "I want to build a data centre" },
+  { id: "company", label: "Investor / planner", hint: "I invest in or plan data centres" },
   { id: "public", label: "Public", hint: "I want to see my district" },
 ];
 
@@ -63,7 +63,7 @@ export default function SignIn() {
       return void attempt("form", () => signIn(username, password));
     }
     if (name.trim().length < 2) return setError("Enter your name.");
-    if (role === "company" && organisation.trim().length < 2) return setError("Enter your company name.");
+    if (role === "company" && organisation.trim().length < 2) return setError("Enter your organisation name.");
     if (!/^[A-Za-z0-9._-]{3,40}$/.test(username.trim())) return setError("Username: 3 to 40 letters, numbers, dots, dashes or underscores.");
     if (password.length < 8) return setError("Use a password of at least 8 characters.");
     void attempt("form", () => signUp({
@@ -143,7 +143,7 @@ export default function SignIn() {
                     <input className={INPUT} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} />
                   </label>
                   {role === "company" ? (
-                    <label className="block text-sm font-semibold text-ink">Company name
+                    <label className="block text-sm font-semibold text-ink">Organisation name
                       <input className={INPUT} value={organisation} onChange={(e) => setOrganisation(e.target.value)} autoComplete="organization" maxLength={120} />
                     </label>
                   ) : (

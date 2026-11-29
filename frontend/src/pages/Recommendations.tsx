@@ -70,7 +70,7 @@ export default function Recommendations() {
     <div className="mx-auto w-full max-w-7xl space-y-8 pb-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand">Company workspace</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Investor &amp; planner workspace</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Recommended sites</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Every listed site is checked for land, water and power against your requirements, then ranked.</p>
         </div>

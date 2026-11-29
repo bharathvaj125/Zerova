@@ -353,7 +353,7 @@ export default function Applications() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ID, company, site, region…"
+            placeholder="Search ID, applicant, site, region…"
             className="w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm outline-none focus:border-brand sm:w-64"
           />
         </div>
@@ -367,7 +367,7 @@ export default function Applications() {
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-muted">
                   <th className="py-2.5 pr-3">ID</th>
-                  <th className="py-2.5 pr-3">Company</th>
+                  <th className="py-2.5 pr-3">Applicant</th>
                   <th className="py-2.5 pr-3">Site / Region</th>
                   <th className="py-2.5 pr-3">Spec</th>
                   <th className="py-2.5 pr-3">Status</th>
