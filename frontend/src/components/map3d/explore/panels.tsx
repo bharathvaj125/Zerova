@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { EvidenceBadge, VerdictBadge } from "../../ui";
 import type { Nearby, Num, SiteVerification } from "../../../types";
 import { CONNECTION_STYLE, GROUP_STYLE } from "./config";
+import { OwnershipTag } from "../../OwnershipTag";
 import { DISTRICT_FACTS } from "../../../lib/districtMeasures";
 
 export interface DistrictRow {
@@ -60,6 +61,7 @@ export function SiteList({ sites, topIds, onSelect }: {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold text-ink">{site.name}</span>
+                <span className="my-0.5 block"><OwnershipTag ownership={site.land.ownership} evidence={site.site_id.startsWith("demo-") ? "simulated" : "reported"} /></span>
                 <span className="block text-[11px] text-gray-500">
                   {site.district}
                   {site.in_region === false && site.distance_km != null ? ` · ${Math.round(site.distance_km)} km away` : ""}

@@ -11,6 +11,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./styles/index.css";
 import "./styles/dark.css";
 import "./components/brand/brand.css";
+import "./styles/survey.css";
 
 setWorkerUrl(mapWorkerUrl);
 

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { Chip } from "../components/ui";
 import ThemeSwitch from "../components/ThemeSwitch";
@@ -99,7 +99,7 @@ function BottomDock() {
   return (
     <div className="relative z-30 flex shrink-0 justify-center border-t border-emerald-900/10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 print:hidden">
       <motion.nav aria-label={`${ROLE_LABEL[user.role]} navigation`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.1 }}
-        className="zv-bar max-w-full rounded-3xl border border-lime-300/25 shadow-lg shadow-emerald-950/30">
+        className="zv-bar zv-dock max-w-full border border-lime-300/25 shadow-lg shadow-emerald-950/30">
         <div ref={scroller} className="zv-menu overflow-x-auto rounded-3xl px-2 py-1.5">
           <div className="mx-auto flex w-max">
             {NAV[user.role].map((item) => {
@@ -111,7 +111,7 @@ function BottomDock() {
                   {({ isActive }) => (
                     <>
                       <span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors ${isActive ? "text-[#04210f]" : "text-[#d1fae5] group-hover:bg-white/10 group-hover:text-white"}`}>
-                        {isActive && <motion.span layoutId="menu-glow" className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_20px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                        {isActive && <motion.span layoutId="menu-glow" className="zv-dock-active absolute inset-0" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                         <Icon name={item.icon} className="relative h-5 w-5" />
                       </span>
                       <span className={`max-w-full truncate px-1 text-[11px] font-semibold leading-tight ${isActive ? "text-white" : "text-[#ecfdf5]/75 group-hover:text-white"}`}>
@@ -230,6 +230,34 @@ function AccountMenu() {
   );
 }
 
+/** Looks only: a light that follows the pointer across panels, and the measuring line showing how far the page is read. */
+function useSurfaceEffects(page: RefObject<HTMLElement | null>, pathname: string) {
+  const line = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = page.current;
+    if (!box) return;
+    let lit: HTMLElement | null = null;
+    const light = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(".zv-card");
+      if (lit && lit !== card) { lit.style.removeProperty("--mx"); lit.style.removeProperty("--my"); }
+      lit = card;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    const read = () => {
+      const room = box.scrollHeight - box.clientHeight;
+      line.current?.style.setProperty("--read", String(room > 8 ? box.scrollTop / room : 0));
+    };
+    read();
+    box.addEventListener("pointermove", light, { passive: true });
+    box.addEventListener("scroll", read, { passive: true });
+    return () => { box.removeEventListener("pointermove", light); box.removeEventListener("scroll", read); };
+  }, [page, pathname]);
+  return line;
+}
+
 export default function AppShell() {
   // Captured per render, so the page that is fading out keeps its own content. With <Outlet /> it would
   // already show the next page, which then loaded twice.
@@ -242,11 +270,13 @@ export default function AppShell() {
 
   const page = useRef<HTMLElement>(null);
   useEffect(() => { page.current?.scrollTo(0, 0); }, [pathname]);
+  const progress = useSurfaceEffects(page, pathname);
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-[#f3f9f5] text-ink print:block print:h-auto print:overflow-visible">
       {/* no overflow, filter or transform here: any of them would trap the pop-up menus inside the bar */}
       <header className="zv-bar relative z-40 shrink-0 shadow-lg shadow-emerald-950/20 print:hidden">
+        <div ref={progress} className="zv-progress" aria-hidden="true"><i /></div>
         <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-5">
           <Link to="/" aria-label="Zerova home" className="flex min-w-0 items-center gap-2">
             <Emblem className="w-12 shrink-0" />

@@ -16,6 +16,7 @@ import ImpactOverlay, { connectionsFor, type ImpactTab, type ViewMode } from "..
 import { CONNECTION_STYLE } from "../components/map3d/explore/config";
 import LocationPicker, { type PickedSite } from "../components/map3d/LocationPicker";
 import ImpactChoices from "../components/ImpactChoices";
+import Glyph from "../components/Glyph";
 import RecordRequest from "../components/RecordRequest";
 import { DEFAULT_REQUIREMENTS, loadRequirements } from "../lib/requirements";
 import type {
@@ -212,7 +213,7 @@ function TabBar({
               : "bg-gray-100 text-gray-600 hover:bg-gray-200",
           ].join(" ")}
         >
-          <span>{t.icon}</span>
+          <Glyph icon={t.icon} />
           {t.label}
         </button>
       ))}
@@ -292,7 +293,7 @@ function FootprintCard({ icon, label, value, unit, sub }: {
 }) {
   return (
     <Card className="flex flex-col gap-1">
-      <div className="text-xl">{icon}</div>
+      <div className="text-brand"><Glyph icon={icon} className="h-5 w-5" /></div>
       <p className="text-xs text-gray-500">{label}</p>
       <motion.p
         key={value ?? "null"}
@@ -516,7 +517,7 @@ function OverviewPanel({ r }: { r: SimulateResult }) {
 function MetricChip({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <div className="flex items-center gap-2 rounded-lg bg-gray-50 px-2.5 py-2">
-      <span className="text-base">{icon}</span>
+      <span className="text-brand"><Glyph icon={icon} className="h-4 w-4" /></span>
       <div>
         <p className="text-[10px] text-gray-400">{label}</p>
         <p className="text-xs font-semibold text-gray-800">{value}</p>
@@ -659,7 +660,7 @@ function TimelinePanel({
                 : "border-black/10 bg-white text-gray-600 hover:bg-gray-50",
             ].join(" ")}
           >
-            <span>{icon}</span>{label}
+            <Glyph icon={icon} />{label}
           </button>
         ))}
       </div>
@@ -695,7 +696,7 @@ function TimelinePanel({
         {breachYear !== null && (
           <div className={`absolute flex flex-col items-center ${crowded ? "-top-9" : "-top-5"}`}
             style={{ left: `${yearPct(breachYear)}%`, transform: labelShift(breachYear) }}>
-            <span className="text-[9px] font-semibold text-red-600 leading-none whitespace-nowrap">🔴 {breachYear}</span>
+            <span className="text-[9px] font-semibold text-red-600 leading-none whitespace-nowrap">● {breachYear}</span>
             <div className="mt-0.5 h-3 w-px bg-red-400" />
           </div>
         )}
@@ -1173,7 +1174,7 @@ export default function AuthoritySim() {
             onClick={() => { setPicking((value) => !value); setPickError(null); }}
             className={`w-full rounded-lg border px-3 py-2 text-sm font-semibold transition-colors ${picking ? "border-teal-600 bg-teal-600 text-white" : "border-teal-500 text-teal-700 hover:bg-teal-50"}`}
           >
-            {picking ? "Cancel location picking" : "📍 Pick site by district"}
+            {picking ? "Cancel location picking" : "Pick site by district"}
           </button>
           {pickError && <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700" role="alert">{pickError}</p>}
           {isAuthority ? (

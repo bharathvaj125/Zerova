@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { api, USE_MOCK } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { DEFAULT_REQUIREMENTS, describeRequirements, loadRequirements } from "../lib/requirements";
 import { Card, Chip, EvidenceBadge, Skeleton, StatusBadge, VerdictBadge } from "../components/ui";
 import RegionNotice, { regionOutcome, useDistrictName } from "../components/RegionNotice";
+import { OWNERSHIP, OwnershipIcon, OwnershipTag, type Ownership } from "../components/OwnershipTag";
 import type { Evidence, Num, Requirements, SiteVerification, Status } from "../types";
 
 const GROUPS: {
@@ -106,6 +107,11 @@ function Results({ sites, pickedDistrict, district }: { sites: SiteVerification[
   const asRequested = (site: SiteVerification) => site.group === "viable" || site.group === "to_confirm";
   const best = localUsable.find(asRequested) ?? elsewhere.find(asRequested) ?? localUsable[0] ?? elsewhere[0];
   const outcome = pickedDistrict ? regionOutcome(local) : "available";
+  // a view over the same results: it hides cards, and changes neither the ranking, the best match nor the notice
+  const [owner, setOwner] = useState<Ownership | "all">("all");
+  const ofOwner = (site: SiteVerification) => owner === "all" || site.land.ownership === owner;
+  const shownLocal = local.filter(ofOwner);
+  const shownElsewhere = sites.filter((site) => site.in_region === false && site.group !== "excluded" && ofOwner(site)).slice(0, ELSEWHERE_SHOWN);
 
   return (
     <div className="space-y-9">
@@ -117,8 +123,13 @@ function Results({ sites, pickedDistrict, district }: { sites: SiteVerification[
         </p>
       )}
 
+      <OwnershipBar sites={sites} value={owner} onChange={setOwner} />
+      {owner !== "all" && !shownLocal.some((s) => s.group !== "excluded") && (!pickedDistrict || shownElsewhere.length === 0) && (
+        <p className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-muted" role="status">No suggested site is in this land group. Choose another group or “All land”.</p>
+      )}
+
       {GROUPS.filter((group) => group.id !== "excluded").map((group) => {
-        const matching = local.filter((site) => site.group === group.id);
+        const matching = shownLocal.filter((site) => site.group === group.id);
         if (matching.length === 0) return null;
         return (
           <section key={group.id} aria-labelledby={`group-${group.id}`}>
@@ -128,15 +139,37 @@ function Results({ sites, pickedDistrict, district }: { sites: SiteVerification[
         );
       })}
 
-      {pickedDistrict && elsewhere.length > 0 && (
+      {pickedDistrict && shownElsewhere.length > 0 && (
         <section aria-labelledby="group-elsewhere">
           <GroupHeading id="group-elsewhere" title={outcome === "available" ? "Other districts to consider" : `Alternatives outside ${district}`} status="unknown" description={`These are not in ${district}. Each shows its distance from the district centre.`} />
-          <CardGrid sites={elsewhere} />
+          <CardGrid sites={shownElsewhere} />
         </section>
       )}
 
-      <NotSuitable sites={local.filter((site) => site.group === "excluded")} />
+      <NotSuitable sites={shownLocal.filter((site) => site.group === "excluded")} />
     </div>
+  );
+}
+
+/** The suggested sites split by who the land belongs to, as far as our list says. */
+function OwnershipBar({ sites, value, onChange }: { sites: SiteVerification[]; value: Ownership | "all"; onChange: (v: Ownership | "all") => void }) {
+  const count = (o: Ownership) => sites.filter((s) => s.land.ownership === o).length;
+  const choices: (Ownership | "all")[] = ["all", "government", "private", "unknown"];
+  return (
+    <section aria-label="Land ownership" className="zv-card rounded-xl border border-slate-200 bg-white p-4">
+      <h2 className="text-sm font-semibold text-ink">Government or private land</h2>
+      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Show sites by land ownership">
+        {choices.map((id) => (
+          <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}
+            className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${value === id ? "border-brand bg-brand text-white" : "border-slate-200 text-ink hover:border-brand"}`}>
+            {id !== "all" && <OwnershipIcon ownership={id} className="h-4 w-4" />}
+            {id === "all" ? "All land" : OWNERSHIP[id].short}
+            <span className="tabular-nums opacity-80">{id === "all" ? sites.length : count(id)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted">Ownership is as entered in our site list and is not checked against land records. Demo sites are made up. This only changes which cards you see.</p>
+    </section>
   );
 }
 
@@ -171,6 +204,7 @@ function BestMatch({ site, label }: { site: SiteVerification; label: string }) {
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-lg font-semibold text-ink">{site.name}</h2>
         <span className="text-sm text-muted">{site.district}</span>
+        <OwnershipTag ownership={site.land.ownership} evidence={site.site_id.startsWith("demo-") ? "simulated" : "reported"} />
         <Chip>{GROUP_LABELS[site.group]}</Chip>
       </div>
       <p className="mt-1.5 text-sm leading-6 text-ink">
@@ -224,7 +258,10 @@ function SiteCard({ site }: { site: SiteVerification }) {
           {site.district || "District not provided"}
           {site.in_region === false && site.distance_km != null ? ` · ${Math.round(site.distance_km)} km from your district` : ""}
         </p>
-        <Chip>{GROUP_LABELS[site.group]}</Chip>
+        <span className="flex flex-wrap items-center gap-2">
+          <OwnershipTag ownership={site.land.ownership} evidence={site.site_id.startsWith("demo-") ? "simulated" : "reported"} />
+          <Chip>{GROUP_LABELS[site.group]}</Chip>
+        </span>
       </div>
       {site.changes && site.changes.length > 0 && (
         <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3">

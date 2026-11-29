@@ -11,7 +11,15 @@
   --color-warning: #d48806;
   --color-breach: #d64545;
   --color-unknown: #8a959b;
-  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans Telugu", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* squarer corners than the usual soft cards */
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.875rem;
 
   /* pages written with Tailwind's teal follow the brand green */
   --color-teal-50: #ecfdf3;
