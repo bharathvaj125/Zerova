@@ -22,6 +22,7 @@ export interface Rect { centre: Point; width: number; height: number; angle: num
 
 /** What the map's vector tiles return: only the fields used here. */
 export interface TileFeature {
+  id?: string | number;
   geometry: { type: string; coordinates?: unknown };
   properties: Record<string, unknown> | null;
 }
@@ -30,6 +31,9 @@ const ROAD_HALF_WIDTH: Record<string, number> = {
   motorway: 16, trunk: 14, primary: 12, secondary: 10, tertiary: 8, minor: 5, service: 3, rail: 6, transit: 6,
 };
 const CLEARANCE = 6;
+/** Only keep obstacles within reach of the search radius + max campus half-diagonal. */
+const MAX_OBSTACLE_DIST = 1600;
+const GRID_CELL = 250;
 
 export function metresFrom([lon0, lat0]: Coord) {
   const east = 111_320 * Math.cos((lat0 * Math.PI) / 180);
@@ -42,23 +46,37 @@ export function metresFrom([lon0, lat0]: Coord) {
 export function obstacleShapes(layers: Record<"building" | "water" | "waterway" | "transportation", TileFeature[]>, site: Coord): Shape[] {
   const { toMetres } = metresFrom(site);
   const out: Shape[] = [];
-  const add = (kind: Obstacle, paths: number[][][], area: boolean, pad: number) => {
+  const seen = new Set<string>();
+
+  const add = (kind: Obstacle, paths: number[][][], area: boolean, pad: number, dedupKey?: string) => {
+    if (dedupKey && seen.has(dedupKey)) return;
     const moved = paths.map((path) => path.map(toMetres));
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const path of moved) for (const [x, y] of path) {
-      minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
     }
-    // anything far from the site cannot matter
-    if (minX > 4000 || maxX < -4000 || minY > 4000 || maxY < -4000) return;
+    if (minX > MAX_OBSTACLE_DIST || maxX < -MAX_OBSTACLE_DIST || minY > MAX_OBSTACLE_DIST || maxY < -MAX_OBSTACLE_DIST) return;
+    if (dedupKey) seen.add(dedupKey);
     out.push({ kind, paths: moved, area, pad: pad + CLEARANCE, box: [minX, minY, maxX, maxY] });
   };
+
   const each = (feature: TileFeature, kind: Obstacle, linePad: number) => {
     const { type, coordinates } = feature.geometry;
-    if (type === "Polygon") add(kind, coordinates as number[][][], true, 0);
-    else if (type === "MultiPolygon") for (const polygon of coordinates as number[][][][]) add(kind, polygon, true, 0);
-    else if (type === "LineString") add(kind, [coordinates as number[][]], false, linePad);
-    else if (type === "MultiLineString") for (const path of coordinates as number[][][]) add(kind, [path], false, linePad);
+    const baseKey = feature.id != null ? `${kind}:${feature.id}` : undefined;
+    if (type === "Polygon") add(kind, coordinates as number[][][], true, 0, baseKey);
+    else if (type === "MultiPolygon") {
+      const polys = coordinates as number[][][][];
+      for (let i = 0; i < polys.length; i += 1) add(kind, polys[i], true, 0, baseKey ? `${baseKey}:${i}` : undefined);
+    } else if (type === "LineString") add(kind, [coordinates as number[][]], false, linePad, baseKey);
+    else if (type === "MultiLineString") {
+      const lines = coordinates as number[][][];
+      for (let i = 0; i < lines.length; i += 1) add(kind, [lines[i]], false, linePad, baseKey ? `${baseKey}:${i}` : undefined);
+    }
   };
+
   for (const f of layers.building) each(f, "buildings", 0);
   for (const f of layers.water) each(f, "water", 0);
   for (const f of layers.waterway) if (f.properties?.brunnel !== "tunnel") each(f, "water", f.properties?.class === "river" ? 12 : 4);
@@ -106,8 +124,40 @@ function touches(shape: Shape, rect: Rect) {
   for (const path of shape.paths) {
     for (let i = 1; i < path.length; i++) if (segmentHitsBox(local(path[i - 1]), local(path[i]), halfW, halfH)) return true;
   }
-  // no edge crosses the box, so the box is either wholly inside the area or wholly outside it
   return shape.area && insideRings(shape.paths, rect.centre);
+}
+
+/** Uniform spatial index so each candidate rectangle only tests nearby obstacles. */
+function buildIndex(shapes: Shape[]) {
+  const cells = new Map<string, Shape[]>();
+  for (const shape of shapes) {
+    const x0 = Math.floor((shape.box[0] - shape.pad) / GRID_CELL);
+    const y0 = Math.floor((shape.box[1] - shape.pad) / GRID_CELL);
+    const x1 = Math.floor((shape.box[2] + shape.pad) / GRID_CELL);
+    const y1 = Math.floor((shape.box[3] + shape.pad) / GRID_CELL);
+    for (let gx = x0; gx <= x1; gx += 1) {
+      for (let gy = y0; gy <= y1; gy += 1) {
+        const key = `${gx},${gy}`;
+        let list = cells.get(key);
+        if (!list) { list = []; cells.set(key, list); }
+        list.push(shape);
+      }
+    }
+  }
+  return (cx: number, cy: number, reach: number): Shape[] => {
+    const x0 = Math.floor((cx - reach) / GRID_CELL);
+    const y0 = Math.floor((cy - reach) / GRID_CELL);
+    const x1 = Math.floor((cx + reach) / GRID_CELL);
+    const y1 = Math.floor((cy + reach) / GRID_CELL);
+    const hits = new Set<Shape>();
+    for (let gx = x0; gx <= x1; gx += 1) {
+      for (let gy = y0; gy <= y1; gy += 1) {
+        const list = cells.get(`${gx},${gy}`);
+        if (list) for (const s of list) hits.add(s);
+      }
+    }
+    return [...hits];
+  };
 }
 
 export function covered(shapes: Shape[], rect: Rect): Obstacle[] {
@@ -129,17 +179,24 @@ export function corners({ centre: [cx, cy], width, height, angle }: Rect): Point
  * (what is on screen): ground that has not been loaded would look empty.
  */
 export function nearestClear(shapes: Shape[], size: { width: number; height: number }, angle: number,
-  visible: (corner: Point) => boolean, maxMetres = 900, step = 30): Rect | null {
-  const candidates: Point[] = [];
+  visible: (corner: Point) => boolean, maxMetres = 900, step = 50): Rect | null {
+  const candidates: Point[] = [[0, 0]];
   for (let x = -maxMetres; x <= maxMetres; x += step) {
-    for (let y = -maxMetres; y <= maxMetres; y += step) if (Math.hypot(x, y) <= maxMetres) candidates.push([x, y]);
+    for (let y = -maxMetres; y <= maxMetres; y += step) {
+      if ((x !== 0 || y !== 0) && Math.hypot(x, y) <= maxMetres) candidates.push([x, y]);
+    }
   }
   candidates.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
   const angles = [angle, angle + Math.PI / 2, 0];
+  const reach = Math.hypot(size.width / 2, size.height / 2) + 25;
+  const query = buildIndex(shapes);
+
   for (const centre of candidates) {
+    if (!visible(centre)) continue;
+    const nearby = query(centre[0], centre[1], reach);
     for (const turn of angles) {
       const rect = { centre, ...size, angle: turn };
-      if (corners(rect).every(visible) && !shapes.some((s) => touches(s, rect))) return rect;
+      if (corners(rect).every(visible) && !nearby.some((s) => touches(s, rect))) return rect;
     }
   }
   return null;

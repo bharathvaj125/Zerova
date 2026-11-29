@@ -59,7 +59,7 @@ function useClock(running: boolean): number {
   const [phase, setPhase] = useState(0.35);
   useEffect(() => {
     if (!running || reducedMotion()) return;
-    const timer = window.setInterval(() => setPhase((p) => (p + 0.02) % 1), 60);
+    const timer = window.setInterval(() => setPhase((p) => (p + 0.025) % 1), 80);
     return () => window.clearInterval(timer);
   }, [running]);
   return phase;
@@ -102,7 +102,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
   const facts = campusFacts(footprint, proposal.it_mw);
 
   // --- placement ---
-  const placeKey = mode === "campus" && footprint ? [coord[0], coord[1], side, angle, dark].join("|") : "";
+  const placeKey = mode === "campus" && footprint ? [coord[0], coord[1], Math.round(side), Math.round(angle * 100)].join("|") : "";
   const placed: Placement = placement.key === placeKey ? placement : { key: placeKey, status: "checking" };
   const onOpenGround = !atSite && (placed.status === "clear" || placed.status === "moved") && placed.rect !== undefined;
   const drawCoord: Coord2 = onOpenGround ? metresFrom(coord).toCoord(placed.rect!.centre) : coord;
@@ -119,15 +119,16 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
     };
     const timer = window.setInterval(() => {
       tries += 1;
-      if (tries > 40) return finish({ status: "unchecked" });
+      if (tries > 60) return finish({ status: "unchecked" });
       const map = mapRef.current?.getMap();
       if (!map) return;
-      // wait for the camera to stop and for the tiles under it to arrive
+      // wait for the camera to stop moving and for the tiles under it to arrive
       const view = `${map.getCenter().toArray().join()}|${map.getZoom()}`;
-      if (view !== lastView) {
+      if (map.isMoving() || (lastView && view !== lastView)) {
         lastView = view;
         return;
       }
+      lastView = view;
       // the map starts at a default 300 x 150 before it is laid out; what is "on screen" is wrong until it fits its box
       const frameSize = box.current?.getBoundingClientRect();
       const mapSize = map.getContainer();
@@ -155,7 +156,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
       const over = covered(shapes, { centre: [0, 0], ...size, angle });
       const rect = nearestClear(shapes, size, angle, visible);
       if (!rect) {
-        // pull back and search a wider area; buildings are only in the tiles from zoom 14
+        // pull back once and search a wider area; buildings are only in the tiles from zoom 14
         if (map.getZoom() > 14.3) {
           lastView = "";
           setViewState((v) => ({ ...v, zoom: Math.max(v.zoom - 0.9, 14.1), transitionDuration: 0 }));
@@ -166,7 +167,7 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
       const movedM = Math.round(Math.hypot(...rect.centre) / 10) * 10;
       const pitch = { centre: [rect.centre[0], rect.centre[1] - side * 0.82 - 80] as [number, number], width: 105, height: 68, angle: 0 };
       finish({ status: movedM < 20 ? "clear" : "moved", rect, over, movedM, pitchClear: covered(shapes, pitch).length === 0 });
-    }, 700);
+    }, 180);
     return () => window.clearInterval(timer);
   }, [placeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -192,11 +193,10 @@ export default function ImpactOverlay(props: ImpactOverlayProps) {
       }
       return { longitude: coord[0], latitude: coord[1], zoom: 12, pitch: 35, bearing: 0 };
     }
-    // campus: small and large campuses share one scale, so their sizes can be compared. The view only
-    // pulls back for a campus too big to fit.
-    const metresPerPixel = Math.max(side * 1.25, 620) / (Math.min(width, height) * 0.65);
+    // campus: frame wide enough on the first shot so nearby clear ground is already in view
+    const metresPerPixel = Math.max(side * 1.55, 720) / (Math.min(width, height) * 0.65);
     const zoom = Math.log2((156_543.03 * Math.cos((coord[1] * Math.PI) / 180)) / metresPerPixel) - 1;
-    return { longitude: coord[0], latitude: coord[1], zoom: Math.min(Math.max(zoom, 12.5), 17.5), pitch: 52, bearing: -18 };
+    return { longitude: coord[0], latitude: coord[1], zoom: Math.min(Math.max(zoom, 12.5), 16.5), pitch: 52, bearing: -18 };
   }, [mode, coord, shown, side]);
 
   const [viewState, setViewState] = useState<MapViewState>(() => ({ longitude: coord[0], latitude: coord[1], zoom: 15.5, pitch: 55, bearing: -25 }));
