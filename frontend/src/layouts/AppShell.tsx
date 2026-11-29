@@ -80,7 +80,7 @@ const SHORT_LABEL: Record<string, string> = {
   "/applications": "Requests", "/analyst": "Compare", "/public": "District", "/glossary": "Help", "/methodology": "Method",
 };
 
-/** The menu: a floating dock at the bottom of the screen. Each page is an icon above its name, and the page you are on
+/** The menu: a dock in its own strip at the bottom of the screen. Each page is an icon above its name, and the page you are on
  *  is the highlighted capsule. When the pages do not fit, it scrolls sideways and keeps the current one in view. */
 function BottomDock() {
   const user = useUser();
@@ -97,20 +97,20 @@ function BottomDock() {
   }, [pathname]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-2 print:hidden">
+    <div className="relative z-30 flex shrink-0 justify-center border-t border-emerald-900/10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 print:hidden">
       <motion.nav aria-label={`${ROLE_LABEL[user.role]} navigation`} initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.1 }}
-        className="zv-bar pointer-events-auto max-w-full rounded-[28px] border border-lime-300/25 shadow-2xl shadow-emerald-950/40">
-        <div ref={scroller} className="zv-menu overflow-x-auto rounded-[28px] px-2 py-2">
+        className="zv-bar max-w-full rounded-3xl border border-lime-300/25 shadow-lg shadow-emerald-950/30">
+        <div ref={scroller} className="zv-menu overflow-x-auto rounded-3xl px-2 py-1.5">
           <div className="mx-auto flex w-max">
             {NAV[user.role].map((item) => {
               const full = user.role === "public" && PUBLIC_NAV_KEYS[item.to] ? t(PUBLIC_NAV_KEYS[item.to]) : item.label;
               // translated public labels are already short, so they are used at every width
               const short = user.role === "public" ? full : SHORT_LABEL[item.to] ?? full;
               return (
-                <NavLink key={item.to} to={item.to} end={item.to === "/"} title={full} className="group flex w-[72px] shrink-0 flex-col items-center gap-1 rounded-2xl sm:w-[108px]">
+                <NavLink key={item.to} to={item.to} end={item.to === "/"} title={full} className="group flex w-[72px] shrink-0 flex-col items-center gap-0.5 rounded-2xl sm:w-[108px]">
                   {({ isActive }) => (
                     <>
-                      <span className={`relative flex h-9 w-14 items-center justify-center rounded-full transition-colors ${isActive ? "text-[#04210f]" : "text-[#d1fae5] group-hover:bg-white/10 group-hover:text-white"}`}>
+                      <span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-colors ${isActive ? "text-[#04210f]" : "text-[#d1fae5] group-hover:bg-white/10 group-hover:text-white"}`}>
                         {isActive && <motion.span layoutId="menu-glow" className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-300 shadow-[0_0_20px_rgba(163,230,53,0.45)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                         <Icon name={item.icon} className="relative h-5 w-5" />
                       </span>
@@ -240,12 +240,13 @@ export default function AppShell() {
   const navigate = useNavigate();
   const refused = (state as { refused?: string } | null)?.refused;
 
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const page = useRef<HTMLElement>(null);
+  useEffect(() => { page.current?.scrollTo(0, 0); }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f3f9f5] text-ink">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#f3f9f5] text-ink print:block print:h-auto print:overflow-visible">
       {/* no overflow, filter or transform here: any of them would trap the pop-up menus inside the bar */}
-      <header className="zv-bar sticky top-0 z-40 shadow-lg shadow-emerald-950/20 print:hidden">
+      <header className="zv-bar relative z-40 shrink-0 shadow-lg shadow-emerald-950/20 print:hidden">
         <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-5">
           <Link to="/" aria-label="Zerova home" className="flex min-w-0 items-center gap-2">
             <Emblem className="w-12 shrink-0" />
@@ -268,7 +269,7 @@ export default function AppShell() {
         </div>
       </header>
 
-      <main className="zv-aurora w-full flex-1 px-4 pb-32 pt-5 sm:px-6 sm:pt-7 lg:px-8 print:pb-0">
+      <main ref={page} id="page-scroll" className="zv-aurora min-h-0 w-full flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-7 lg:px-8 print:overflow-visible">
         <div className="mx-auto w-full max-w-7xl">
           {refused && <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900" role="status">Your account does not have access to that page, so you are on your home page.</p>}
           <AnimatePresence mode="wait" initial={false}>

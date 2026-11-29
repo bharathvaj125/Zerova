@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 export interface DrawerProps {
   open: boolean;
@@ -59,7 +60,7 @@ export function Drawer({ open, onClose, title, children, side = "right", closeLa
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex" aria-label="Drawer">
       <button type="button" className="absolute inset-0 bg-slate-950/40" aria-label={closeLabel} onClick={onClose} />
       <aside
@@ -78,6 +79,7 @@ export function Drawer({ open, onClose, title, children, side = "right", closeLa
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">{children}</div>
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }

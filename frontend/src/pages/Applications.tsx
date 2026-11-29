@@ -1,4 +1,5 @@
 // Owner: Lingesh — applications status page (work split page 8, task 4).
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
@@ -57,7 +58,8 @@ function ApplicationDrawer({
   const effectiveVerdict = app.verdict ?? sim?.verdict ?? null;
   const peerMw = peersInQueue.reduce((sum, p) => sum + p.proposal.it_mw, 0);
 
-  return (
+  // placed on <body>: inside the page area it would be trapped underneath the top bar and the menu
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-[1px]"
       onClick={onClose}
@@ -242,7 +244,8 @@ function ApplicationDrawer({
           </Link>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

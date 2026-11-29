@@ -248,7 +248,7 @@ export default function AnalystDash() {
               {ranked.length < regions.length && <p className="mt-2 text-xs text-muted">{regions.length - ranked.length} other districts have no figure for this measure and are left out.</p>}
             </section>
 
-            <section aria-label="Side by side" className="space-y-3 lg:sticky lg:top-20">
+            <section aria-label="Side by side" className="space-y-3 lg:sticky lg:top-0">
               <h2 className="text-lg font-semibold text-ink">Side by side</h2>
               {compared.length === 0 && <p className={`${panel} text-sm text-muted`}>Tap a district in the ranking to compare it.</p>}
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

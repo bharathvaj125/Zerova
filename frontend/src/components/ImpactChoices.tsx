@@ -89,7 +89,7 @@ function Alternatives({ proposal, onFix, onSite }: { proposal: Proposal; onFix: 
           <li key={s.site_id} className={card}>
             {marks(s.requested_verdict ?? s.verdict, s.requested_score ?? s.score)}
             <p className="mt-1.5 flex-1 text-sm text-ink"><strong>{s.name}</strong><br /><span className="text-muted">{s.district}{s.land.area_acres.value !== null ? ` · ${s.land.area_acres.value} acres` : ""}</span></p>
-            <button type="button" onClick={() => { onSite(s); window.scrollTo({ top: 0, behavior: "smooth" }); }} className={action}>Preview this site</button>
+            <button type="button" onClick={() => { onSite(s); document.getElementById("page-scroll")?.scrollTo({ top: 0, behavior: "smooth" }); }} className={action}>Preview this site</button>
           </li>
         ))}
       </ul>

@@ -749,7 +749,7 @@ function AppSelector({
   };
   return (
     <Card title={title}>
-      {apps.length === 0 && <p className="text-sm text-gray-500">No requests yet. You can still test any location.</p>}
+      {apps.length === 0 && <p className="text-sm text-gray-500">No requests yet. You can still try a listed site.</p>}
       <ul className="divide-y divide-black/5">
         {apps.map((a) => (
           <li key={a.id}>
@@ -1152,7 +1152,7 @@ export default function AuthoritySim() {
       <PageHeader title={pageName}>
         <p className="text-sm text-muted">
           {isAuthority
-            ? "Record a request received offline, or click any location, to see the impact of a data centre there."
+            ? "Record a request received offline, or pick a listed site by district, to see the impact of a data centre there."
             : "See what your data centre would do to an area, compare water and cooling choices, and correct the design before you buy land."}
         </p>
       </PageHeader>
@@ -1280,7 +1280,7 @@ export default function AuthoritySim() {
               />
             ) : (
               <div className="h-full flex items-center justify-center bg-gray-50 px-6 text-center text-sm text-gray-400">
-                {!subject ? "Select an application, or use Test any location"
+                {!subject ? "Select an application, or use Pick site by district"
                   : sitesData.loading ? "Loading site location…"
                   : movedArea ? "This option moves the project to another area. No site is chosen there yet, so nothing is drawn."
                   : "This application has no known site location, so nothing is drawn."}
